@@ -1,0 +1,58 @@
+{
+  "Project0": {
+    "topic": "Project0",
+    "capacity": "20"
+  },
+  "Project1": {
+    "topic": "Project1",
+    "capacity": "21"
+  },
+  "Project2": {
+    "topic": "Project2",
+    "related": "Depot2"
+  },
+  "Depot2": {
+    "topic": "Depot2",
+    "capacity": "22"
+  },
+  "Project3": {
+    "topic": "Project3",
+    "related": "Depot3"
+  },
+  "Depot3": {
+    "topic": "Depot3",
+    "capacity": "23"
+  },
+  "Atlas east": {
+    "topic": "Atlas east",
+    "capacity": "24"
+  },
+  "Atlas west": {
+    "topic": "Atlas west",
+    "capacity": "25"
+  },
+  "Project6": {
+    "topic": "Project6",
+    "capacity": "26"
+  },
+  "Project6-b": {
+    "topic": "Project6",
+    "capacity": "76"
+  },
+  "Project7": {
+    "topic": "Project7",
+    "capacity": "27"
+  },
+  "Project7-b": {
+    "topic": "Project7",
+    "capacity": "77"
+  },
+  "Project8": {
+    "topic": "Project8",
+    "capacity": "28"
+  },
+  "Project9": {
+    "topic": "Project9",
+    "capacity": "29"
+  }
+}

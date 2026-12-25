@@ -1,0 +1,104 @@
+[
+  {
+    "task_id": "t06",
+    "turn_id": 0,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Project6"
+    },
+    "return": {
+      "hits": [
+        {
+          "id": "Project6",
+          "topic": "Project6"
+        },
+        {
+          "id": "Project6-b",
+          "topic": "Project6"
+        }
+      ]
+    },
+    "evidence_ids": [
+      "Project6",
+      "Project6-b"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.031,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t06",
+    "turn_id": 1,
+    "context_version": "lexical-v2",
+    "action": "open_document",
+    "parameters": {
+      "ids": [
+        "Project6",
+        "Project6-b"
+      ]
+    },
+    "return": {
+      "Project6": {
+        "topic": "Project6",
+        "capacity": "26"
+      },
+      "Project6-b": {
+        "topic": "Project6",
+        "capacity": "76"
+      }
+    },
+    "evidence_ids": [
+      "Project6",
+      "Project6-b"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.022,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t06",
+    "turn_id": 2,
+    "context_version": "lexical-v2",
+    "action": "verify",
+    "parameters": {},
+    "return": {
+      "values": [
+        "26",
+        "76"
+      ],
+      "status": "conflict"
+    },
+    "evidence_ids": [
+      "Project6",
+      "Project6-b"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.023,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t06",
+    "turn_id": 3,
+    "context_version": "lexical-v2",
+    "action": "abstain",
+    "parameters": {},
+    "return": {},
+    "evidence_ids": [],
+    "tool_error": null,
+    "elapsed_ms": 0.02,
+    "tokens": 0,
+    "executed": false,
+    "stop_reason": "abstain",
+    "redundant": false
+  }
+]

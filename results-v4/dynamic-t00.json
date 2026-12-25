@@ -1,0 +1,93 @@
+[
+  {
+    "task_id": "t00",
+    "turn_id": 0,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Project0"
+    },
+    "return": {
+      "hits": [
+        {
+          "id": "Project0",
+          "topic": "Project0"
+        }
+      ]
+    },
+    "evidence_ids": [
+      "Project0"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.049,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t00",
+    "turn_id": 1,
+    "context_version": "lexical-v2",
+    "action": "open_document",
+    "parameters": {
+      "ids": [
+        "Project0"
+      ]
+    },
+    "return": {
+      "Project0": {
+        "topic": "Project0",
+        "capacity": "20"
+      }
+    },
+    "evidence_ids": [
+      "Project0"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.037,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t00",
+    "turn_id": 2,
+    "context_version": "lexical-v2",
+    "action": "verify",
+    "parameters": {},
+    "return": {
+      "values": [
+        "20"
+      ],
+      "status": "supported"
+    },
+    "evidence_ids": [
+      "Project0"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.037,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t00",
+    "turn_id": 3,
+    "context_version": "lexical-v2",
+    "action": "answer",
+    "parameters": {
+      "value": "20"
+    },
+    "return": {},
+    "evidence_ids": [],
+    "tool_error": null,
+    "elapsed_ms": 0.033,
+    "tokens": 0,
+    "executed": false,
+    "stop_reason": "answer",
+    "redundant": false
+  }
+]

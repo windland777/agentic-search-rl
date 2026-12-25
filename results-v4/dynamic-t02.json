@@ -1,0 +1,145 @@
+[
+  {
+    "task_id": "t02",
+    "turn_id": 0,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Project2"
+    },
+    "return": {
+      "hits": [
+        {
+          "id": "Project2",
+          "topic": "Project2"
+        }
+      ]
+    },
+    "evidence_ids": [
+      "Project2"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.032,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t02",
+    "turn_id": 1,
+    "context_version": "lexical-v2",
+    "action": "open_document",
+    "parameters": {
+      "ids": [
+        "Project2"
+      ]
+    },
+    "return": {
+      "Project2": {
+        "topic": "Project2",
+        "related": "Depot2"
+      }
+    },
+    "evidence_ids": [
+      "Project2"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.021,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t02",
+    "turn_id": 2,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Depot2"
+    },
+    "return": {
+      "hits": [
+        {
+          "id": "Depot2",
+          "topic": "Depot2"
+        }
+      ]
+    },
+    "evidence_ids": [
+      "Depot2"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.027,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t02",
+    "turn_id": 3,
+    "context_version": "lexical-v2",
+    "action": "open_document",
+    "parameters": {
+      "ids": [
+        "Depot2"
+      ]
+    },
+    "return": {
+      "Depot2": {
+        "topic": "Depot2",
+        "capacity": "22"
+      }
+    },
+    "evidence_ids": [
+      "Depot2"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.02,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t02",
+    "turn_id": 4,
+    "context_version": "lexical-v2",
+    "action": "verify",
+    "parameters": {},
+    "return": {
+      "values": [
+        "22"
+      ],
+      "status": "supported"
+    },
+    "evidence_ids": [
+      "Depot2"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.024,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t02",
+    "turn_id": 5,
+    "context_version": "lexical-v2",
+    "action": "answer",
+    "parameters": {
+      "value": "22"
+    },
+    "return": {},
+    "evidence_ids": [],
+    "tool_error": null,
+    "elapsed_ms": 0.022,
+    "tokens": 0,
+    "executed": false,
+    "stop_reason": "answer",
+    "redundant": false
+  }
+]

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>SciQ · 在线策略蒸馏回放</title>
+<style>
+:root{--ink:#142943;--muted:#566981;--line:#dae3ee;--p:#345ed6;--q:#05846e;--bg:#f4f7fb;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1240px,94%);margin:auto}.row,nav,#steps,header,.cap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+h1,h2,p{margin:0}h1{font-size:34px;letter-spacing:.4px;margin:4px 0}h2{font-size:20px}p,small,.dim{color:var(--muted)}small{font-size:13px}b{font-weight:650}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:white;border-radius:9px}
+button:hover,select:hover{border-color:var(--p)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #638bf0;outline-offset:2px}
+.top{background:white;border-bottom:1px solid var(--line)}nav{height:62px;font-size:14px}.brand{display:flex;align-items:center;gap:12px}.brand b{font-size:18px}.brand span{border-left:1px solid var(--line);padding-left:18px;color:var(--muted)}
+.label{font-size:12px;letter-spacing:1.5px;font-weight:700;color:var(--p)}header{margin:24px 0}.probe{padding:14px 20px;width:48%;background:#fff9eb;border:1px solid #eedeba;border-radius:12px;color:#734c0e}
+.probe p{font-size:14px;color:#775724;margin:5px 0 0}.probe small{color:#775724}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 8px #16386204}
+.path{display:grid;grid-template-columns:290px 1fr;align-items:center;gap:28px;padding:18px 24px}
+select{width:100%;padding:10px 12px;font-weight:600;margin-top:5px}
+#steps{gap:10px}#steps button{flex:1;padding:11px 14px;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left}
+#steps button[aria-pressed=true]{background:#eff4ff;border-color:#5279df;box-shadow:0 0 0 1px #5279df;color:#244fbf}
+.key{display:inline-flex;align-items:center;justify-content:center;flex:none;background:#edf1f7;border-radius:8px;width:32px;height:32px;font:600 19px var(--mono)}
+[aria-pressed=true] .key{background:var(--p);color:white}#steps b{display:block}#steps i{font:20px var(--mono);color:#8194ad}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}.panel{padding:22px 24px 18px;min-width:0}
+.cap{height:37px;align-items:center}.tag{font-size:13px;font-weight:600;background:#edf3fe;color:#254fae;padding:4px 10px;border-radius:6px}
+.note{font-size:14px;margin-top:5px;min-height:26px}.num{font:600 27px var(--mono);letter-spacing:-1px}
+.cols,.choice{display:grid;grid-template-columns:78px 1fr 1fr;align-items:center;gap:18px}
+.math{grid-template-columns:30px 1fr 90px;gap:10px}.cols{height:54px;font-size:14px;font-weight:600;color:var(--muted)}
+.p{color:var(--p)}.q{color:var(--q)}.dot:before{content:"";display:inline-block;background:currentColor;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.choice{width:100%;height:57px;position:relative;border:0;border-top:1px solid #e7edf4;border-radius:0;text-align:left;padding:0;font-size:15px}
+.choice[aria-pressed=true]{border-top-color:transparent;background:#eff4ff;box-shadow:10px 0 #eff4ff,-10px 0 #eff4ff;border-radius:4px}
+.choice:not(:disabled):hover{background:#f6f8fd}.choice:disabled{color:#788699;cursor:default}.choice:disabled .key{color:#7c899c}
+.mark{display:flex;align-items:center;gap:7px;white-space:nowrap}.mark small{font-size:12px}.meter{display:grid;grid-template-columns:1fr 66px;align-items:center;gap:8px;text-align:right;font:600 15px var(--mono)}
+.track{height:10px;background:#e9eef6;border-radius:6px;overflow:hidden}.track i{display:block;height:100%;border-radius:inherit;background:currentColor}
+.math code{font:15px var(--mono);white-space:nowrap}.math strong,.right{text-align:right}.math strong{font:600 16px var(--mono)}
+.explain{border-top:1px solid var(--line);padding-top:13px;font-size:14px;min-height:56px}
+#formula{display:block;font:16px var(--mono);margin:5px 0;color:var(--ink)}summary{cursor:pointer;color:var(--muted);padding:9px 0}details{margin:12px 0 28px;font-size:13px}
+pre{padding:14px;border-radius:10px;background:#e8edf6;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:1101px){header{margin:20px 0}.path{padding:15px 24px}.cols{height:49px}.choice{height:55px}details{margin:11px 0 15px}}
+@media(max-width:1240px){.math code{font-size:13px;white-space:normal}}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.path{grid-template-columns:220px 1fr;gap:16px}#steps button{padding:9px;gap:6px}}
+@media(max-width:840px){header{align-items:stretch;flex-direction:column}.probe{width:100%}.path{grid-template-columns:1fr}.brand span{display:none}h1{font-size:28px}}
+@media(max-width:600px){body{font-size:14px}.panel,.path{padding:14px}.cols,.choice{grid-template-columns:58px 1fr 1fr;gap:8px}.math{grid-template-columns:20px 1fr 65px;gap:3px}.cols,.choice small{font-size:11px}.math code{font-size:11px;white-space:normal}.math strong{font-size:13px}.meter{display:flex;flex-direction:column-reverse;gap:3px;font-size:13px}.track{width:95%;height:6px}.key{height:23px;width:23px;font-size:15px}.mark{gap:3px}#steps button{padding:6px 4px;display:block;text-align:center}#steps{gap:4px}#steps small{display:block;font-size:11px}#steps i{display:none}#steps b{font-size:12px}.note{font-size:13px}.brand b{font-size:15px}h2{font-size:17px}.num{font-size:21px}nav small{font-size:11px}}
+</style></head>
+<body>
+<div class="top"><nav class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#214ec2"/><path d="M8 23 16 13 24 21 29 14" fill="none" stroke="white" stroke-width="2.7"/><circle cx="16" cy="13" r="3.4" fill="white"/><circle cx="24" cy="21" r="3.4" fill="#71f2d3"/></svg><b>Agentic Search RL</b><span>SciQ　/　训练轨迹</span></div>
+<small>本地训练日志　·　离线回放</small></nav></div>
+<main class="wrap">
+<header><div><div class="label">ON-POLICY DISTILLATION</div><h1>在线策略蒸馏</h1>
+<p>学生采样决定下一步。教师在同一状态下为所有合法动作打分。</p></div>
+<aside class="probe" id="probe"></aside></header>
+<section class="card path"><label><small>学生实际走过的轨迹</small><select id="sample"></select></label>
+<div id="steps" role="group" aria-label="切换决策步骤"></div></section>
+<div class="grid">
+<section class="card panel"><div class="cap"><h2>合法动作概率</h2><span class="tag" id="budget"></span></div>
+<p class="note" id="status" aria-live="polite"></p>
+<div class="cols"><span>动作</span><span class="p dot" id="student"></span><span class="q dot" id="teacher"></span></div>
+<div id="bars"></div>
+<div class="explain"><b id="decision"></b><p id="next"></p></div></section>
+<section class="card panel"><div class="cap"><h2>反向 KL</h2><div><span class="num" id="total"></span> <small>nats</small></div></div>
+<p class="note">用学生概率 P 加权，逐项比较教师概率 Q。下表显示近似值，点击可复算。</p>
+<div class="cols math"><span></span><span>P(a) × ln [ P(a) / Q(a) ]</span><span class="right">单项贡献</span></div>
+<div id="terms"></div>
+<div class="explain"><b id="focus"></b><span id="formula"></span><p id="why"></p></div></section>
+</div>
+<details><summary id="source"></summary><p>批次和深度从 0 开始，日志行号从 1 开始。下方是当前动作的原始记录，已添加行号。预检出自 runs/opd-probe/done.json。展示值做了舍入，求和使用日志中的完整精度。</p><pre id="raw"></pre></details>
+</main>
+<script type="application/json" id="data">__OPD_DATA__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent), {probe,paths}=data;
+const pct=n=>n>0&&n<.0001?'<0.01%':(n*100).toFixed(2)+'%';
+const fmt=n=>n.toPrecision(6);
+const signed=n=>(n>0?'+':'')+n.toFixed(5), letter=i=>'ABCDE'[i];
+const path=()=>paths[$('sample').selectedIndex];
+let depth=1, terms=[];
+$('probe').innerHTML=`<div class="row"><b>教师预检 · ${probe.n} 道训练题</b><small>仅比较初始状态</small></div>
+<p>闭卷答对题数为教师 <b>${probe.teacher.closed_correct}</b>、学生 <b>${probe.student.closed_correct}</b>。若首步取概率最高的动作，教师检索 <b>${probe.teacher.greedy_reads} 次</b>，学生检索 <b>${probe.student.greedy_reads} 次</b>。教师偏向直接作答，蒸馏可能压低学生的检索意愿。</p>`;
+$('student').textContent='学生 · '+data.student;
+$('teacher').textContent='教师 · '+data.teacher;
+paths.forEach((p,i)=>$('sample').add(new Option(`${String(i+1).padStart(2,'0')}　${['直接作答','一次检索','两次检索'][p.length-1]}　${p.map(r=>r.code).join(' → ')}`,i)));
+function bar(n,cls){return `<span class="meter ${cls}"><span class="track"><i style="width:${n*100}%"></i></span>${pct(n)}</span>`}
+function focusAction(i){
+  const r=path()[depth], p=r.student_p[i],q=r.teacher_p[i],delta=r.student_logp[i]-r.teacher_logp[i];
+  document.querySelectorAll('[data-action]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.action===i));
+  $('focus').textContent=`动作 ${letter(i)}　·　${terms[i]<0?'负贡献':'正贡献'}`;
+  $('formula').textContent=`${p.toPrecision(6)} × (${delta.toFixed(6)}) ≈ ${signed(terms[i])}`;
+  $('why').textContent=(p<q?'P 低于 Q，单项可以为负。':'P 高于 Q，这一项为正。')+'各合法项相加得到当前状态的 KL。';
+}
+function show(index){
+  depth=index;
+  const p=path(),r=p[depth],picked='ABCDE'.indexOf(r.code),fav=r.teacher_p.indexOf(Math.max(...r.teacher_p));
+  $('steps').innerHTML=p.map((v,i)=>`<button data-step="${i}" aria-pressed="${i===depth}"><span class="key">${v.code}</span>
+    <span><small>第 ${i+1} 步</small><b>${v.code==='E'?'读第 '+(i+1)+' 篇':'提交答案 '+v.code}</b></span></button>`).join('<i aria-hidden="true">→</i>');
+  $('status').textContent=`学生抽到 ${r.code}（${pct(r.student_p[picked])}），教师概率最高的动作是 ${letter(fav)}（${pct(r.teacher_p[fav])}）。`;
+  $('budget').textContent=`已检索 ${depth} / 2 次`;
+  $('decision').textContent=r.code==='E'?'读取下一篇 BM25 结果，进入下一轮。':'提交选项 '+r.code+'，本条轨迹结束。';
+  $('next').textContent=r.allowed.includes('E')?'A 至 D 提交答案，E 请求检索。学生按分布抽样，可能选到非最高概率动作。':'两次额度已用完。双方同时屏蔽 E，概率仅在 A 至 D 间归一化。';
+  terms=r.student_p.map((v,i)=>v*(r.student_logp[i]-r.teacher_logp[i]));
+  $('total').textContent=terms.reduce((a,b)=>a+b,0).toFixed(5);
+  for(const target of ['bars','terms']){
+    $(target).innerHTML=r.student_p.map((v,i)=>{
+      const legal=r.allowed.includes(letter(i)),q=r.teacher_p[i],math=target==='terms';
+      const cells=math?`<b>${letter(i)}</b>`:`<span class="mark"><span class="key">${letter(i)}</span><small>${picked===i?'抽中':i===4?'检索':''}</small></span>`;
+      const values=math?`<code>${fmt(v)} × ln(${fmt(v)} / ${fmt(q)})</code><strong>${signed(terms[i])}</strong>`:bar(v,'p')+bar(q,'q');
+      return `<button class="choice ${math?'math':''}" data-action="${i}" ${legal?'':'disabled'}>${cells}${legal?values:'<span>已屏蔽</span><span class="right">—</span>'}</button>`;
+    }).join('');
+  }
+  $('source').textContent=`查看原始记录　 runs/opd-full/actions.jsonl　·　第 ${r.line} 行　·　batch ${r.batch}　·　ID ${r.id}`;
+  $('raw').textContent=JSON.stringify(r,null,2);
+  focusAction(picked);
+}
+$('sample').onchange=()=>show(0);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b||b.disabled)return;
+  if(b.hasAttribute('data-step')){show(+b.dataset.step);$('steps').children[depth*2].focus()}
+  else focusAction(+b.dataset.action);
+});
+show(depth);
+</script></body></html>

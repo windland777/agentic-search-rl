@@ -1,0 +1,110 @@
+[
+  {
+    "task_id": "t09",
+    "turn_id": 0,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Project9"
+    },
+    "return": {},
+    "evidence_ids": [],
+    "tool_error": "timeout",
+    "elapsed_ms": 0.019,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t09",
+    "turn_id": 1,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Project9"
+    },
+    "return": {
+      "hits": [
+        {
+          "id": "Project9",
+          "topic": "Project9"
+        }
+      ]
+    },
+    "evidence_ids": [
+      "Project9"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.025,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t09",
+    "turn_id": 2,
+    "context_version": "lexical-v2",
+    "action": "open_document",
+    "parameters": {
+      "ids": [
+        "Project9"
+      ]
+    },
+    "return": {
+      "Project9": {
+        "topic": "Project9",
+        "capacity": "29"
+      }
+    },
+    "evidence_ids": [
+      "Project9"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.018,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t09",
+    "turn_id": 3,
+    "context_version": "lexical-v2",
+    "action": "verify",
+    "parameters": {},
+    "return": {
+      "values": [
+        "29"
+      ],
+      "status": "supported"
+    },
+    "evidence_ids": [
+      "Project9"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.02,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t09",
+    "turn_id": 4,
+    "context_version": "lexical-v2",
+    "action": "answer",
+    "parameters": {
+      "value": "29"
+    },
+    "return": {},
+    "evidence_ids": [],
+    "tool_error": null,
+    "elapsed_ms": 0.02,
+    "tokens": 0,
+    "executed": false,
+    "stop_reason": "answer",
+    "redundant": false
+  }
+]

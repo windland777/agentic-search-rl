@@ -1,0 +1,36 @@
+[
+  {
+    "task_id": "t10",
+    "turn_id": 0,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Project10"
+    },
+    "return": {
+      "hits": []
+    },
+    "evidence_ids": [],
+    "tool_error": null,
+    "elapsed_ms": 0.026,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t10",
+    "turn_id": 1,
+    "context_version": "lexical-v2",
+    "action": "abstain",
+    "parameters": {},
+    "return": {},
+    "evidence_ids": [],
+    "tool_error": null,
+    "elapsed_ms": 0.015,
+    "tokens": 0,
+    "executed": false,
+    "stop_reason": "abstain",
+    "redundant": false
+  }
+]

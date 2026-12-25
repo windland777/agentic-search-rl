@@ -1,0 +1,10 @@
+{
+  "teacher": "~/models/Qwen3.5-4B",
+  "teacher_python": "~/.local/share/aiops-01/qwen35/bin/python",
+  "micro": 6,
+  "batch": 24,
+  "questions": 1024,
+  "probe": 64,
+  "lr": 0.000005,
+  "weights": [1.0, 2.0, 2.0]
+}

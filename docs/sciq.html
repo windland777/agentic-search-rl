@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SciQ · 多检索一次，能多答对几题？</title>
+<style>
+:root{color-scheme:light;--ink:#132947;--muted:#566885;--line:#dce5ee;--blue:#2459bf;--aqua:#0a8977;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:var(--ink);font:14px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(94%,1200px);margin:auto}
+h1,h2,h3,p{margin:0}h2{font-size:18px}h3{font-size:14px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;cursor:pointer}button{padding:0;border:none;background:none;text-align:left}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #df992a;outline-offset:2px}
+select{border:1px solid #c1d3e7;font-size:13px;padding:5px 9px;background:white;border-radius:6px;color:#164a99;max-width:100%}
+small,.note{font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{background:radial-gradient(ellipse at 82% 20%,#234d76,transparent 73%),#112644;color:white}
+.top{height:58px;border-bottom:1px solid #eefaff25}
+.logo{font:bold 13px var(--mono);letter-spacing:1.5px;color:#e3eeff}.logo svg{color:#83ecd8}
+nav{display:flex;gap:23px}header a{font-size:13px;color:#e3eef9}
+.hero{padding:30px 0 33px}
+h1{font-size:clamp(26px,3vw,39px);font-weight:650;line-height:1.3;letter-spacing:.02em}h1 span{color:#85ead4}
+.hero p{margin-top:10px;color:#d8e8fa}
+.meta{display:flex;gap:20px;border-left:1px solid #bacedf42;padding-left:30px}
+.meta strong{display:block;font:600 27px/1.45 var(--mono)}.meta small{color:#c4d7ec}
+#pools{display:flex;align-items:center;gap:22px;border-top:1px solid #eefaff25;padding:14px 0}
+#pools[hidden]{display:none}
+.pooltabs{display:flex;gap:4px;padding:4px;background:#0b1c37b8;border-radius:8px}
+.pooltabs button{padding:6px 15px;color:#d5e5fc;font-size:13px;border-radius:6px;text-align:center;white-space:nowrap}
+.pooltabs button[aria-pressed=true]{background:#e8f7ff;color:#113664;font-weight:600}
+#poolNote{font-size:13px;color:#d6e6fb}
+#cross{background:#eef5ff;border-radius:7px;padding:9px 12px;color:#184e94;font-size:13px;margin:11px 0}
+#cross button{color:#194fa3;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#cross p{margin-top:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(320px,1fr);gap:18px;margin-top:20px;align-items:start}
+.card{padding:21px 23px;background:white;border:1px solid var(--line);border-radius:14px;min-width:0;box-shadow:0 3px 8px #142b4504}
+.title{display:flex;gap:11px;align-items:center}
+.tag{font:600 12px var(--mono);border:1px solid #c5d7f7;border-radius:5px;padding:4px 6px;color:var(--blue)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:16px 0 11px;align-items:center}
+.legend b{font-weight:500;margin-right:auto}.legend span{display:flex;gap:5px;align-items:center}
+.dot{width:10px;height:10px;border-radius:3px}.zero{background:#adbbd2}.once{background:#4575cf}.twice{background:#11937f}.invalid{background:#df755c}
+.gridrow{display:grid;grid-template-columns:1.22fr 1.35fr .8fr .7fr 1.25fr;gap:12px;align-items:center;width:100%;text-align:right}
+.head{background:#f3f6fc;color:var(--muted);font-size:12px;padding:9px}
+.gridrow>*:first-child{text-align:left;overflow-wrap:anywhere}
+#list button{padding:13px 9px;border-bottom:1px solid #e8edf6;font-size:14px}
+#list button:hover{background:#f6f9ff}
+#list [aria-pressed=true]{background:#edf4ff;box-shadow:inset 3px 0 var(--blue);color:#103f94}
+#list strong{font-weight:600}.name{font-size:13px}
+.score{display:flex;align-items:center;gap:9px}.score i{height:7px;flex:1;border-radius:3px;overflow:hidden;background:#e6edf4}
+.score i:before{content:"";display:block;height:100%;width:var(--pct);background:#078975}
+.track{display:flex;width:100%;border-radius:4px;overflow:hidden;height:15px}
+#list .track span{display:block}
+.caption{margin-top:14px;font-size:13px;color:var(--muted)}
+.budget{margin-top:19px;padding:14px 16px;background:#f2f6fc;border-radius:9px}
+.budget label{font-weight:600}.budget output{color:#184793;font:600 15px var(--mono)}
+input{accent-color:var(--blue);width:100%;margin:13px 0 5px;cursor:pointer}.budget p{font-size:13px;color:#2c4a70}
+#detail{scroll-margin-top:12px}
+.chosen{margin:18px 0 13px;display:flex;gap:15px}
+.chosen div{flex:1}
+.chosen b{display:block;font:600 28px/1.4 var(--mono);color:var(--ink)}
+.chosen div:first-child b{color:#087869}
+#explain{font-size:13px;color:#405879}
+#bars,#evidence{margin-top:9px}
+#views{display:flex;gap:5px;padding:4px;margin-top:12px;border-radius:8px;background:#edf3fa}
+#views[hidden]{display:none}
+#views button{flex:1;text-align:center;color:#35547b;font-size:13px;border-radius:5px;padding:4px}
+#views button[aria-pressed=true]{background:white;color:#1549ad;font-weight:600;box-shadow:0 1px 3px #3452781c}
+#evidence .freq{grid-template-columns:1.2fr 1fr 1fr 1fr;font-size:12px}
+.freq{display:grid;grid-template-columns:39px 1fr 60px 58px;gap:8px;align-items:center;font-size:13px;padding:4px 0;text-align:right}.freq span:first-child{text-align:left}
+.freq i{height:9px;background:#eff3f8;display:block;border-radius:3px;overflow:hidden}
+.freq em{display:block;height:100%}
+.ref{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+.ref p{margin:10px 0;font-size:13px}
+#delta{font-weight:600;color:#194d96}
+#methods{margin-top:18px}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:27px;margin-top:14px}
+.guide p{font-size:13px;color:#455c78;margin-top:5px}
+footer{font-size:12px;margin:19px 0 30px;color:var(--muted)}
+@media(max-width:1100px){
+.card{padding:17px}.grid{gap:13px;grid-template-columns:1.75fr 1fr}.gridrow{gap:6px}
+.meta{gap:14px;padding-left:15px}.head{font-size:11px}.name{font-size:12px}.score i{display:none}.score{justify-content:flex-end}.gridrow{grid-template-columns:1.5fr .85fr .85fr .86fr 1.1fr}
+}
+@media(max-width:895px){
+#pools{flex-direction:column;align-items:stretch;gap:7px}.pooltabs button{flex:1}
+.grid{grid-template-columns:1fr}.guide{grid-template-columns:1fr;gap:15px}.meta{border:0;padding:0;gap:24px}
+.hero{padding:22px 0}.meta strong{font-size:20px}.gridrow{grid-template-columns:1.35fr 1.2fr .84fr .86fr 1.16fr}.score i{display:block}
+}
+@media(max-width:540px){
+h1 span{display:inline-block}
+.pooltabs button{font-size:12px;padding:6px 1px;white-space:normal}.pooltabs span{display:block}#poolNote{font-size:12px}
+.top{height:47px}.logo{font-size:10px;letter-spacing:.8px;gap:6px}nav{gap:10px}header a{font-size:12px}
+.hero{padding:17px 0 20px}.hero p{font-size:12px}.meta{gap:17px}.meta strong{font-size:18px}
+.card{padding:14px 13px}.grid{margin-top:12px}h2{font-size:17px}
+.gridrow{grid-template-columns:1.27fr .78fr .8fr 1fr;gap:3px}.gridrow>:nth-child(4){display:none}
+.score i{display:none}.legend{gap:8px}.legend b{width:100%}.head{padding:8px 4px}#list button{padding:11px 4px;font-size:12px}.name{font-size:11px}
+.caption,.budget p{font-size:12px}.chosen b{font-size:24px}.budget{padding:11px}.budget label{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="row top">
+    <div class="logo row">
+      <svg width="26" height="26" viewBox="0 0 28 28" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true">
+        <path d="M5 14h3c6 0 5-9 12-9M8 14c6 0 5 9 12 9"/>
+        <circle cx="4" cy="14" r="3"/><circle cx="23" cy="5" r="3"/><circle cx="23" cy="23" r="3"/>
+      </svg>
+      AGENTIC SEARCH / SciQ
+    </div>
+    <nav><a href="#scores">成绩</a><a href="#detail">对比</a><a href="#methods">出处</a></nav>
+  </div>
+  <div class="row hero">
+    <div><h1>多检索一次，<span>能多答对几题？</span></h1>
+      <p>在 AllenAI SciQ 公开科学问答集上，对比闭卷、固定检索和自主检索。</p>
+    </div>
+    <div class="meta">
+      <div><small>基座模型</small><strong>Qwen3-1.7B</strong></div>
+      <div><small id="split"></small><strong id="total"></strong></div>
+      <div><small>策略数</small><strong id="size"></strong></div>
+    </div>
+  </div>
+  <div id="pools" hidden>
+    <div class="pooltabs" role="group" aria-label="BM25 检索文档池">
+      <button data-pool="primary" aria-pressed="true">含测试段落 <span>11,131 篇</span></button>
+      <button data-pool="strict" aria-pressed="false">仅训练段落 <span>10,247 篇</span></button>
+    </div>
+    <p id="poolNote" aria-live="polite"></p>
+  </div>
+</div></header>
+<main class="wrap">
+<div class="grid">
+  <section class="card" id="scores">
+    <div class="row"><div class="title"><span class="tag">01</span><h2>正确率与检索成本</h2></div><small>点选策略，查看详情 ↘</small></div>
+    <div class="legend"><b>每道题实际检索次数</b>
+      <span><i class="dot zero"></i>0 次</span><span><i class="dot once"></i>1 次</span>
+      <span><i class="dot twice"></i>2 次</span><span><i class="dot invalid"></i>无效</span>
+    </div>
+    <div class="head gridrow"><span>策略</span><span>正确率</span><span>检索 / 题</span><span>检索 / 答对</span><span>次数分布</span></div>
+    <div id="list"></div>
+    <p class="caption" id="notice"></p>
+    <div class="budget">
+      <div class="row"><label for="budget">平均检索预算上限</label><output id="limit" for="budget"></output></div>
+      <input type="range" id="budget" min="0" max="2" value="1" step="0.01">
+      <p id="recommend" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="card" id="detail">
+    <div class="row"><div class="title"><span class="tag">02</span><h2>策略详情</h2></div><select id="policy" aria-label="查看策略"></select></div>
+    <div class="chosen"><div><small>答对 / 全部</small><b id="wins"></b></div><div><small>检索总次数</small><b id="calls"></b></div></div>
+    <div id="cross" hidden>
+      <div class="row"><strong id="otherPool"></strong><button id="swap">切换文档池</button></div>
+      <p id="poolDelta" aria-live="polite"></p>
+    </div>
+    <p id="explain"></p>
+    <div id="views" role="group" aria-label="题目分组">
+      <button data-view="bars" aria-pressed="true">实际检索次数</button>
+      <button data-view="evidence" aria-pressed="false">BM25 命中位置</button>
+    </div>
+    <div id="bars"></div><div id="evidence" hidden></div>
+    <div class="ref" id="pair">
+      <div class="row"><h3>与参照策略比较</h3><select id="ref" aria-label="参照策略"></select></div>
+      <div aria-live="polite"><p id="delta"></p><p id="changes"></p><div id="ci" class="note"></div></div>
+    </div>
+  </section>
+</div>
+<section class="card" id="methods">
+  <div class="title"><span class="tag">03</span><h2>实验范围与数据来源</h2></div>
+  <div class="guide">
+    <div><h3>模型怎样作答</h3><p>四选一，A–D 提交答案。自主策略还可选择 E，按问题用 BM25 检索下一条证据，最多两次。固定策略只看首条，闭卷策略直接作答。<span id="poolInfo"></span></p><p id="recall"></p></div>
+    <div><h3>结果怎样解读</h3><p>成本只统计检索次数，不包含推理开销或延迟。预算筛选只比较已测策略。BM25 命中表示候选列表包含标注证据，模型是否实际读取由策略决定。各策略差异不能单独证明某次检索导致答对，也不能推断开放域效果。</p></div>
+    <div><h3>公开数据与许可</h3><p><a href="https://huggingface.co/datasets/allenai/sciq" target="_blank" rel="noopener noreferrer">Allen Institute for AI · SciQ ↗</a>，按 <a href="https://creativecommons.org/licenses/by-nc/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 3.0 ↗</a> 授权。训练抽取 2,048 道题。本页只展示汇总指标，不包含题目、证据原文或合成实验结果。</p></div>
+  </div>
+</section>
+<footer class="row"><span>SciQ　/　离线评测报告</span><a href="#scores">返回策略对照 ↑</a></footer>
+</main>
+<script type="application/json" id="results">{"split":"test","total":1000,"stages":{"base_closed":{"correct":880,"searches":0,"invalid":0,"counts":[1000,0,0],"extra":0,"support_read":0,"evidence":[{"total":634,"correct":572,"searches":0},{"total":112,"correct":94,"searches":0},{"total":138,"correct":123,"searches":0},{"total":116,"correct":91,"searches":0}]},"base_top1":{"correct":918,"searches":1000,"invalid":0,"counts":[0,1000,0],"extra":0,"support_read":634,"evidence":[{"total":634,"correct":607,"searches":634},{"total":112,"correct":100,"searches":112},{"total":138,"correct":122,"searches":138},{"total":116,"correct":89,"searches":116}]},"sft_closed":{"correct":880,"searches":0,"invalid":0,"counts":[1000,0,0],"extra":0,"support_read":0,"evidence":[{"total":634,"correct":567,"searches":0},{"total":112,"correct":95,"searches":0},{"total":138,"correct":126,"searches":0},{"total":116,"correct":92,"searches":0}]},"sft_top1":{"correct":881,"searches":1000,"invalid":0,"counts":[0,1000,0],"extra":0,"support_read":634,"evidence":[{"total":634,"correct":591,"searches":634},{"total":112,"correct":95,"searches":112},{"total":138,"correct":113,"searches":138},{"total":116,"correct":82,"searches":116}]},"sft_agent":{"correct":898,"searches":140,"invalid":0,"counts":[895,70,35],"extra":0,"support_read":68,"evidence":[{"total":634,"correct":583,"searches":76},{"total":112,"correct":97,"searches":16},{"total":138,"correct":126,"searches":19},{"total":116,"correct":92,"searches":29}]},"grpo_closed":{"correct":898,"searches":0,"invalid":0,"counts":[1000,0,0],"extra":0,"support_read":0,"evidence":[{"total":634,"correct":581,"searches":0},{"total":112,"correct":97,"searches":0},{"total":138,"correct":126,"searches":0},{"total":116,"correct":94,"searches":0}]},"grpo_top1":{"correct":916,"searches":1000,"invalid":0,"counts":[0,1000,0],"extra":0,"support_read":634,"evidence":[{"total":634,"correct":608,"searches":634},{"total":112,"correct":99,"searches":112},{"total":138,"correct":123,"searches":138},{"total":116,"correct":86,"searches":116}]},"grpo_agent":{"correct":904,"searches":17,"invalid":0,"counts":[986,11,3],"extra":0,"support_read":11,"evidence":[{"total":634,"correct":587,"searches":13},{"total":112,"correct":97,"searches":0},{"total":138,"correct":126,"searches":1},{"total":116,"correct":94,"searches":3}]}},"paired":{"sft_agent":{"base_closed":{"wins":14,"losses":32,"ties":954,"correct":[-0.032,-0.005],"searches":[-0.167,-0.113]},"base_top1":{"wins":51,"losses":31,"ties":918,"correct":[0.002,0.038],"searches":[0.833,0.887]},"sft_closed":{"wins":7,"losses":25,"ties":968,"correct":[-0.03,-0.008],"searches":[-0.167,-0.113]},"sft_top1":{"wins":45,"losses":62,"ties":893,"correct":[-0.037,0.002],"searches":[0.833,0.887]},"grpo_closed":{"wins":21,"losses":21,"ties":958,"correct":[-0.013,0.013],"searches":[-0.167,-0.113]},"grpo_top1":{"wins":51,"losses":33,"ties":916,"correct":[0.0,0.036],"searches":[0.833,0.887]},"grpo_agent":{"wins":22,"losses":16,"ties":962,"correct":[-0.006,0.018],"searches":[-0.149,-0.097]}},"base_closed":{"base_top1":{"wins":67,"losses":29,"ties":904,"correct":[0.02,0.057],"searches":[1.0,1.0]},"sft_closed":{"wins":20,"losses":20,"ties":960,"correct":[-0.012,0.012],"searches":[0.0,0.0]},"sft_top1":{"wins":67,"losses":66,"ties":867,"correct":[-0.021,0.023],"searches":[1.0,1.0]},"sft_agent":{"wins":32,"losses":14,"ties":954,"correct":[0.005,0.032],"searches":[0.112,0.167]},"grpo_closed":{"wins":22,"losses":4,"ties":974,"correct":[0.008,0.028],"searches":[0.0,0.0]},"grpo_top1":{"wins":71,"losses":35,"ties":894,"correct":[0.016,0.056],"searches":[1.0,1.0]},"grpo_agent":{"wins":27,"losses":3,"ties":970,"correct":[0.014,0.035],"searches":[0.008,0.027]}}},"recall":{"labeled":884,"first":634,"second":112},"resamples":2000,"clusters":1000,"strict":{"split":"test","total":1000,"stages":{"base_closed":{"correct":880,"searches":0,"invalid":0,"counts":[1000,0,0],"extra":0,"support_read":0,"evidence":[{"total":0,"correct":0,"searches":0},{"total":0,"correct":0,"searches":0},{"total":884,"correct":789,"searches":0},{"total":116,"correct":91,"searches":0}]},"base_top1":{"correct":854,"searches":1000,"invalid":0,"counts":[0,1000,0],"extra":1,"support_read":0,"evidence":[{"total":0,"correct":0,"searches":0},{"total":0,"correct":0,"searches":0},{"total":884,"correct":766,"searches":884},{"total":116,"correct":88,"searches":116}]},"sft_closed":{"correct":880,"searches":0,"invalid":0,"counts":[1000,0,0],"extra":0,"support_read":0,"evidence":[{"total":0,"correct":0,"searches":0},{"total":0,"correct":0,"searches":0},{"total":884,"correct":788,"searches":0},{"total":116,"correct":92,"searches":0}]},"sft_top1":{"correct":801,"searches":1000,"invalid":0,"counts":[0,1000,0],"extra":0,"support_read":0,"evidence":[{"total":0,"correct":0,"searches":0},{"total":0,"correct":0,"searches":0},{"total":884,"correct":722,"searches":884},{"total":116,"correct":79,"searches":116}]},"sft_agent":{"correct":873,"searches":165,"invalid":0,"counts":[895,45,60],"extra":0,"support_read":0,"evidence":[{"total":0,"correct":0,"searches":0},{"total":0,"correct":0,"searches":0},{"total":884,"correct":781,"searches":136},{"total":116,"correct":92,"searches":29}]},"grpo_closed":{"correct":898,"searches":0,"invalid":0,"counts":[1000,0,0],"extra":0,"support_read":0,"evidence":[{"total":0,"correct":0,"searches":0},{"total":0,"correct":0,"searches":0},{"total":884,"correct":804,"searches":0},{"total":116,"correct":94,"searches":0}]},"grpo_top1":{"correct":846,"searches":1000,"invalid":0,"counts":[0,1000,0],"extra":0,"support_read":0,"evidence":[{"total":0,"correct":0,"searches":0},{"total":0,"correct":0,"searches":0},{"total":884,"correct":761,"searches":884},{"total":116,"correct":85,"searches":116}]},"grpo_agent":{"correct":899,"searches":20,"invalid":0,"counts":[986,8,6],"extra":0,"support_read":0,"evidence":[{"total":0,"correct":0,"searches":0},{"total":0,"correct":0,"searches":0},{"total":884,"correct":805,"searches":17},{"total":116,"correct":94,"searches":3}]}},"paired":{"sft_agent":{"base_closed":{"wins":32,"losses":25,"ties":943,"correct":[-0.008,0.021],"searches":[-0.196,-0.133]},"base_top1":{"wins":47,"losses":66,"ties":887,"correct":[-0.04,0.001],"searches":[0.804,0.867]},"sft_closed":{"wins":22,"losses":15,"ties":963,"correct":[-0.005,0.019],"searches":[-0.196,-0.133]},"sft_top1":{"wins":34,"losses":106,"ties":860,"correct":[-0.095,-0.05],"searches":[0.804,0.867]},"grpo_closed":{"wins":40,"losses":15,"ties":945,"correct":[0.011,0.039],"searches":[-0.196,-0.133]},"grpo_top1":{"wins":46,"losses":73,"ties":881,"correct":[-0.048,-0.006],"searches":[0.804,0.867]},"grpo_agent":{"wins":39,"losses":13,"ties":948,"correct":[0.012,0.04],"searches":[-0.174,-0.115]}},"base_closed":{"base_top1":{"wins":51,"losses":77,"ties":872,"correct":[-0.048,-0.004],"searches":[1.0,1.0]},"sft_closed":{"wins":20,"losses":20,"ties":960,"correct":[-0.012,0.012],"searches":[0.0,0.0]},"sft_top1":{"wins":43,"losses":122,"ties":835,"correct":[-0.103,-0.054],"searches":[1.0,1.0]},"sft_agent":{"wins":25,"losses":32,"ties":943,"correct":[-0.021,0.008],"searches":[0.133,0.196]},"grpo_closed":{"wins":22,"losses":4,"ties":974,"correct":[0.008,0.028],"searches":[0.0,0.0]},"grpo_top1":{"wins":51,"losses":85,"ties":864,"correct":[-0.058,-0.011],"searches":[1.0,1.0]},"grpo_agent":{"wins":23,"losses":4,"ties":973,"correct":[0.009,0.029],"searches":[0.01,0.032]}}},"recall":{"labeled":884,"first":0,"second":0},"resamples":2000,"clusters":1000}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const primary=JSON.parse($("results").textContent);
+let data=primary;
+let {stages,total,paired,recall}=data;
+const ids=Object.keys(stages);
+const label=id=>{
+  const [model,mode]=id.split("_");
+  const names={base:"基座",sft:"SFT",grpo:"GRPO"};
+  const modes={closed:"闭卷",top1:"固定",agent:"自主"};
+  return Object.hasOwn(names,model)&&Object.hasOwn(modes,mode)&&id===model+"_"+mode
+    ?names[model]+" · "+modes[mode]:id;
+};
+const pct=(n,d=total)=>d?(100*n/d).toFixed(1)+"%":"—";
+const dec=(n,d=total)=>d?(n/d).toFixed(3):"—";
+const sign=(n,p)=>((n>0?"+":"")+n.toFixed(p));
+const signed=(n,p=0)=>n===0?"0":sign(n,p);
+const format=n=>n.toLocaleString("en-US");
+const categories=["0 次","1 次","2 次","无效"],colors=["zero","once","twice","invalid"];
+let current=ids.includes("grpo_agent")?"grpo_agent":ids.at(-1);
+const options=keys=>keys.map(key=>'<option value="'+key+'">'+label(key)+'</option>').join("");
+function init(){
+  const strict=data!==primary;
+  $("pools").hidden=$("cross").hidden=!primary.strict;
+  $("poolInfo").textContent=strict?"严格对照的检索库仅含训练段落，不含测试题的标注证据原文。":"评测检索库含筛选后的训练篇章和当前评测集的篇章。";
+  if(primary.strict){
+    $("poolNote").textContent="测试题和各策略权重保持不变。"+(strict?"当前检索库不含测试题的标注证据原文。":"当前检索库包含测试题的标注证据原文。");
+    for(const button of document.querySelectorAll("[data-pool]")){
+      button.setAttribute("aria-pressed",String((button.dataset.pool==="strict")===strict));
+    }
+  }
+  $("split").textContent=data.split==="test"?"测试题":data.split==="train"?"训练题":"验证题";
+  $("total").textContent=format(total);
+  $("size").textContent=ids.length;
+  $("policy").innerHTML=options(ids);
+  $("list").innerHTML=ids.map(id=>{
+    const s=stages[id],bins=[...s.counts,s.invalid];
+    const legend=bins.map((v,i)=>categories[i]+" "+v+" 题").join("，");
+    const spans=bins.map((v,i)=>'<span class="'+colors[i]+'" style="width:'+100*v/total+'%"></span>').join("");
+    return '<button class="gridrow" data-stage="'+id+'"><strong class="name">'+label(id)+'</strong>'+
+      '<span class="score"><i style="--pct:'+pct(s.correct)+'"></i><b>'+pct(s.correct)+'</b></span>'+
+      '<span>'+dec(s.searches)+'</span><span>'+dec(s.searches,s.correct)+'</span>'+
+      '<span class="track" title="'+legend+'" aria-label="'+legend+'">'+spans+'</span></button>';
+  }).join("");
+  const invalid=ids.some(id=>stages[id].invalid);
+  $("notice").textContent="按答案字母判分。检索总数分别除以全部题数和答对题数，零分母记为“—”。"+
+    (invalid?"无效记录按错答计，检索开销未知且未计入总数。":"");
+  $("recall").textContent="";
+  if(recall&&recall.labeled){
+    $("recall").textContent="有标注证据的 "+format(recall.labeled)+" 题中，BM25 首条命中 "+pct(recall.first,recall.labeled)+
+      "，前两条累计命中 "+pct(recall.first+recall.second,recall.labeled)+"。";
+  }
+  $("pair").hidden=ids.length<2;
+}
+function budget(){
+  const cap=Number($("budget").value);
+  $("limit").textContent=cap.toFixed(2)+" 次 / 题";
+  const allowed=ids.filter(k=>!stages[k].invalid&&stages[k].searches/total<=cap);
+  allowed.sort((a,b)=>stages[b].correct-stages[a].correct||stages[a].searches-stages[b].searches);
+  const key=allowed[0];
+  if(!key){$("recommend").textContent="当前预算内没有记录完整的策略。";return}
+  const best=stages[key];
+  const tied=allowed.filter(k=>stages[k].correct===best.correct&&stages[k].searches===best.searches);
+  $("recommend").textContent="已测的完整策略中，"+tied.map(label).join("、")+" 在预算内正确率最高"+
+    "（"+pct(best.correct)+"），平均每题检索 "+dec(best.searches)+" 次。同分优先选检索更少的策略。";
+}
+function compare(){
+  const target=stages[current], ref=$("ref").value;
+  if(!ref)return;
+  const source=stages[ref],good=target.correct-source.correct,cost=target.searches-source.searches;
+  $("delta").textContent="正确率 "+signed(100*good/total,1)+" 个百分点，检索总数 "+signed(cost)+" 次。";
+  let direction=1;
+  let diff=paired[ref]?.[current];
+  if(!diff&&paired[current]?.[ref]){
+    diff=paired[current][ref];direction=-1;
+  }
+  const change="净答对题数变化 "+signed(good)+" 题。";
+  $("changes").textContent=diff?
+    "原错改对 "+(direction===1?diff.wins:diff.losses)+" 题，原对改错 "+(direction===1?diff.losses:diff.wins)+" 题。"+change:change;
+  const ci=(values,m,d)=>{
+    const [a,b]=direction===1?values:[-values[1],-values[0]];
+    return "["+signed(a*m,d)+", "+signed(b*m,d)+"]";
+  };
+  $("ci").textContent=diff?.correct&&diff?.searches?
+    "按标注证据分组，无标注题单列。对 "+format(data.clusters)+" 组做 "+format(data.resamples)+
+    " 次配对重采样。95% 区间为正确率差 "+ci(diff.correct,100,1)+" 个百分点，题均检索差 "+ci(diff.searches,1,3)+" 次。":
+    "差值均按所选策略减去参照策略计算。";
+}
+function show(view){
+  for(const b of $("views").children){
+    b.setAttribute("aria-pressed",b.dataset.view===view);
+    $(b.dataset.view).hidden=b.dataset.view!==view;
+  }
+}
+function select(id){
+  current=id;
+  $("policy").value=id;
+  document.querySelectorAll("[data-stage]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.stage===id));
+  const ref=$("ref").value||"sft_agent";
+  const candidates=ids.filter(k=>k!==id);
+  $("ref").innerHTML=options(candidates);
+  if(candidates.includes(ref))$("ref").value=ref;
+  const s=stages[id];
+  $("wins").textContent=s.correct+"/"+total;
+  $("calls").textContent=format(s.searches);
+  if(primary.strict){
+    const other=data===primary?primary.strict:primary;
+    const reference=other.stages[id];
+    $("otherPool").textContent=data===primary?"含测试段落 · 对比仅训练段落":"仅训练段落 · 对比含测试段落";
+    $("poolDelta").textContent="同一策略下，正确率 "+signed(100*(s.correct-reference.correct)/total,1)+
+      " 个百分点，检索总数 "+signed(s.searches-reference.searches)+" 次。";
+  }
+  const mode=id.endsWith("_closed")?"闭卷直接作答。":id.endsWith("_top1")?"有检索结果时固定读取一条。":
+    id.endsWith("_agent")?"模型自行决定是否检索或继续读取。":"";
+  $("explain").textContent=mode+"每答对一题消耗 "+dec(s.searches,s.correct)+" 次检索。"+
+    (s.support_read!=null?"共 "+s.support_read+" 题读到标注证据。":"")+
+    (s.extra?"另有 "+s.extra+" 题选项同文但字母不同，按错答计。":"");
+  $("bars").innerHTML=[...s.counts,s.invalid].map((v,i)=>
+    '<div class="freq"><span>'+categories[i]+'</span><i><em class="'+colors[i]+'" style="width:'+100*v/total+'%"></em></i>'+
+    '<span>'+format(v)+' 题</span><span>'+pct(v)+'</span></div>').join("");
+  $("views").hidden=!s.evidence;
+  if(s.evidence){
+    const labels=["首条","第二条","未命中","无标注"];
+    const row=values=>'<div class="freq">'+values.map(v=>'<span>'+v+'</span>').join("")+'</div>';
+    $("evidence").innerHTML=row(["位置","答对 / 题","正确率","检索 / 题"])+s.evidence.map((v,i)=>
+      row([labels[i],v.total?v.correct+"/"+v.total:"—",pct(v.correct,v.total),dec(v.searches,v.total)])).join("")+
+      '<p class="note">所有策略按同一候选列表分组，包含未实际检索的题目。</p>';
+  }else show("bars");
+  compare();
+}
+function switchPool(next){
+  if(!next||next===data)return;
+  data=next;
+  ({stages,total,paired,recall}=data);
+  init();select(current);budget();
+}
+$("pools").addEventListener("click",e=>{
+  const button=e.target.closest("[data-pool]");
+  if(button)switchPool(button.dataset.pool==="strict"?primary.strict:primary);
+});
+$("swap").addEventListener("click",()=>switchPool(data===primary?primary.strict:primary));
+$("views").addEventListener("click",e=>{if(e.target.dataset.view)show(e.target.dataset.view)});
+$("list").addEventListener("click",e=>{
+  const row=e.target.closest("[data-stage]");
+  if(!row)return;
+  select(row.dataset.stage);
+  if(innerWidth<=895)$("detail").scrollIntoView({block:"start"});
+});
+$("policy").addEventListener("change",e=>select(e.target.value));
+$("ref").addEventListener("change",compare);
+$("budget").addEventListener("input",budget);
+init();select(current);budget();
+</script>
+</body></html>

@@ -1,0 +1,1394 @@
+{
+  "training": {
+    "sft": {
+      "questions": 2048,
+      "actions": 2363,
+      "teacher_reads": [
+        1762,
+        257,
+        29
+      ],
+      "updates": 74,
+      "mean_loss": 1.426658403849379,
+      "seconds": 72.465,
+      "l2_change": 0.8902644260274585,
+      "trainable": 1605632,
+      "forward_tokens": 483525,
+      "tokens_per_second": 6672.55,
+      "allocated_gib": 8.946,
+      "reserved_gib": 12.215,
+      "adapter_sha256": "1744f3e472cc29c703e77e5415afdc9d7e34196a645dfba5a3165bf350d2f4bc"
+    },
+    "grpo": {
+      "questions": 1024,
+      "actions": 4229,
+      "rollouts": 4096,
+      "signal_groups": 136,
+      "updates": 110,
+      "seconds": 84.481,
+      "l2_change": 0.1985654315897761,
+      "trainable": 1605632,
+      "forward_tokens": 394088,
+      "tokens_per_second": 4664.79,
+      "allocated_gib": 8.108,
+      "reserved_gib": 12.377,
+      "adapter_sha256": "909e3344ae3f74bae430f9fa6b20728045669d92ca8fa6a4540ec59be1ffd394"
+    },
+    "opd": {
+      "questions": 1024,
+      "actions": 1084,
+      "reads": 60,
+      "updates": 43,
+      "weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "seconds": 121.174,
+      "trainable": 1605632,
+      "mean_kl": 0.383440680164806,
+      "l2_change": 0.10697033803817475,
+      "peak_student_gib": 5.638,
+      "peak_teacher_gib": 8.193,
+      "max_device_used_sample_gib": 16.115,
+      "adapter_sha256": "27c434c7977ab71eac2f7191786aa1ac6e8ae431036a366ad606ed601884f4a3",
+      "by_depth": {
+        "0": 1024,
+        "1": 49,
+        "2": 11
+      },
+      "min_grad": 1.4144166707992554,
+      "max_grad": 14.200267791748047
+    },
+    "step": {
+      "questions": 1024,
+      "actions": 1087,
+      "reads": 63,
+      "updates": 43,
+      "weights": [
+        1.0,
+        2.0,
+        2.0
+      ],
+      "seconds": 119.827,
+      "trainable": 1605632,
+      "mean_kl": 0.39536141220662485,
+      "l2_change": 0.10366237662975397,
+      "peak_student_gib": 5.638,
+      "peak_teacher_gib": 8.193,
+      "max_device_used_sample_gib": 16.109,
+      "adapter_sha256": "51cdf6c026413e90f431f4449db19d6942c831bcebbdc9354968966e27f6125d",
+      "by_depth": {
+        "0": 1024,
+        "1": 52,
+        "2": 11
+      },
+      "min_grad": 1.7255067825317383,
+      "max_grad": 16.774404525756836
+    },
+    "free": {
+      "questions": 1024,
+      "actions": 4440,
+      "rollouts": 4096,
+      "signal_groups": 119,
+      "updates": 100,
+      "seconds": 80.206,
+      "read_cost": 0.0,
+      "l2_change": 0.1395005360126786,
+      "allocated_gib": 9.393,
+      "reserved_gib": 11.691,
+      "adapter_sha256": "f48726914484975bc2d74934a2ff0401aeb191d96f2fdbcdf15c4949704a7a84"
+    }
+  },
+  "validation_probe": {
+    "base": {
+      "n": 64,
+      "kl": 0.48593935886674444,
+      "disagreements": 8,
+      "student": {
+        "closed_correct": 56,
+        "greedy_reads": 0,
+        "mean_p_read": 1.4677075090027605e-08
+      },
+      "teacher": {
+        "closed_correct": 63,
+        "greedy_reads": 0,
+        "mean_p_read": 0.019493412488372996
+      }
+    },
+    "sft": {
+      "n": 64,
+      "kl": 0.4526016955169325,
+      "disagreements": 10,
+      "student": {
+        "closed_correct": 56,
+        "greedy_reads": 4,
+        "mean_p_read": 0.07198533080192515
+      },
+      "teacher": {
+        "closed_correct": 63,
+        "greedy_reads": 0,
+        "mean_p_read": 0.019493412488372996
+      }
+    },
+    "grpo": {
+      "n": 64,
+      "kl": 0.3951725680017262,
+      "disagreements": 8,
+      "student": {
+        "closed_correct": 56,
+        "greedy_reads": 0,
+        "mean_p_read": 0.0016647137078708144
+      },
+      "teacher": {
+        "closed_correct": 63,
+        "greedy_reads": 0,
+        "mean_p_read": 0.019493412488372996
+      }
+    },
+    "free": {
+      "n": 64,
+      "kl": 0.3725875659547455,
+      "disagreements": 8,
+      "student": {
+        "closed_correct": 57,
+        "greedy_reads": 3,
+        "mean_p_read": 0.025925398869452523
+      },
+      "teacher": {
+        "closed_correct": 63,
+        "greedy_reads": 0,
+        "mean_p_read": 0.019493412488372996
+      }
+    },
+    "opd": {
+      "n": 64,
+      "kl": 0.3754853167956753,
+      "disagreements": 8,
+      "student": {
+        "closed_correct": 56,
+        "greedy_reads": 0,
+        "mean_p_read": 0.006621879872282611
+      },
+      "teacher": {
+        "closed_correct": 63,
+        "greedy_reads": 0,
+        "mean_p_read": 0.019493412488372996
+      }
+    },
+    "step": {
+      "n": 64,
+      "kl": 0.370901360285643,
+      "disagreements": 8,
+      "student": {
+        "closed_correct": 56,
+        "greedy_reads": 0,
+        "mean_p_read": 0.007886695628985883
+      },
+      "teacher": {
+        "closed_correct": 63,
+        "greedy_reads": 0,
+        "mean_p_read": 0.019493412488372996
+      }
+    }
+  },
+  "pools": {
+    "valid": {
+      "arms": {
+        "base": {
+          "total": 1000,
+          "correct": 893,
+          "accuracy": 0.893,
+          "searches": 11,
+          "searches_per_task": 0.011,
+          "support_read": 10,
+          "reads_correcting": 3,
+          "reads_harming": 0,
+          "ineffective_read_rate": 0.7272727272727273,
+          "mean_steps": 1.011,
+          "tasks_read": 10,
+          "closed_correct": 890,
+          "top1_correct": 926,
+          "corrected": 3,
+          "harmed": 0,
+          "skipped_possible_top1_corrections": 72,
+          "no_correction_rate": 0.7,
+          "labeled_reads": 11,
+          "support_miss_rate": 0.09090909090909091,
+          "prediction_hashes": {
+            "closed": "5364242a2bceccb819697a04e03f7b14d3fe0393e4bbd8b6439114c769ea1fb4",
+            "top1": "5ec31d75b3488be9ff7f6525ae21da5f5cac6c95e5a5ad9326b59810227abcc3",
+            "agent": "29d9eb4ed7a8ba1e6d97a4a1b21afe95b0f49ba5e9e5bf6be3bb4f7fd05f7989"
+          }
+        },
+        "sft": {
+          "total": 1000,
+          "correct": 901,
+          "accuracy": 0.901,
+          "searches": 131,
+          "searches_per_task": 0.131,
+          "support_read": 65,
+          "reads_correcting": 31,
+          "reads_harming": 18,
+          "ineffective_read_rate": 0.7633587786259542,
+          "mean_steps": 1.131,
+          "tasks_read": 102,
+          "closed_correct": 888,
+          "top1_correct": 901,
+          "corrected": 25,
+          "harmed": 12,
+          "skipped_possible_top1_corrections": 43,
+          "no_correction_rate": 0.7549019607843137,
+          "labeled_reads": 99,
+          "support_miss_rate": 0.3434343434343434,
+          "prediction_hashes": {
+            "closed": "1fcc82ac3e969c7de9565c80595684bc3b559784ae3f586cc082a2bc41f70279",
+            "top1": "8c96ecd4facbbaef8763b59970f67447c321a7ce994f555c67f4635df88634aa",
+            "agent": "08eb90d888466240e433cbd76ab3ffa1741b741313c47153f6feca6a196b1695"
+          }
+        },
+        "grpo": {
+          "total": 1000,
+          "correct": 897,
+          "accuracy": 0.897,
+          "searches": 12,
+          "searches_per_task": 0.012,
+          "support_read": 7,
+          "reads_correcting": 7,
+          "reads_harming": 2,
+          "ineffective_read_rate": 0.4166666666666667,
+          "mean_steps": 1.012,
+          "tasks_read": 10,
+          "closed_correct": 892,
+          "top1_correct": 931,
+          "corrected": 6,
+          "harmed": 1,
+          "skipped_possible_top1_corrections": 64,
+          "no_correction_rate": 0.4,
+          "labeled_reads": 11,
+          "support_miss_rate": 0.36363636363636365,
+          "prediction_hashes": {
+            "closed": "3f5282b151df01383090af1b641327d483eaf5f31ff18821970059f796dfcae9",
+            "top1": "13a02833e310f7e295d49516149203181ba32bd08bbe34d66013a3161f5f04af",
+            "agent": "d17a08053eea9266a83f408bdf788c978a119ce095ca7353478b5926cb782400"
+          }
+        },
+        "free": {
+          "total": 1000,
+          "correct": 906,
+          "accuracy": 0.906,
+          "searches": 79,
+          "searches_per_task": 0.079,
+          "support_read": 34,
+          "reads_correcting": 22,
+          "reads_harming": 6,
+          "ineffective_read_rate": 0.7215189873417721,
+          "mean_steps": 1.079,
+          "tasks_read": 59,
+          "closed_correct": 890,
+          "top1_correct": 933,
+          "corrected": 22,
+          "harmed": 6,
+          "skipped_possible_top1_corrections": 54,
+          "no_correction_rate": 0.6271186440677966,
+          "labeled_reads": 53,
+          "support_miss_rate": 0.3584905660377358,
+          "prediction_hashes": {
+            "closed": "29a0d1b8dca4aa8c7654083ea5ed12d46ec68c000ecfd7f1534e0b88c8dd3ee5",
+            "top1": "d343a5c2125a4aa5c29a6eea41c5f4d289d6f6ba9729662073f98ff1d4d79d71",
+            "agent": "5fe76be2a5034476e210fdd61fa9297f6a8bb4fdd87697ac33377e5b97cc934a"
+          }
+        },
+        "opd": {
+          "total": 1000,
+          "correct": 897,
+          "accuracy": 0.897,
+          "searches": 18,
+          "searches_per_task": 0.018,
+          "support_read": 9,
+          "reads_correcting": 5,
+          "reads_harming": 3,
+          "ineffective_read_rate": 0.7222222222222222,
+          "mean_steps": 1.018,
+          "tasks_read": 16,
+          "closed_correct": 895,
+          "top1_correct": 924,
+          "corrected": 5,
+          "harmed": 3,
+          "skipped_possible_top1_corrections": 62,
+          "no_correction_rate": 0.6875,
+          "labeled_reads": 15,
+          "support_miss_rate": 0.4,
+          "prediction_hashes": {
+            "closed": "42186101cc533cd5b71eaeae7257e9eb113d29a6b089fb1ea6106dd2a05e6d3b",
+            "top1": "16f1a1ba53c5328219044c51d544e476376675d670effebc8ae0dda5be22c0ce",
+            "agent": "e5593031507bb40e25c65768446f78a0a48d31deea62d1d236326055d00326a6"
+          }
+        },
+        "step": {
+          "total": 1000,
+          "correct": 897,
+          "accuracy": 0.897,
+          "searches": 19,
+          "searches_per_task": 0.019,
+          "support_read": 9,
+          "reads_correcting": 6,
+          "reads_harming": 3,
+          "ineffective_read_rate": 0.6842105263157895,
+          "mean_steps": 1.019,
+          "tasks_read": 17,
+          "closed_correct": 894,
+          "top1_correct": 926,
+          "corrected": 6,
+          "harmed": 3,
+          "skipped_possible_top1_corrections": 61,
+          "no_correction_rate": 0.6470588235294118,
+          "labeled_reads": 15,
+          "support_miss_rate": 0.4,
+          "prediction_hashes": {
+            "closed": "c9fb20a2279f33dfe3fefbe8a22a13649fcb99f88edcb86ae7e2a0ab663b82f5",
+            "top1": "1b99a63383a7a260205df364609112c4cc4d626287bd5044e8bfa8dece578304",
+            "agent": "aec9cf5170867db328889a922b9385d5fc3964408297c1d74ce91bf37eed4b34"
+          }
+        }
+      },
+      "paired": {
+        "sft_agent": {
+          "base_agent": {
+            "wins": 22,
+            "losses": 30,
+            "ties": 948,
+            "accuracy": {
+              "delta": -0.008,
+              "lo": -0.023,
+              "hi": 0.006
+            },
+            "searches_per_task": {
+              "delta": -0.12,
+              "lo": -0.146,
+              "hi": -0.096
+            }
+          },
+          "grpo_agent": {
+            "wins": 17,
+            "losses": 21,
+            "ties": 962,
+            "accuracy": {
+              "delta": -0.004,
+              "lo": -0.017,
+              "hi": 0.008
+            },
+            "searches_per_task": {
+              "delta": -0.119,
+              "lo": -0.145,
+              "hi": -0.095
+            }
+          },
+          "free_agent": {
+            "wins": 17,
+            "losses": 12,
+            "ties": 971,
+            "accuracy": {
+              "delta": 0.005,
+              "lo": -0.006,
+              "hi": 0.015
+            },
+            "searches_per_task": {
+              "delta": -0.052,
+              "lo": -0.072,
+              "hi": -0.035
+            }
+          },
+          "opd_agent": {
+            "wins": 12,
+            "losses": 16,
+            "ties": 972,
+            "accuracy": {
+              "delta": -0.004,
+              "lo": -0.015,
+              "hi": 0.006
+            },
+            "searches_per_task": {
+              "delta": -0.113,
+              "lo": -0.137,
+              "hi": -0.09
+            }
+          },
+          "step_agent": {
+            "wins": 12,
+            "losses": 16,
+            "ties": 972,
+            "accuracy": {
+              "delta": -0.004,
+              "lo": -0.015,
+              "hi": 0.006
+            },
+            "searches_per_task": {
+              "delta": -0.112,
+              "lo": -0.136,
+              "hi": -0.089
+            }
+          }
+        },
+        "grpo_agent": {
+          "base_agent": {
+            "wins": 14,
+            "losses": 18,
+            "ties": 968,
+            "accuracy": {
+              "delta": -0.004,
+              "lo": -0.015,
+              "hi": 0.007
+            },
+            "searches_per_task": {
+              "delta": -0.001,
+              "lo": -0.009,
+              "hi": 0.007
+            }
+          },
+          "sft_agent": {
+            "wins": 21,
+            "losses": 17,
+            "ties": 962,
+            "accuracy": {
+              "delta": 0.004,
+              "lo": -0.008,
+              "hi": 0.016
+            },
+            "searches_per_task": {
+              "delta": 0.119,
+              "lo": 0.095,
+              "hi": 0.144
+            }
+          },
+          "free_agent": {
+            "wins": 19,
+            "losses": 10,
+            "ties": 971,
+            "accuracy": {
+              "delta": 0.009,
+              "lo": -0.002,
+              "hi": 0.02
+            },
+            "searches_per_task": {
+              "delta": 0.067,
+              "lo": 0.05,
+              "hi": 0.087
+            }
+          },
+          "opd_agent": {
+            "wins": 6,
+            "losses": 6,
+            "ties": 988,
+            "accuracy": {
+              "delta": 0.0,
+              "lo": -0.007,
+              "hi": 0.007
+            },
+            "searches_per_task": {
+              "delta": 0.006,
+              "lo": -0.001,
+              "hi": 0.014
+            }
+          },
+          "step_agent": {
+            "wins": 7,
+            "losses": 7,
+            "ties": 986,
+            "accuracy": {
+              "delta": 0.0,
+              "lo": -0.008,
+              "hi": 0.007
+            },
+            "searches_per_task": {
+              "delta": 0.007,
+              "lo": 0.0,
+              "hi": 0.015
+            }
+          }
+        },
+        "opd_agent": {
+          "base_agent": {
+            "wins": 13,
+            "losses": 17,
+            "ties": 970,
+            "accuracy": {
+              "delta": -0.004,
+              "lo": -0.015,
+              "hi": 0.006
+            },
+            "searches_per_task": {
+              "delta": -0.007,
+              "lo": -0.017,
+              "hi": 0.002
+            }
+          },
+          "sft_agent": {
+            "wins": 16,
+            "losses": 12,
+            "ties": 972,
+            "accuracy": {
+              "delta": 0.004,
+              "lo": -0.006,
+              "hi": 0.015
+            },
+            "searches_per_task": {
+              "delta": 0.113,
+              "lo": 0.09,
+              "hi": 0.137
+            }
+          },
+          "grpo_agent": {
+            "wins": 6,
+            "losses": 6,
+            "ties": 988,
+            "accuracy": {
+              "delta": 0.0,
+              "lo": -0.007,
+              "hi": 0.007
+            },
+            "searches_per_task": {
+              "delta": -0.006,
+              "lo": -0.014,
+              "hi": 0.001
+            }
+          },
+          "free_agent": {
+            "wins": 17,
+            "losses": 8,
+            "ties": 975,
+            "accuracy": {
+              "delta": 0.009,
+              "lo": -0.001,
+              "hi": 0.019
+            },
+            "searches_per_task": {
+              "delta": 0.061,
+              "lo": 0.044,
+              "hi": 0.08
+            }
+          },
+          "step_agent": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 998,
+            "accuracy": {
+              "delta": 0.0,
+              "lo": -0.003,
+              "hi": 0.003
+            },
+            "searches_per_task": {
+              "delta": 0.001,
+              "lo": 0.0,
+              "hi": 0.003
+            }
+          }
+        }
+      },
+      "bootstrap": {
+        "unit": "support_id_or_task",
+        "seed": 20261223,
+        "resamples": 2000,
+        "clusters": 1000
+      }
+    },
+    "test": {
+      "arms": {
+        "base": {
+          "total": 1000,
+          "correct": 885,
+          "accuracy": 0.885,
+          "searches": 20,
+          "searches_per_task": 0.02,
+          "support_read": 9,
+          "reads_correcting": 7,
+          "reads_harming": 2,
+          "ineffective_read_rate": 0.65,
+          "mean_steps": 1.02,
+          "tasks_read": 14,
+          "closed_correct": 880,
+          "top1_correct": 918,
+          "corrected": 6,
+          "harmed": 1,
+          "skipped_possible_top1_corrections": 60,
+          "no_correction_rate": 0.5714285714285714,
+          "labeled_reads": 12,
+          "support_miss_rate": 0.25,
+          "prediction_hashes": {
+            "closed": "a1748bbb1b7b4aa995961188a4f78177e4289177c723af2b23d89daa1e0f6c39",
+            "top1": "270a93f6c563347fa37d60aa754b4d38d21c4393b3c271173e93d4e8eab0c742",
+            "agent": "5391ff8b66045db0b5ecf69f54d0b0d938aff77eafd3e78d2ebf46306db667d8"
+          }
+        },
+        "sft": {
+          "total": 1000,
+          "correct": 898,
+          "accuracy": 0.898,
+          "searches": 140,
+          "searches_per_task": 0.14,
+          "support_read": 68,
+          "reads_correcting": 31,
+          "reads_harming": 13,
+          "ineffective_read_rate": 0.7785714285714286,
+          "mean_steps": 1.1400000000000001,
+          "tasks_read": 105,
+          "closed_correct": 880,
+          "top1_correct": 881,
+          "corrected": 25,
+          "harmed": 7,
+          "skipped_possible_top1_corrections": 44,
+          "no_correction_rate": 0.7619047619047619,
+          "labeled_reads": 111,
+          "support_miss_rate": 0.38738738738738737,
+          "prediction_hashes": {
+            "closed": "452ad39b90942bdc3d25284f8f80a1b6bc25c903cd46091e236889fd9ead05fd",
+            "top1": "8d1b356dc1a7fd6c65e30cd9a311e0aa632444945090db53645441c54593bb46",
+            "agent": "fe26288dfb22665a31c9bd657f372638cf0ae09dac389a4acb08c0c0c8d2b3cd"
+          }
+        },
+        "grpo": {
+          "total": 1000,
+          "correct": 904,
+          "accuracy": 0.904,
+          "searches": 17,
+          "searches_per_task": 0.017,
+          "support_read": 11,
+          "reads_correcting": 6,
+          "reads_harming": 0,
+          "ineffective_read_rate": 0.6470588235294118,
+          "mean_steps": 1.017,
+          "tasks_read": 14,
+          "closed_correct": 898,
+          "top1_correct": 916,
+          "corrected": 6,
+          "harmed": 0,
+          "skipped_possible_top1_corrections": 50,
+          "no_correction_rate": 0.5714285714285714,
+          "labeled_reads": 14,
+          "support_miss_rate": 0.21428571428571427,
+          "prediction_hashes": {
+            "closed": "3dab415fafbddd26e2075326a6e39f151774505aea50ef5530b554b181eb1b58",
+            "top1": "edb9128ee904ee55e90954d474d9108f91b80129bb7b2ed98525b16ecfc9e9cd",
+            "agent": "70412a165a37038f26bcf76022aad4f0c44dc977d03af4751bfac11b58de40dd"
+          }
+        },
+        "free": {
+          "total": 1000,
+          "correct": 913,
+          "accuracy": 0.913,
+          "searches": 79,
+          "searches_per_task": 0.079,
+          "support_read": 33,
+          "reads_correcting": 20,
+          "reads_harming": 6,
+          "ineffective_read_rate": 0.7468354430379747,
+          "mean_steps": 1.079,
+          "tasks_read": 55,
+          "closed_correct": 899,
+          "top1_correct": 917,
+          "corrected": 16,
+          "harmed": 2,
+          "skipped_possible_top1_corrections": 44,
+          "no_correction_rate": 0.7090909090909091,
+          "labeled_reads": 51,
+          "support_miss_rate": 0.35294117647058826,
+          "prediction_hashes": {
+            "closed": "15d6bcefddc65d3b9a7e92a14c2f36539c98a8a0c71282b7f3ed3f98b74beb93",
+            "top1": "ad452b51a63e60337994dc098f18944871c943f941fb17a61833244b29f8b1c6",
+            "agent": "64e9592de43232b7fcdd08954a3f03760f2c5d8b5bebbe3baedbb72b01859869"
+          }
+        },
+        "opd": {
+          "total": 1000,
+          "correct": 894,
+          "accuracy": 0.894,
+          "searches": 19,
+          "searches_per_task": 0.019,
+          "support_read": 13,
+          "reads_correcting": 7,
+          "reads_harming": 1,
+          "ineffective_read_rate": 0.631578947368421,
+          "mean_steps": 1.019,
+          "tasks_read": 16,
+          "closed_correct": 888,
+          "top1_correct": 910,
+          "corrected": 6,
+          "harmed": 0,
+          "skipped_possible_top1_corrections": 55,
+          "no_correction_rate": 0.625,
+          "labeled_reads": 17,
+          "support_miss_rate": 0.23529411764705882,
+          "prediction_hashes": {
+            "closed": "022466387fd24cec71c75b976f37f675e9617696c4587e59c4a5dd60da3b94e3",
+            "top1": "39fd05a61be293bf3e86e705b236e39f82856c10d249b26e905c4b80dbd0fe8a",
+            "agent": "d4927a88c593edfd2a82b1ac690744f8734e54aaaefe509871bbb71ab31f9b16"
+          }
+        },
+        "step": {
+          "total": 1000,
+          "correct": 891,
+          "accuracy": 0.891,
+          "searches": 23,
+          "searches_per_task": 0.023,
+          "support_read": 15,
+          "reads_correcting": 9,
+          "reads_harming": 3,
+          "ineffective_read_rate": 0.6086956521739131,
+          "mean_steps": 1.023,
+          "tasks_read": 19,
+          "closed_correct": 885,
+          "top1_correct": 908,
+          "corrected": 7,
+          "harmed": 1,
+          "skipped_possible_top1_corrections": 57,
+          "no_correction_rate": 0.631578947368421,
+          "labeled_reads": 21,
+          "support_miss_rate": 0.2857142857142857,
+          "prediction_hashes": {
+            "closed": "3d934945a4fcdda143b9616d9dfdc238b0862a3db3d03d3bc1e4c61464e9e3c1",
+            "top1": "642461017aa65c2024a082c060f2d88b0e21d2446f06bd94949c166f3c85e68d",
+            "agent": "e7a7b1569f995f2f041dc8c74e2bbac3106ab7f8b25225c11832ae10618ef7a3"
+          }
+        }
+      },
+      "paired": {
+        "sft_agent": {
+          "base_agent": {
+            "wins": 14,
+            "losses": 27,
+            "ties": 959,
+            "accuracy": {
+              "delta": -0.013,
+              "lo": -0.026,
+              "hi": -0.001
+            },
+            "searches_per_task": {
+              "delta": -0.12,
+              "lo": -0.147,
+              "hi": -0.094
+            }
+          },
+          "grpo_agent": {
+            "wins": 22,
+            "losses": 16,
+            "ties": 962,
+            "accuracy": {
+              "delta": 0.006,
+              "lo": -0.006,
+              "hi": 0.018
+            },
+            "searches_per_task": {
+              "delta": -0.123,
+              "lo": -0.149,
+              "hi": -0.097
+            }
+          },
+          "free_agent": {
+            "wins": 26,
+            "losses": 11,
+            "ties": 963,
+            "accuracy": {
+              "delta": 0.015,
+              "lo": 0.003,
+              "hi": 0.027
+            },
+            "searches_per_task": {
+              "delta": -0.061,
+              "lo": -0.081,
+              "hi": -0.041
+            }
+          },
+          "opd_agent": {
+            "wins": 16,
+            "losses": 20,
+            "ties": 964,
+            "accuracy": {
+              "delta": -0.004,
+              "lo": -0.016,
+              "hi": 0.007
+            },
+            "searches_per_task": {
+              "delta": -0.121,
+              "lo": -0.146,
+              "hi": -0.096
+            }
+          },
+          "step_agent": {
+            "wins": 13,
+            "losses": 20,
+            "ties": 967,
+            "accuracy": {
+              "delta": -0.007,
+              "lo": -0.018,
+              "hi": 0.004
+            },
+            "searches_per_task": {
+              "delta": -0.117,
+              "lo": -0.142,
+              "hi": -0.092
+            }
+          }
+        },
+        "grpo_agent": {
+          "base_agent": {
+            "wins": 3,
+            "losses": 22,
+            "ties": 975,
+            "accuracy": {
+              "delta": -0.019,
+              "lo": -0.029,
+              "hi": -0.009
+            },
+            "searches_per_task": {
+              "delta": 0.003,
+              "lo": -0.005,
+              "hi": 0.011
+            }
+          },
+          "sft_agent": {
+            "wins": 16,
+            "losses": 22,
+            "ties": 962,
+            "accuracy": {
+              "delta": -0.006,
+              "lo": -0.018,
+              "hi": 0.006
+            },
+            "searches_per_task": {
+              "delta": 0.123,
+              "lo": 0.097,
+              "hi": 0.149
+            }
+          },
+          "free_agent": {
+            "wins": 14,
+            "losses": 5,
+            "ties": 981,
+            "accuracy": {
+              "delta": 0.009,
+              "lo": 0.001,
+              "hi": 0.018
+            },
+            "searches_per_task": {
+              "delta": 0.062,
+              "lo": 0.043,
+              "hi": 0.083
+            }
+          },
+          "opd_agent": {
+            "wins": 2,
+            "losses": 12,
+            "ties": 986,
+            "accuracy": {
+              "delta": -0.01,
+              "lo": -0.017,
+              "hi": -0.003
+            },
+            "searches_per_task": {
+              "delta": 0.002,
+              "lo": -0.005,
+              "hi": 0.009
+            }
+          },
+          "step_agent": {
+            "wins": 2,
+            "losses": 15,
+            "ties": 983,
+            "accuracy": {
+              "delta": -0.013,
+              "lo": -0.022,
+              "hi": -0.005
+            },
+            "searches_per_task": {
+              "delta": 0.006,
+              "lo": 0.0,
+              "hi": 0.013
+            }
+          }
+        },
+        "opd_agent": {
+          "base_agent": {
+            "wins": 8,
+            "losses": 17,
+            "ties": 975,
+            "accuracy": {
+              "delta": -0.009,
+              "lo": -0.019,
+              "hi": 0.0
+            },
+            "searches_per_task": {
+              "delta": 0.001,
+              "lo": -0.009,
+              "hi": 0.011
+            }
+          },
+          "sft_agent": {
+            "wins": 20,
+            "losses": 16,
+            "ties": 964,
+            "accuracy": {
+              "delta": 0.004,
+              "lo": -0.008,
+              "hi": 0.016
+            },
+            "searches_per_task": {
+              "delta": 0.121,
+              "lo": 0.095,
+              "hi": 0.146
+            }
+          },
+          "grpo_agent": {
+            "wins": 12,
+            "losses": 2,
+            "ties": 986,
+            "accuracy": {
+              "delta": 0.01,
+              "lo": 0.003,
+              "hi": 0.017
+            },
+            "searches_per_task": {
+              "delta": -0.002,
+              "lo": -0.009,
+              "hi": 0.005
+            }
+          },
+          "free_agent": {
+            "wins": 22,
+            "losses": 3,
+            "ties": 975,
+            "accuracy": {
+              "delta": 0.019,
+              "lo": 0.01,
+              "hi": 0.028
+            },
+            "searches_per_task": {
+              "delta": 0.06,
+              "lo": 0.042,
+              "hi": 0.08
+            }
+          },
+          "step_agent": {
+            "wins": 3,
+            "losses": 6,
+            "ties": 991,
+            "accuracy": {
+              "delta": -0.003,
+              "lo": -0.009,
+              "hi": 0.003
+            },
+            "searches_per_task": {
+              "delta": 0.004,
+              "lo": 0.0,
+              "hi": 0.01
+            }
+          }
+        }
+      },
+      "bootstrap": {
+        "unit": "support_id_or_task",
+        "seed": 20261223,
+        "resamples": 2000,
+        "clusters": 1000
+      }
+    },
+    "strict": {
+      "arms": {
+        "base": {
+          "total": 1000,
+          "correct": 881,
+          "accuracy": 0.881,
+          "searches": 22,
+          "searches_per_task": 0.022,
+          "support_read": 0,
+          "reads_correcting": 3,
+          "reads_harming": 2,
+          "ineffective_read_rate": 0.8636363636363636,
+          "mean_steps": 1.022,
+          "tasks_read": 14,
+          "closed_correct": 880,
+          "top1_correct": 854,
+          "corrected": 3,
+          "harmed": 2,
+          "skipped_possible_top1_corrections": 49,
+          "no_correction_rate": 0.7857142857142857,
+          "labeled_reads": 14,
+          "support_miss_rate": 1.0,
+          "prediction_hashes": {
+            "closed": "a1748bbb1b7b4aa995961188a4f78177e4289177c723af2b23d89daa1e0f6c39",
+            "top1": "4d0e37ee9900e87ccf1b6f1d0b5f20a2c5dc6d414f72b5c87d92abc83e979c1f",
+            "agent": "47064555e1155c9fe53c36002f6d32b635324e6c17284d8a0f3478360c518a24"
+          }
+        },
+        "sft": {
+          "total": 1000,
+          "correct": 873,
+          "accuracy": 0.873,
+          "searches": 165,
+          "searches_per_task": 0.165,
+          "support_read": 0,
+          "reads_correcting": 25,
+          "reads_harming": 32,
+          "ineffective_read_rate": 0.8484848484848485,
+          "mean_steps": 1.165,
+          "tasks_read": 105,
+          "closed_correct": 880,
+          "top1_correct": 801,
+          "corrected": 15,
+          "harmed": 22,
+          "skipped_possible_top1_corrections": 27,
+          "no_correction_rate": 0.8571428571428571,
+          "labeled_reads": 136,
+          "support_miss_rate": 1.0,
+          "prediction_hashes": {
+            "closed": "452ad39b90942bdc3d25284f8f80a1b6bc25c903cd46091e236889fd9ead05fd",
+            "top1": "4250474df1cb34bf121ec0df9a6f1d9f986f3a4eaf11a4a3e805c72eb2b8407f",
+            "agent": "b54f027416e499ebf330a6bd9243ac7dd605310fa943327b0b7a557ee1049b18"
+          }
+        },
+        "grpo": {
+          "total": 1000,
+          "correct": 899,
+          "accuracy": 0.899,
+          "searches": 20,
+          "searches_per_task": 0.02,
+          "support_read": 0,
+          "reads_correcting": 3,
+          "reads_harming": 2,
+          "ineffective_read_rate": 0.85,
+          "mean_steps": 1.02,
+          "tasks_read": 14,
+          "closed_correct": 898,
+          "top1_correct": 846,
+          "corrected": 3,
+          "harmed": 2,
+          "skipped_possible_top1_corrections": 35,
+          "no_correction_rate": 0.7857142857142857,
+          "labeled_reads": 17,
+          "support_miss_rate": 1.0,
+          "prediction_hashes": {
+            "closed": "3dab415fafbddd26e2075326a6e39f151774505aea50ef5530b554b181eb1b58",
+            "top1": "109a0e00233b7435c480ff7fa912e3677694f18905326013d340b5c567768d3d",
+            "agent": "6a20f586a2bb6541d216281a7f0080cd9fa91d56c0f0a859651453743e99762e"
+          }
+        },
+        "free": {
+          "total": 1000,
+          "correct": 897,
+          "accuracy": 0.897,
+          "searches": 95,
+          "searches_per_task": 0.095,
+          "support_read": 0,
+          "reads_correcting": 14,
+          "reads_harming": 16,
+          "ineffective_read_rate": 0.8526315789473684,
+          "mean_steps": 1.095,
+          "tasks_read": 55,
+          "closed_correct": 899,
+          "top1_correct": 855,
+          "corrected": 10,
+          "harmed": 12,
+          "skipped_possible_top1_corrections": 30,
+          "no_correction_rate": 0.8181818181818182,
+          "labeled_reads": 66,
+          "support_miss_rate": 1.0,
+          "prediction_hashes": {
+            "closed": "15d6bcefddc65d3b9a7e92a14c2f36539c98a8a0c71282b7f3ed3f98b74beb93",
+            "top1": "9f7bb097bf663ccbb00c0506daf57c8be6045e56b4346aee75c7a199fb1537a0",
+            "agent": "e65701df818d69b21b65e4a0cf8d6783aa7f36d386b5e6bb956ee57ee1aa08e6"
+          }
+        },
+        "opd": {
+          "total": 1000,
+          "correct": 888,
+          "accuracy": 0.888,
+          "searches": 21,
+          "searches_per_task": 0.021,
+          "support_read": 0,
+          "reads_correcting": 4,
+          "reads_harming": 4,
+          "ineffective_read_rate": 0.8095238095238095,
+          "mean_steps": 1.021,
+          "tasks_read": 16,
+          "closed_correct": 888,
+          "top1_correct": 838,
+          "corrected": 4,
+          "harmed": 4,
+          "skipped_possible_top1_corrections": 37,
+          "no_correction_rate": 0.75,
+          "labeled_reads": 19,
+          "support_miss_rate": 1.0,
+          "prediction_hashes": {
+            "closed": "022466387fd24cec71c75b976f37f675e9617696c4587e59c4a5dd60da3b94e3",
+            "top1": "65bf8b9484cfb82e405e101f67f138f0aa683dc12e5686e93c288a9350d99c75",
+            "agent": "b7c3876a2319fd015b3fa829d77354288bf755b912d652dd76fda93523693831"
+          }
+        },
+        "step": {
+          "total": 1000,
+          "correct": 884,
+          "accuracy": 0.884,
+          "searches": 26,
+          "searches_per_task": 0.026,
+          "support_read": 0,
+          "reads_correcting": 5,
+          "reads_harming": 6,
+          "ineffective_read_rate": 0.8076923076923077,
+          "mean_steps": 1.026,
+          "tasks_read": 19,
+          "closed_correct": 885,
+          "top1_correct": 833,
+          "corrected": 5,
+          "harmed": 6,
+          "skipped_possible_top1_corrections": 36,
+          "no_correction_rate": 0.7368421052631579,
+          "labeled_reads": 24,
+          "support_miss_rate": 1.0,
+          "prediction_hashes": {
+            "closed": "3d934945a4fcdda143b9616d9dfdc238b0862a3db3d03d3bc1e4c61464e9e3c1",
+            "top1": "d029fd3ea9dcde7b43a5e55e49af0127e56688ced9261f85fcf745b696eafc8d",
+            "agent": "208dd4e88163863da06d0d7eb18677200a4a8e4d2115cdcd593392a5ead53835"
+          }
+        }
+      },
+      "paired": {
+        "sft_agent": {
+          "base_agent": {
+            "wins": 31,
+            "losses": 23,
+            "ties": 946,
+            "accuracy": {
+              "delta": 0.008,
+              "lo": -0.007,
+              "hi": 0.022
+            },
+            "searches_per_task": {
+              "delta": -0.143,
+              "lo": -0.173,
+              "hi": -0.113
+            }
+          },
+          "grpo_agent": {
+            "wins": 39,
+            "losses": 13,
+            "ties": 948,
+            "accuracy": {
+              "delta": 0.026,
+              "lo": 0.012,
+              "hi": 0.04
+            },
+            "searches_per_task": {
+              "delta": -0.145,
+              "lo": -0.174,
+              "hi": -0.115
+            }
+          },
+          "free_agent": {
+            "wins": 40,
+            "losses": 16,
+            "ties": 944,
+            "accuracy": {
+              "delta": 0.024,
+              "lo": 0.009,
+              "hi": 0.039
+            },
+            "searches_per_task": {
+              "delta": -0.07,
+              "lo": -0.094,
+              "hi": -0.046
+            }
+          },
+          "opd_agent": {
+            "wins": 31,
+            "losses": 16,
+            "ties": 953,
+            "accuracy": {
+              "delta": 0.015,
+              "lo": 0.001,
+              "hi": 0.028
+            },
+            "searches_per_task": {
+              "delta": -0.144,
+              "lo": -0.173,
+              "hi": -0.114
+            }
+          },
+          "step_agent": {
+            "wins": 25,
+            "losses": 14,
+            "ties": 961,
+            "accuracy": {
+              "delta": 0.011,
+              "lo": -0.002,
+              "hi": 0.023
+            },
+            "searches_per_task": {
+              "delta": -0.139,
+              "lo": -0.167,
+              "hi": -0.11
+            }
+          }
+        },
+        "grpo_agent": {
+          "base_agent": {
+            "wins": 4,
+            "losses": 22,
+            "ties": 974,
+            "accuracy": {
+              "delta": -0.018,
+              "lo": -0.028,
+              "hi": -0.008
+            },
+            "searches_per_task": {
+              "delta": 0.002,
+              "lo": -0.007,
+              "hi": 0.011
+            }
+          },
+          "sft_agent": {
+            "wins": 13,
+            "losses": 39,
+            "ties": 948,
+            "accuracy": {
+              "delta": -0.026,
+              "lo": -0.04,
+              "hi": -0.012
+            },
+            "searches_per_task": {
+              "delta": 0.145,
+              "lo": 0.115,
+              "hi": 0.174
+            }
+          },
+          "free_agent": {
+            "wins": 10,
+            "losses": 12,
+            "ties": 978,
+            "accuracy": {
+              "delta": -0.002,
+              "lo": -0.012,
+              "hi": 0.007
+            },
+            "searches_per_task": {
+              "delta": 0.075,
+              "lo": 0.053,
+              "hi": 0.1
+            }
+          },
+          "opd_agent": {
+            "wins": 3,
+            "losses": 14,
+            "ties": 983,
+            "accuracy": {
+              "delta": -0.011,
+              "lo": -0.02,
+              "hi": -0.003
+            },
+            "searches_per_task": {
+              "delta": 0.001,
+              "lo": -0.007,
+              "hi": 0.009
+            }
+          },
+          "step_agent": {
+            "wins": 2,
+            "losses": 17,
+            "ties": 981,
+            "accuracy": {
+              "delta": -0.015,
+              "lo": -0.024,
+              "hi": -0.007
+            },
+            "searches_per_task": {
+              "delta": 0.006,
+              "lo": -0.001,
+              "hi": 0.014
+            }
+          }
+        },
+        "opd_agent": {
+          "base_agent": {
+            "wins": 8,
+            "losses": 15,
+            "ties": 977,
+            "accuracy": {
+              "delta": -0.007,
+              "lo": -0.016,
+              "hi": 0.002
+            },
+            "searches_per_task": {
+              "delta": 0.001,
+              "lo": -0.01,
+              "hi": 0.012
+            }
+          },
+          "sft_agent": {
+            "wins": 16,
+            "losses": 31,
+            "ties": 953,
+            "accuracy": {
+              "delta": -0.015,
+              "lo": -0.028,
+              "hi": -0.001
+            },
+            "searches_per_task": {
+              "delta": 0.144,
+              "lo": 0.114,
+              "hi": 0.173
+            }
+          },
+          "grpo_agent": {
+            "wins": 14,
+            "losses": 3,
+            "ties": 983,
+            "accuracy": {
+              "delta": 0.011,
+              "lo": 0.003,
+              "hi": 0.019
+            },
+            "searches_per_task": {
+              "delta": -0.001,
+              "lo": -0.009,
+              "hi": 0.007
+            }
+          },
+          "free_agent": {
+            "wins": 20,
+            "losses": 11,
+            "ties": 969,
+            "accuracy": {
+              "delta": 0.009,
+              "lo": -0.002,
+              "hi": 0.02
+            },
+            "searches_per_task": {
+              "delta": 0.074,
+              "lo": 0.053,
+              "hi": 0.098
+            }
+          },
+          "step_agent": {
+            "wins": 3,
+            "losses": 7,
+            "ties": 990,
+            "accuracy": {
+              "delta": -0.004,
+              "lo": -0.01,
+              "hi": 0.002
+            },
+            "searches_per_task": {
+              "delta": 0.005,
+              "lo": 0.0,
+              "hi": 0.012
+            }
+          }
+        }
+      },
+      "bootstrap": {
+        "unit": "support_id_or_task",
+        "seed": 20261223,
+        "resamples": 2000,
+        "clusters": 1000
+      }
+    }
+  }
+}

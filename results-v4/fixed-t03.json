@@ -1,0 +1,69 @@
+[
+  {
+    "task_id": "t03",
+    "turn_id": 0,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Project3"
+    },
+    "return": {
+      "hits": [
+        {
+          "id": "Project3",
+          "topic": "Project3"
+        }
+      ]
+    },
+    "evidence_ids": [
+      "Project3"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.039,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t03",
+    "turn_id": 1,
+    "context_version": "lexical-v2",
+    "action": "open_document",
+    "parameters": {
+      "ids": [
+        "Project3"
+      ]
+    },
+    "return": {
+      "Project3": {
+        "topic": "Project3",
+        "related": "Depot3"
+      }
+    },
+    "evidence_ids": [
+      "Project3"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.028,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t03",
+    "turn_id": 2,
+    "context_version": "lexical-v2",
+    "action": "abstain",
+    "parameters": {},
+    "return": {},
+    "evidence_ids": [],
+    "tool_error": null,
+    "elapsed_ms": 0.027,
+    "tokens": 0,
+    "executed": false,
+    "stop_reason": "abstain",
+    "redundant": false
+  }
+]

@@ -1,0 +1,3022 @@
+{
+  "training": {
+    "sft": {
+      "questions": 2048,
+      "actions": 2363,
+      "teacher_reads": [
+        1762,
+        257,
+        29
+      ],
+      "updates": 74,
+      "mean_loss": 1.426658403849379,
+      "seconds": 72.465,
+      "l2_change": 0.8902644260274585,
+      "trainable": 1605632,
+      "forward_tokens": 483525,
+      "tokens_per_second": 6672.55,
+      "allocated_gib": 8.946,
+      "reserved_gib": 12.215,
+      "adapter_sha256": "1744f3e472cc29c703e77e5415afdc9d7e34196a645dfba5a3165bf350d2f4bc"
+    },
+    "grpo": {
+      "questions": 1024,
+      "actions": 4229,
+      "rollouts": 4096,
+      "signal_groups": 136,
+      "updates": 110,
+      "seconds": 84.481,
+      "l2_change": 0.1985654315897761,
+      "trainable": 1605632,
+      "forward_tokens": 394088,
+      "tokens_per_second": 4664.79,
+      "allocated_gib": 8.108,
+      "reserved_gib": 12.377,
+      "adapter_sha256": "909e3344ae3f74bae430f9fa6b20728045669d92ca8fa6a4540ec59be1ffd394"
+    }
+  },
+  "config": {
+    "model": "Qwen3-1.7B",
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "libraries": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "accelerate": "1.15.0",
+      "safetensors": "0.8.0",
+      "numpy": "1.26.4",
+      "verl": "0.6.0",
+      "omegaconf": "2.3.0",
+      "tokenizers": "0.22.2"
+    },
+    "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "cuda": "12.8",
+    "train_digest": "6723e555ecf9a414da195b951f257dbcad5d89fb8c7363e1046577057c013f98",
+    "seed": 20261223,
+    "sft_lr": 3e-05,
+    "batch": 32,
+    "rl_lr": 5e-06,
+    "rl_batch": 16,
+    "rl_count": 1024,
+    "micro": 8,
+    "read_cost": 0.08,
+    "group": 4,
+    "temperature": 1.35,
+    "clip": 0.2,
+    "kl": 0.02,
+    "updates": 2,
+    "doc_tokens": 88,
+    "instruction": "Answer the science question. Output a single letter A-D for the best option. If unsure, E reads the next search result when available. Results may be irrelevant.",
+    "smoke": false
+  },
+  "comparison": {
+    "calibration": {
+      "threshold": 0.98,
+      "budget": 0.25,
+      "valid_sha256": "be75c4cb25dd414b15f0a4e53ba5d00836e805b60837a6e8a91e600ca131edb1",
+      "valid": {
+        "total": 1000,
+        "correct": 906,
+        "searches": 33,
+        "wins": 19,
+        "losses": 3
+      }
+    },
+    "from_combined_to_train_only": {
+      "base_closed": {
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "base_top1": {
+        "changed": 89,
+        "wins": 11,
+        "losses": 75
+      },
+      "sft_closed": {
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "sft_top1": {
+        "changed": 116,
+        "wins": 16,
+        "losses": 96
+      },
+      "sft_agent": {
+        "changed": 31,
+        "wins": 3,
+        "losses": 28
+      },
+      "grpo_closed": {
+        "changed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "grpo_top1": {
+        "changed": 90,
+        "wins": 10,
+        "losses": 80
+      },
+      "grpo_agent": {
+        "changed": 5,
+        "wins": 0,
+        "losses": 5
+      }
+    },
+    "test": {
+      "gate": {
+        "total": 1000,
+        "correct": 888,
+        "searches": 42,
+        "wins": 12,
+        "losses": 4
+      },
+      "base_closed_to_top1": {
+        "changed": 103,
+        "wins": 67,
+        "losses": 29
+      },
+      "sft_closed_to_top1": {
+        "changed": 140,
+        "wins": 65,
+        "losses": 64
+      },
+      "sft_closed_to_agent": {
+        "changed": 34,
+        "wins": 25,
+        "losses": 7
+      },
+      "grpo_closed_to_top1": {
+        "changed": 101,
+        "wins": 56,
+        "losses": 38
+      },
+      "grpo_closed_to_agent": {
+        "changed": 7,
+        "wins": 6,
+        "losses": 0
+      }
+    },
+    "strict": {
+      "gate": {
+        "total": 1000,
+        "correct": 879,
+        "searches": 42,
+        "wins": 7,
+        "losses": 8
+      },
+      "base_closed_to_top1": {
+        "changed": 139,
+        "wins": 51,
+        "losses": 77
+      },
+      "sft_closed_to_top1": {
+        "changed": 171,
+        "wins": 38,
+        "losses": 117
+      },
+      "sft_closed_to_agent": {
+        "changed": 42,
+        "wins": 15,
+        "losses": 22
+      },
+      "grpo_closed_to_top1": {
+        "changed": 141,
+        "wins": 38,
+        "losses": 90
+      },
+      "grpo_closed_to_agent": {
+        "changed": 6,
+        "wins": 3,
+        "losses": 2
+      }
+    }
+  },
+  "audit": {
+    "ok": true,
+    "supervised": 2048,
+    "sft_actions": 2363,
+    "groups": 1024,
+    "sampled": 4096,
+    "rl_actions": 4229,
+    "variable_outcome_groups": 106,
+    "only_cost_varies": 30,
+    "no_signal": 888,
+    "reads_distribution": [
+      3987,
+      85,
+      24
+    ]
+  },
+  "data": {
+    "ready": {
+      "dropped_train": {
+        "duplicate_options": 33,
+        "held_document": 3,
+        "held_question": 49,
+        "train_document": 14,
+        "train_question": 146
+      },
+      "eligible_train": 11434,
+      "input_sha256": "7f3312f6ac6b09970b32942d106a8c44ec0dad46a0369f17d635aff8e348a87c",
+      "raw_counts": {
+        "test": 1000,
+        "train": 11679,
+        "valid": 1000
+      },
+      "retrieval": {
+        "b": 0.75,
+        "k1": 1.5,
+        "query": "question",
+        "stop_words": [
+          "a",
+          "an",
+          "and",
+          "are",
+          "as",
+          "at",
+          "be",
+          "been",
+          "being",
+          "by",
+          "can",
+          "could",
+          "did",
+          "do",
+          "does",
+          "for",
+          "from",
+          "had",
+          "has",
+          "have",
+          "how",
+          "in",
+          "into",
+          "is",
+          "it",
+          "its",
+          "may",
+          "of",
+          "on",
+          "or",
+          "our",
+          "that",
+          "the",
+          "their",
+          "these",
+          "they",
+          "this",
+          "those",
+          "to",
+          "was",
+          "we",
+          "were",
+          "what",
+          "when",
+          "where",
+          "which",
+          "who",
+          "whom",
+          "whose",
+          "why",
+          "will",
+          "with",
+          "would",
+          "you",
+          "your"
+        ],
+        "top_k": 2
+      },
+      "seed": 1729,
+      "source": "https://s3-us-west-2.amazonaws.com/ai2-website/data/SciQ.zip",
+      "splits": {
+        "test": {
+          "count": 1000,
+          "coverage": 1.0,
+          "documents": 11131,
+          "duplicate_correct_text": 2,
+          "duplicate_options": 9,
+          "found_at_1": 634,
+          "found_at_2": 746,
+          "gold": {
+            "A": 235,
+            "B": 241,
+            "C": 259,
+            "D": 265
+          },
+          "pool_sha256": "5dc2d2c16d9403613cae18f5a4e72482746b793d9769f0f36737bd937fbbb337",
+          "recall_at_1": 0.7171945701357466,
+          "recall_at_2": 0.8438914027149321,
+          "sha256": "ae97e236b717a322e91171566d84f00bcd4da3fcbe74986aa6227218ab6d5843",
+          "with_hits": 1000,
+          "with_support": 884,
+          "with_two_hits": 1000
+        },
+        "train": {
+          "count": 2048,
+          "coverage": 1.0,
+          "documents": 10247,
+          "duplicate_correct_text": 0,
+          "duplicate_options": 0,
+          "found_at_1": 1376,
+          "found_at_2": 1541,
+          "gold": {
+            "A": 533,
+            "B": 506,
+            "C": 512,
+            "D": 497
+          },
+          "pool_sha256": "c8f67e920264f8b578a778cf750e07417629b7d569ea5c18a9df0a81a81e27cf",
+          "recall_at_1": 0.7502726281352236,
+          "recall_at_2": 0.8402399127589967,
+          "sha256": "f0b43da009250ef0583fe49c5a01c0bb2142978089f1d6522916694a1b98b157",
+          "with_hits": 2048,
+          "with_support": 1834,
+          "with_two_hits": 2048
+        },
+        "valid": {
+          "count": 1000,
+          "coverage": 1.0,
+          "documents": 11134,
+          "duplicate_correct_text": 0,
+          "duplicate_options": 2,
+          "found_at_1": 662,
+          "found_at_2": 758,
+          "gold": {
+            "A": 263,
+            "B": 235,
+            "C": 256,
+            "D": 246
+          },
+          "pool_sha256": "dbdfd9beb7f025641a659f52d644cb633d0b6fd0f7b16caf0662233d69d220ed",
+          "recall_at_1": 0.7463359639233371,
+          "recall_at_2": 0.85456595264938,
+          "sha256": "be75c4cb25dd414b15f0a4e53ba5d00836e805b60837a6e8a91e600ca131edb1",
+          "with_hits": 1000,
+          "with_support": 887,
+          "with_two_hits": 1000
+        }
+      }
+    },
+    "strict": {
+      "changed_test_rankings": 786,
+      "condition": "train_documents_only",
+      "input_sha256": "7f3312f6ac6b09970b32942d106a8c44ec0dad46a0369f17d635aff8e348a87c",
+      "retrieval": {
+        "b": 0.75,
+        "k1": 1.5,
+        "query": "question",
+        "stop_words": [
+          "a",
+          "an",
+          "and",
+          "are",
+          "as",
+          "at",
+          "be",
+          "been",
+          "being",
+          "by",
+          "can",
+          "could",
+          "did",
+          "do",
+          "does",
+          "for",
+          "from",
+          "had",
+          "has",
+          "have",
+          "how",
+          "in",
+          "into",
+          "is",
+          "it",
+          "its",
+          "may",
+          "of",
+          "on",
+          "or",
+          "our",
+          "that",
+          "the",
+          "their",
+          "these",
+          "they",
+          "this",
+          "those",
+          "to",
+          "was",
+          "we",
+          "were",
+          "what",
+          "when",
+          "where",
+          "which",
+          "who",
+          "whom",
+          "whose",
+          "why",
+          "will",
+          "with",
+          "would",
+          "you",
+          "your"
+        ],
+        "top_k": 2
+      },
+      "source_manifest_sha256": "e8ce0d82d3c5138d288201b6ff0294f04f5b831108604445d267741ead6e9c4d",
+      "source_test_sha256": "ae97e236b717a322e91171566d84f00bcd4da3fcbe74986aa6227218ab6d5843",
+      "source_train_pool_sha256": "c8f67e920264f8b578a778cf750e07417629b7d569ea5c18a9df0a81a81e27cf",
+      "source_train_sha256": "f0b43da009250ef0583fe49c5a01c0bb2142978089f1d6522916694a1b98b157",
+      "splits": {
+        "test": {
+          "count": 1000,
+          "coverage": 1.0,
+          "documents": 10247,
+          "duplicate_correct_text": 2,
+          "duplicate_options": 9,
+          "found_at_1": 0,
+          "found_at_2": 0,
+          "gold": {
+            "A": 235,
+            "B": 241,
+            "C": 259,
+            "D": 265
+          },
+          "pool_sha256": "c8f67e920264f8b578a778cf750e07417629b7d569ea5c18a9df0a81a81e27cf",
+          "recall_at_1": 0.0,
+          "recall_at_2": 0.0,
+          "sha256": "99f09b6f8a171ee0512d3f9363864bddd8a5b199fac9685f2410c5de69933aa3",
+          "with_hits": 1000,
+          "with_support": 884,
+          "with_two_hits": 1000
+        },
+        "train": {
+          "count": 2048,
+          "coverage": 1.0,
+          "documents": 10247,
+          "duplicate_correct_text": 0,
+          "duplicate_options": 0,
+          "found_at_1": 1376,
+          "found_at_2": 1541,
+          "gold": {
+            "A": 533,
+            "B": 506,
+            "C": 512,
+            "D": 497
+          },
+          "pool_sha256": "c8f67e920264f8b578a778cf750e07417629b7d569ea5c18a9df0a81a81e27cf",
+          "recall_at_1": 0.7502726281352236,
+          "recall_at_2": 0.8402399127589967,
+          "sha256": "f0b43da009250ef0583fe49c5a01c0bb2142978089f1d6522916694a1b98b157",
+          "with_hits": 2048,
+          "with_support": 1834,
+          "with_two_hits": 2048
+        }
+      },
+      "test_support_overlap": 0,
+      "test_with_fewer_than_two_hits": 0
+    }
+  },
+  "valid": {
+    "split": "valid",
+    "total": 1000,
+    "data_sha256": "be75c4cb25dd414b15f0a4e53ba5d00836e805b60837a6e8a91e600ca131edb1",
+    "duplicate_options": {
+      "any": 2,
+      "gold": 0
+    },
+    "support": {
+      "labeled": 887,
+      "no_support": 113,
+      "miss": 129,
+      "top1": 662,
+      "top2": 96,
+      "recall_at_1": 0.7463359639233371,
+      "recall_at_2": 0.85456595264938
+    },
+    "stage_order": [
+      "base_closed",
+      "base_top1",
+      "sft_closed",
+      "sft_top1",
+      "sft_agent",
+      "grpo_closed",
+      "grpo_top1",
+      "grpo_agent"
+    ],
+    "stages": {
+      "base_closed": {
+        "total": 1000,
+        "correct": 890,
+        "accuracy": 0.89,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "5364242a2bceccb819697a04e03f7b14d3fe0393e4bbd8b6439114c769ea1fb4",
+        "tokens": 92063,
+        "tokens_per_task": 92.063,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 887,
+          "correct": 801,
+          "accuracy": 0.90304396843292,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 758,
+          "correct": 685,
+          "accuracy": 0.9036939313984169,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 113,
+            "correct": 89,
+            "accuracy": 0.7876106194690266,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 129,
+            "correct": 116,
+            "accuracy": 0.8992248062015504,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 662,
+            "correct": 589,
+            "accuracy": 0.8897280966767371,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 96,
+            "correct": 96,
+            "accuracy": 1.0,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          }
+        }
+      },
+      "base_top1": {
+        "total": 1000,
+        "correct": 926,
+        "accuracy": 0.926,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 662,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "5ec31d75b3488be9ff7f6525ae21da5f5cac6c95e5a5ad9326b59810227abcc3",
+        "tokens": 156768,
+        "tokens_per_task": 156.768,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.079913606911447,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 887,
+          "correct": 842,
+          "accuracy": 0.9492671927846674,
+          "searches": 887,
+          "searches_per_task": 1.0,
+          "support_read": 662
+        },
+        "retrievable": {
+          "total": 758,
+          "correct": 723,
+          "accuracy": 0.9538258575197889,
+          "searches": 758,
+          "searches_per_task": 1.0,
+          "support_read": 662
+        },
+        "by_support": {
+          "no_support": {
+            "total": 113,
+            "correct": 84,
+            "accuracy": 0.7433628318584071,
+            "searches": 113,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 129,
+            "correct": 119,
+            "accuracy": 0.9224806201550387,
+            "searches": 129,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 662,
+            "correct": 634,
+            "accuracy": 0.9577039274924471,
+            "searches": 662,
+            "searches_per_task": 1.0,
+            "support_read": 662
+          },
+          "top2": {
+            "total": 96,
+            "correct": 89,
+            "accuracy": 0.9270833333333334,
+            "searches": 96,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_closed": {
+        "total": 1000,
+        "correct": 888,
+        "accuracy": 0.888,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "1fcc82ac3e969c7de9565c80595684bc3b559784ae3f586cc082a2bc41f70279",
+        "tokens": 92063,
+        "tokens_per_task": 92.063,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 887,
+          "correct": 798,
+          "accuracy": 0.8996617812852311,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 758,
+          "correct": 684,
+          "accuracy": 0.9023746701846965,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 113,
+            "correct": 90,
+            "accuracy": 0.7964601769911505,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 129,
+            "correct": 114,
+            "accuracy": 0.8837209302325582,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 662,
+            "correct": 591,
+            "accuracy": 0.8927492447129909,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 96,
+            "correct": 93,
+            "accuracy": 0.96875,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_top1": {
+        "total": 1000,
+        "correct": 901,
+        "accuracy": 0.901,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 662,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "8c96ecd4facbbaef8763b59970f67447c321a7ce994f555c67f4635df88634aa",
+        "tokens": 156768,
+        "tokens_per_task": 156.768,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.1098779134295227,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 887,
+          "correct": 820,
+          "accuracy": 0.9244644870349493,
+          "searches": 887,
+          "searches_per_task": 1.0,
+          "support_read": 662
+        },
+        "retrievable": {
+          "total": 758,
+          "correct": 707,
+          "accuracy": 0.9327176781002638,
+          "searches": 758,
+          "searches_per_task": 1.0,
+          "support_read": 662
+        },
+        "by_support": {
+          "no_support": {
+            "total": 113,
+            "correct": 81,
+            "accuracy": 0.7168141592920354,
+            "searches": 113,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 129,
+            "correct": 113,
+            "accuracy": 0.875968992248062,
+            "searches": 129,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 662,
+            "correct": 618,
+            "accuracy": 0.9335347432024169,
+            "searches": 662,
+            "searches_per_task": 1.0,
+            "support_read": 662
+          },
+          "top2": {
+            "total": 96,
+            "correct": 89,
+            "accuracy": 0.9270833333333334,
+            "searches": 96,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_agent": {
+        "total": 1000,
+        "correct": 901,
+        "accuracy": 0.901,
+        "searches": 131,
+        "searches_per_task": 0.131,
+        "support_read": 65,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "08eb90d888466240e433cbd76ab3ffa1741b741313c47153f6feca6a196b1695",
+        "tokens": 114913,
+        "tokens_per_task": 114.913,
+        "search_counts": [
+          898,
+          73,
+          29
+        ],
+        "calls_per_correct": 0.1453940066592675,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 887,
+          "correct": 809,
+          "accuracy": 0.9120631341600902,
+          "searches": 99,
+          "searches_per_task": 0.11161217587373168,
+          "support_read": 65
+        },
+        "retrievable": {
+          "total": 758,
+          "correct": 698,
+          "accuracy": 0.920844327176781,
+          "searches": 75,
+          "searches_per_task": 0.09894459102902374,
+          "support_read": 65
+        },
+        "by_support": {
+          "no_support": {
+            "total": 113,
+            "correct": 92,
+            "accuracy": 0.8141592920353983,
+            "searches": 32,
+            "searches_per_task": 0.2831858407079646,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 129,
+            "correct": 111,
+            "accuracy": 0.8604651162790697,
+            "searches": 24,
+            "searches_per_task": 0.18604651162790697,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 662,
+            "correct": 604,
+            "accuracy": 0.9123867069486404,
+            "searches": 66,
+            "searches_per_task": 0.09969788519637462,
+            "support_read": 61
+          },
+          "top2": {
+            "total": 96,
+            "correct": 94,
+            "accuracy": 0.9791666666666666,
+            "searches": 9,
+            "searches_per_task": 0.09375,
+            "support_read": 4
+          }
+        }
+      },
+      "grpo_closed": {
+        "total": 1000,
+        "correct": 892,
+        "accuracy": 0.892,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "3f5282b151df01383090af1b641327d483eaf5f31ff18821970059f796dfcae9",
+        "tokens": 92063,
+        "tokens_per_task": 92.063,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 887,
+          "correct": 799,
+          "accuracy": 0.9007891770011274,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 758,
+          "correct": 683,
+          "accuracy": 0.9010554089709762,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 113,
+            "correct": 93,
+            "accuracy": 0.8230088495575221,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 129,
+            "correct": 116,
+            "accuracy": 0.8992248062015504,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 662,
+            "correct": 590,
+            "accuracy": 0.8912386706948641,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 96,
+            "correct": 93,
+            "accuracy": 0.96875,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          }
+        }
+      },
+      "grpo_top1": {
+        "total": 1000,
+        "correct": 931,
+        "accuracy": 0.931,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 662,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "13a02833e310f7e295d49516149203181ba32bd08bbe34d66013a3161f5f04af",
+        "tokens": 156768,
+        "tokens_per_task": 156.768,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.0741138560687433,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 887,
+          "correct": 843,
+          "accuracy": 0.9503945885005637,
+          "searches": 887,
+          "searches_per_task": 1.0,
+          "support_read": 662
+        },
+        "retrievable": {
+          "total": 758,
+          "correct": 724,
+          "accuracy": 0.9551451187335093,
+          "searches": 758,
+          "searches_per_task": 1.0,
+          "support_read": 662
+        },
+        "by_support": {
+          "no_support": {
+            "total": 113,
+            "correct": 88,
+            "accuracy": 0.7787610619469026,
+            "searches": 113,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 129,
+            "correct": 119,
+            "accuracy": 0.9224806201550387,
+            "searches": 129,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 662,
+            "correct": 633,
+            "accuracy": 0.9561933534743202,
+            "searches": 662,
+            "searches_per_task": 1.0,
+            "support_read": 662
+          },
+          "top2": {
+            "total": 96,
+            "correct": 91,
+            "accuracy": 0.9479166666666666,
+            "searches": 96,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          }
+        }
+      },
+      "grpo_agent": {
+        "total": 1000,
+        "correct": 897,
+        "accuracy": 0.897,
+        "searches": 12,
+        "searches_per_task": 0.012,
+        "support_read": 7,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "d17a08053eea9266a83f408bdf788c978a119ce095ca7353478b5926cb782400",
+        "tokens": 94143,
+        "tokens_per_task": 94.143,
+        "search_counts": [
+          990,
+          8,
+          2
+        ],
+        "calls_per_correct": 0.013377926421404682,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 887,
+          "correct": 804,
+          "accuracy": 0.9064261555806088,
+          "searches": 11,
+          "searches_per_task": 0.012401352874859075,
+          "support_read": 7
+        },
+        "retrievable": {
+          "total": 758,
+          "correct": 689,
+          "accuracy": 0.9089709762532981,
+          "searches": 7,
+          "searches_per_task": 0.009234828496042216,
+          "support_read": 7
+        },
+        "by_support": {
+          "no_support": {
+            "total": 113,
+            "correct": 93,
+            "accuracy": 0.8230088495575221,
+            "searches": 1,
+            "searches_per_task": 0.008849557522123894,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 129,
+            "correct": 115,
+            "accuracy": 0.8914728682170543,
+            "searches": 4,
+            "searches_per_task": 0.031007751937984496,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 662,
+            "correct": 596,
+            "accuracy": 0.9003021148036254,
+            "searches": 7,
+            "searches_per_task": 0.010574018126888218,
+            "support_read": 7
+          },
+          "top2": {
+            "total": 96,
+            "correct": 93,
+            "accuracy": 0.96875,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          }
+        }
+      }
+    },
+    "paired": {
+      "sft_agent": {
+        "base_closed": {
+          "wins": 21,
+          "losses": 32,
+          "ties": 947,
+          "accuracy": {
+            "delta": -0.011,
+            "lo": -0.026,
+            "hi": 0.003
+          },
+          "searches_per_task": {
+            "delta": -0.131,
+            "lo": -0.157,
+            "hi": -0.106
+          }
+        },
+        "base_top1": {
+          "wins": 59,
+          "losses": 34,
+          "ties": 907,
+          "accuracy": {
+            "delta": 0.025,
+            "lo": 0.006,
+            "hi": 0.044
+          },
+          "searches_per_task": {
+            "delta": 0.869,
+            "lo": 0.843,
+            "hi": 0.894
+          }
+        },
+        "sft_closed": {
+          "wins": 12,
+          "losses": 25,
+          "ties": 963,
+          "accuracy": {
+            "delta": -0.013,
+            "lo": -0.025,
+            "hi": -0.001
+          },
+          "searches_per_task": {
+            "delta": -0.131,
+            "lo": -0.157,
+            "hi": -0.106
+          }
+        },
+        "sft_top1": {
+          "wins": 45,
+          "losses": 45,
+          "ties": 910,
+          "accuracy": {
+            "delta": 0.0,
+            "lo": -0.018,
+            "hi": 0.019
+          },
+          "searches_per_task": {
+            "delta": 0.869,
+            "lo": 0.843,
+            "hi": 0.894
+          }
+        },
+        "grpo_closed": {
+          "wins": 17,
+          "losses": 26,
+          "ties": 957,
+          "accuracy": {
+            "delta": -0.009,
+            "lo": -0.022,
+            "hi": 0.004
+          },
+          "searches_per_task": {
+            "delta": -0.131,
+            "lo": -0.157,
+            "hi": -0.106
+          }
+        },
+        "grpo_top1": {
+          "wins": 53,
+          "losses": 23,
+          "ties": 924,
+          "accuracy": {
+            "delta": 0.03,
+            "lo": 0.013,
+            "hi": 0.047
+          },
+          "searches_per_task": {
+            "delta": 0.869,
+            "lo": 0.843,
+            "hi": 0.894
+          }
+        },
+        "grpo_agent": {
+          "wins": 17,
+          "losses": 21,
+          "ties": 962,
+          "accuracy": {
+            "delta": -0.004,
+            "lo": -0.017,
+            "hi": 0.008
+          },
+          "searches_per_task": {
+            "delta": -0.119,
+            "lo": -0.145,
+            "hi": -0.095
+          }
+        }
+      },
+      "base_closed": {
+        "base_top1": {
+          "wins": 75,
+          "losses": 39,
+          "ties": 886,
+          "accuracy": {
+            "delta": 0.036,
+            "lo": 0.015,
+            "hi": 0.058
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "sft_closed": {
+          "wins": 15,
+          "losses": 17,
+          "ties": 968,
+          "accuracy": {
+            "delta": -0.002,
+            "lo": -0.013,
+            "hi": 0.009
+          },
+          "searches_per_task": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "sft_top1": {
+          "wins": 68,
+          "losses": 57,
+          "ties": 875,
+          "accuracy": {
+            "delta": 0.011,
+            "lo": -0.011,
+            "hi": 0.033
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "sft_agent": {
+          "wins": 32,
+          "losses": 21,
+          "ties": 947,
+          "accuracy": {
+            "delta": 0.011,
+            "lo": -0.004,
+            "hi": 0.026
+          },
+          "searches_per_task": {
+            "delta": 0.131,
+            "lo": 0.106,
+            "hi": 0.156
+          }
+        },
+        "grpo_closed": {
+          "wins": 19,
+          "losses": 17,
+          "ties": 964,
+          "accuracy": {
+            "delta": 0.002,
+            "lo": -0.01,
+            "hi": 0.013
+          },
+          "searches_per_task": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "grpo_top1": {
+          "wins": 75,
+          "losses": 34,
+          "ties": 891,
+          "accuracy": {
+            "delta": 0.041,
+            "lo": 0.021,
+            "hi": 0.061
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "grpo_agent": {
+          "wins": 21,
+          "losses": 14,
+          "ties": 965,
+          "accuracy": {
+            "delta": 0.007,
+            "lo": -0.004,
+            "hi": 0.018
+          },
+          "searches_per_task": {
+            "delta": 0.012,
+            "lo": 0.005,
+            "hi": 0.02
+          }
+        }
+      }
+    },
+    "bootstrap": {
+      "unit": "support_id_or_task",
+      "seed": 20261223,
+      "resamples": 2000,
+      "clusters": 1000
+    }
+  },
+  "test": {
+    "split": "test",
+    "total": 1000,
+    "data_sha256": "ae97e236b717a322e91171566d84f00bcd4da3fcbe74986aa6227218ab6d5843",
+    "duplicate_options": {
+      "any": 9,
+      "gold": 2
+    },
+    "support": {
+      "labeled": 884,
+      "no_support": 116,
+      "miss": 138,
+      "top1": 634,
+      "top2": 112,
+      "recall_at_1": 0.7171945701357466,
+      "recall_at_2": 0.8438914027149321
+    },
+    "stage_order": [
+      "base_closed",
+      "base_top1",
+      "sft_closed",
+      "sft_top1",
+      "sft_agent",
+      "grpo_closed",
+      "grpo_top1",
+      "grpo_agent"
+    ],
+    "stages": {
+      "base_closed": {
+        "total": 1000,
+        "correct": 880,
+        "accuracy": 0.88,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "a1748bbb1b7b4aa995961188a4f78177e4289177c723af2b23d89daa1e0f6c39",
+        "tokens": 91479,
+        "tokens_per_task": 91.479,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 789,
+          "accuracy": 0.8925339366515838,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 746,
+          "correct": 666,
+          "accuracy": 0.8927613941018767,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 91,
+            "accuracy": 0.7844827586206896,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 138,
+            "correct": 123,
+            "accuracy": 0.8913043478260869,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 634,
+            "correct": 572,
+            "accuracy": 0.9022082018927445,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 112,
+            "correct": 94,
+            "accuracy": 0.8392857142857143,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          }
+        }
+      },
+      "base_top1": {
+        "total": 1000,
+        "correct": 918,
+        "accuracy": 0.918,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 634,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "270a93f6c563347fa37d60aa754b4d38d21c4393b3c271173e93d4e8eab0c742",
+        "tokens": 155498,
+        "tokens_per_task": 155.498,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.0893246187363834,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 829,
+          "accuracy": 0.9377828054298643,
+          "searches": 884,
+          "searches_per_task": 1.0,
+          "support_read": 634
+        },
+        "retrievable": {
+          "total": 746,
+          "correct": 707,
+          "accuracy": 0.9477211796246648,
+          "searches": 746,
+          "searches_per_task": 1.0,
+          "support_read": 634
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 89,
+            "accuracy": 0.7672413793103449,
+            "searches": 116,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 138,
+            "correct": 122,
+            "accuracy": 0.8840579710144928,
+            "searches": 138,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 634,
+            "correct": 607,
+            "accuracy": 0.9574132492113565,
+            "searches": 634,
+            "searches_per_task": 1.0,
+            "support_read": 634
+          },
+          "top2": {
+            "total": 112,
+            "correct": 100,
+            "accuracy": 0.8928571428571429,
+            "searches": 112,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_closed": {
+        "total": 1000,
+        "correct": 880,
+        "accuracy": 0.88,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "452ad39b90942bdc3d25284f8f80a1b6bc25c903cd46091e236889fd9ead05fd",
+        "tokens": 91479,
+        "tokens_per_task": 91.479,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 788,
+          "accuracy": 0.8914027149321267,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 746,
+          "correct": 662,
+          "accuracy": 0.8873994638069705,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 92,
+            "accuracy": 0.7931034482758621,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 138,
+            "correct": 126,
+            "accuracy": 0.9130434782608695,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 634,
+            "correct": 567,
+            "accuracy": 0.8943217665615142,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 112,
+            "correct": 95,
+            "accuracy": 0.8482142857142857,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_top1": {
+        "total": 1000,
+        "correct": 881,
+        "accuracy": 0.881,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 634,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "8d1b356dc1a7fd6c65e30cd9a311e0aa632444945090db53645441c54593bb46",
+        "tokens": 155498,
+        "tokens_per_task": 155.498,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.1350737797956867,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 799,
+          "accuracy": 0.9038461538461539,
+          "searches": 884,
+          "searches_per_task": 1.0,
+          "support_read": 634
+        },
+        "retrievable": {
+          "total": 746,
+          "correct": 686,
+          "accuracy": 0.9195710455764075,
+          "searches": 746,
+          "searches_per_task": 1.0,
+          "support_read": 634
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 82,
+            "accuracy": 0.7068965517241379,
+            "searches": 116,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 138,
+            "correct": 113,
+            "accuracy": 0.8188405797101449,
+            "searches": 138,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 634,
+            "correct": 591,
+            "accuracy": 0.9321766561514195,
+            "searches": 634,
+            "searches_per_task": 1.0,
+            "support_read": 634
+          },
+          "top2": {
+            "total": 112,
+            "correct": 95,
+            "accuracy": 0.8482142857142857,
+            "searches": 112,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_agent": {
+        "total": 1000,
+        "correct": 898,
+        "accuracy": 0.898,
+        "searches": 140,
+        "searches_per_task": 0.14,
+        "support_read": 68,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "fe26288dfb22665a31c9bd657f372638cf0ae09dac389a4acb08c0c0c8d2b3cd",
+        "tokens": 116236,
+        "tokens_per_task": 116.236,
+        "search_counts": [
+          895,
+          70,
+          35
+        ],
+        "calls_per_correct": 0.155902004454343,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 806,
+          "accuracy": 0.9117647058823529,
+          "searches": 111,
+          "searches_per_task": 0.1255656108597285,
+          "support_read": 68
+        },
+        "retrievable": {
+          "total": 746,
+          "correct": 680,
+          "accuracy": 0.9115281501340483,
+          "searches": 92,
+          "searches_per_task": 0.12332439678284182,
+          "support_read": 68
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 92,
+            "accuracy": 0.7931034482758621,
+            "searches": 29,
+            "searches_per_task": 0.25,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 138,
+            "correct": 126,
+            "accuracy": 0.9130434782608695,
+            "searches": 19,
+            "searches_per_task": 0.13768115942028986,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 634,
+            "correct": 583,
+            "accuracy": 0.919558359621451,
+            "searches": 76,
+            "searches_per_task": 0.11987381703470032,
+            "support_read": 63
+          },
+          "top2": {
+            "total": 112,
+            "correct": 97,
+            "accuracy": 0.8660714285714286,
+            "searches": 16,
+            "searches_per_task": 0.14285714285714285,
+            "support_read": 5
+          }
+        }
+      },
+      "grpo_closed": {
+        "total": 1000,
+        "correct": 898,
+        "accuracy": 0.898,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "3dab415fafbddd26e2075326a6e39f151774505aea50ef5530b554b181eb1b58",
+        "tokens": 91479,
+        "tokens_per_task": 91.479,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 804,
+          "accuracy": 0.9095022624434389,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 746,
+          "correct": 678,
+          "accuracy": 0.9088471849865952,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 94,
+            "accuracy": 0.8103448275862069,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 138,
+            "correct": 126,
+            "accuracy": 0.9130434782608695,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 634,
+            "correct": 581,
+            "accuracy": 0.916403785488959,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 112,
+            "correct": 97,
+            "accuracy": 0.8660714285714286,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          }
+        }
+      },
+      "grpo_top1": {
+        "total": 1000,
+        "correct": 916,
+        "accuracy": 0.916,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 634,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "edb9128ee904ee55e90954d474d9108f91b80129bb7b2ed98525b16ecfc9e9cd",
+        "tokens": 155498,
+        "tokens_per_task": 155.498,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.091703056768559,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 830,
+          "accuracy": 0.9389140271493213,
+          "searches": 884,
+          "searches_per_task": 1.0,
+          "support_read": 634
+        },
+        "retrievable": {
+          "total": 746,
+          "correct": 707,
+          "accuracy": 0.9477211796246648,
+          "searches": 746,
+          "searches_per_task": 1.0,
+          "support_read": 634
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 86,
+            "accuracy": 0.7413793103448276,
+            "searches": 116,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 138,
+            "correct": 123,
+            "accuracy": 0.8913043478260869,
+            "searches": 138,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 634,
+            "correct": 608,
+            "accuracy": 0.9589905362776026,
+            "searches": 634,
+            "searches_per_task": 1.0,
+            "support_read": 634
+          },
+          "top2": {
+            "total": 112,
+            "correct": 99,
+            "accuracy": 0.8839285714285714,
+            "searches": 112,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          }
+        }
+      },
+      "grpo_agent": {
+        "total": 1000,
+        "correct": 904,
+        "accuracy": 0.904,
+        "searches": 17,
+        "searches_per_task": 0.017,
+        "support_read": 11,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "70412a165a37038f26bcf76022aad4f0c44dc977d03af4751bfac11b58de40dd",
+        "tokens": 94217,
+        "tokens_per_task": 94.217,
+        "search_counts": [
+          986,
+          11,
+          3
+        ],
+        "calls_per_correct": 0.018805309734513276,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 810,
+          "accuracy": 0.916289592760181,
+          "searches": 14,
+          "searches_per_task": 0.01583710407239819,
+          "support_read": 11
+        },
+        "retrievable": {
+          "total": 746,
+          "correct": 684,
+          "accuracy": 0.9168900804289544,
+          "searches": 13,
+          "searches_per_task": 0.01742627345844504,
+          "support_read": 11
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 94,
+            "accuracy": 0.8103448275862069,
+            "searches": 3,
+            "searches_per_task": 0.02586206896551724,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 138,
+            "correct": 126,
+            "accuracy": 0.9130434782608695,
+            "searches": 1,
+            "searches_per_task": 0.007246376811594203,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 634,
+            "correct": 587,
+            "accuracy": 0.9258675078864353,
+            "searches": 13,
+            "searches_per_task": 0.02050473186119874,
+            "support_read": 11
+          },
+          "top2": {
+            "total": 112,
+            "correct": 97,
+            "accuracy": 0.8660714285714286,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          }
+        }
+      }
+    },
+    "paired": {
+      "sft_agent": {
+        "base_closed": {
+          "wins": 14,
+          "losses": 32,
+          "ties": 954,
+          "accuracy": {
+            "delta": -0.018,
+            "lo": -0.032,
+            "hi": -0.005
+          },
+          "searches_per_task": {
+            "delta": -0.14,
+            "lo": -0.167,
+            "hi": -0.113
+          }
+        },
+        "base_top1": {
+          "wins": 51,
+          "losses": 31,
+          "ties": 918,
+          "accuracy": {
+            "delta": 0.02,
+            "lo": 0.002,
+            "hi": 0.038
+          },
+          "searches_per_task": {
+            "delta": 0.86,
+            "lo": 0.833,
+            "hi": 0.887
+          }
+        },
+        "sft_closed": {
+          "wins": 7,
+          "losses": 25,
+          "ties": 968,
+          "accuracy": {
+            "delta": -0.018,
+            "lo": -0.03,
+            "hi": -0.008
+          },
+          "searches_per_task": {
+            "delta": -0.14,
+            "lo": -0.167,
+            "hi": -0.113
+          }
+        },
+        "sft_top1": {
+          "wins": 45,
+          "losses": 62,
+          "ties": 893,
+          "accuracy": {
+            "delta": -0.017,
+            "lo": -0.037,
+            "hi": 0.002
+          },
+          "searches_per_task": {
+            "delta": 0.86,
+            "lo": 0.833,
+            "hi": 0.887
+          }
+        },
+        "grpo_closed": {
+          "wins": 21,
+          "losses": 21,
+          "ties": 958,
+          "accuracy": {
+            "delta": 0.0,
+            "lo": -0.013,
+            "hi": 0.013
+          },
+          "searches_per_task": {
+            "delta": -0.14,
+            "lo": -0.167,
+            "hi": -0.113
+          }
+        },
+        "grpo_top1": {
+          "wins": 51,
+          "losses": 33,
+          "ties": 916,
+          "accuracy": {
+            "delta": 0.018,
+            "lo": 0.0,
+            "hi": 0.036
+          },
+          "searches_per_task": {
+            "delta": 0.86,
+            "lo": 0.833,
+            "hi": 0.887
+          }
+        },
+        "grpo_agent": {
+          "wins": 22,
+          "losses": 16,
+          "ties": 962,
+          "accuracy": {
+            "delta": 0.006,
+            "lo": -0.006,
+            "hi": 0.018
+          },
+          "searches_per_task": {
+            "delta": -0.123,
+            "lo": -0.149,
+            "hi": -0.097
+          }
+        }
+      },
+      "base_closed": {
+        "base_top1": {
+          "wins": 67,
+          "losses": 29,
+          "ties": 904,
+          "accuracy": {
+            "delta": 0.038,
+            "lo": 0.02,
+            "hi": 0.057
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "sft_closed": {
+          "wins": 20,
+          "losses": 20,
+          "ties": 960,
+          "accuracy": {
+            "delta": 0.0,
+            "lo": -0.012,
+            "hi": 0.012
+          },
+          "searches_per_task": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "sft_top1": {
+          "wins": 67,
+          "losses": 66,
+          "ties": 867,
+          "accuracy": {
+            "delta": 0.001,
+            "lo": -0.021,
+            "hi": 0.023
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "sft_agent": {
+          "wins": 32,
+          "losses": 14,
+          "ties": 954,
+          "accuracy": {
+            "delta": 0.018,
+            "lo": 0.005,
+            "hi": 0.032
+          },
+          "searches_per_task": {
+            "delta": 0.14,
+            "lo": 0.112,
+            "hi": 0.167
+          }
+        },
+        "grpo_closed": {
+          "wins": 22,
+          "losses": 4,
+          "ties": 974,
+          "accuracy": {
+            "delta": 0.018,
+            "lo": 0.008,
+            "hi": 0.028
+          },
+          "searches_per_task": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "grpo_top1": {
+          "wins": 71,
+          "losses": 35,
+          "ties": 894,
+          "accuracy": {
+            "delta": 0.036,
+            "lo": 0.016,
+            "hi": 0.056
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "grpo_agent": {
+          "wins": 27,
+          "losses": 3,
+          "ties": 970,
+          "accuracy": {
+            "delta": 0.024,
+            "lo": 0.014,
+            "hi": 0.035
+          },
+          "searches_per_task": {
+            "delta": 0.017,
+            "lo": 0.008,
+            "hi": 0.027
+          }
+        }
+      }
+    },
+    "bootstrap": {
+      "unit": "support_id_or_task",
+      "seed": 20261223,
+      "resamples": 2000,
+      "clusters": 1000
+    }
+  },
+  "strict": {
+    "split": "test",
+    "total": 1000,
+    "data_sha256": "99f09b6f8a171ee0512d3f9363864bddd8a5b199fac9685f2410c5de69933aa3",
+    "duplicate_options": {
+      "any": 9,
+      "gold": 2
+    },
+    "support": {
+      "labeled": 884,
+      "no_support": 116,
+      "miss": 884,
+      "top1": 0,
+      "top2": 0,
+      "recall_at_1": 0.0,
+      "recall_at_2": 0.0
+    },
+    "stage_order": [
+      "base_closed",
+      "base_top1",
+      "sft_closed",
+      "sft_top1",
+      "sft_agent",
+      "grpo_closed",
+      "grpo_top1",
+      "grpo_agent"
+    ],
+    "stages": {
+      "base_closed": {
+        "total": 1000,
+        "correct": 880,
+        "accuracy": 0.88,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "a1748bbb1b7b4aa995961188a4f78177e4289177c723af2b23d89daa1e0f6c39",
+        "tokens": 91479,
+        "tokens_per_task": 91.479,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 789,
+          "accuracy": 0.8925339366515838,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 0,
+          "correct": 0,
+          "accuracy": null,
+          "searches": 0,
+          "searches_per_task": null,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 91,
+            "accuracy": 0.7844827586206896,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 884,
+            "correct": 789,
+            "accuracy": 0.8925339366515838,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          }
+        }
+      },
+      "base_top1": {
+        "total": 1000,
+        "correct": 854,
+        "accuracy": 0.854,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "4d0e37ee9900e87ccf1b6f1d0b5f20a2c5dc6d414f72b5c87d92abc83e979c1f",
+        "tokens": 158741,
+        "tokens_per_task": 158.741,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.17096018735363,
+        "extra_correct_by_text": 1,
+        "with_support": {
+          "total": 884,
+          "correct": 766,
+          "accuracy": 0.8665158371040724,
+          "searches": 884,
+          "searches_per_task": 1.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 0,
+          "correct": 0,
+          "accuracy": null,
+          "searches": 0,
+          "searches_per_task": null,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 88,
+            "accuracy": 0.7586206896551724,
+            "searches": 116,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 884,
+            "correct": 766,
+            "accuracy": 0.8665158371040724,
+            "searches": 884,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_closed": {
+        "total": 1000,
+        "correct": 880,
+        "accuracy": 0.88,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "452ad39b90942bdc3d25284f8f80a1b6bc25c903cd46091e236889fd9ead05fd",
+        "tokens": 91479,
+        "tokens_per_task": 91.479,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 788,
+          "accuracy": 0.8914027149321267,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 0,
+          "correct": 0,
+          "accuracy": null,
+          "searches": 0,
+          "searches_per_task": null,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 92,
+            "accuracy": 0.7931034482758621,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 884,
+            "correct": 788,
+            "accuracy": 0.8914027149321267,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_top1": {
+        "total": 1000,
+        "correct": 801,
+        "accuracy": 0.801,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "4250474df1cb34bf121ec0df9a6f1d9f986f3a4eaf11a4a3e805c72eb2b8407f",
+        "tokens": 158741,
+        "tokens_per_task": 158.741,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.2484394506866416,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 722,
+          "accuracy": 0.8167420814479638,
+          "searches": 884,
+          "searches_per_task": 1.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 0,
+          "correct": 0,
+          "accuracy": null,
+          "searches": 0,
+          "searches_per_task": null,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 79,
+            "accuracy": 0.6810344827586207,
+            "searches": 116,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 884,
+            "correct": 722,
+            "accuracy": 0.8167420814479638,
+            "searches": 884,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          }
+        }
+      },
+      "sft_agent": {
+        "total": 1000,
+        "correct": 873,
+        "accuracy": 0.873,
+        "searches": 165,
+        "searches_per_task": 0.165,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "b54f027416e499ebf330a6bd9243ac7dd605310fa943327b0b7a557ee1049b18",
+        "tokens": 121859,
+        "tokens_per_task": 121.859,
+        "search_counts": [
+          895,
+          45,
+          60
+        ],
+        "calls_per_correct": 0.18900343642611683,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 781,
+          "accuracy": 0.8834841628959276,
+          "searches": 136,
+          "searches_per_task": 0.15384615384615385,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 0,
+          "correct": 0,
+          "accuracy": null,
+          "searches": 0,
+          "searches_per_task": null,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 92,
+            "accuracy": 0.7931034482758621,
+            "searches": 29,
+            "searches_per_task": 0.25,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 884,
+            "correct": 781,
+            "accuracy": 0.8834841628959276,
+            "searches": 136,
+            "searches_per_task": 0.15384615384615385,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          }
+        }
+      },
+      "grpo_closed": {
+        "total": 1000,
+        "correct": 898,
+        "accuracy": 0.898,
+        "searches": 0,
+        "searches_per_task": 0.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "3dab415fafbddd26e2075326a6e39f151774505aea50ef5530b554b181eb1b58",
+        "tokens": 91479,
+        "tokens_per_task": 91.479,
+        "search_counts": [
+          1000,
+          0,
+          0
+        ],
+        "calls_per_correct": 0.0,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 804,
+          "accuracy": 0.9095022624434389,
+          "searches": 0,
+          "searches_per_task": 0.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 0,
+          "correct": 0,
+          "accuracy": null,
+          "searches": 0,
+          "searches_per_task": null,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 94,
+            "accuracy": 0.8103448275862069,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 884,
+            "correct": 804,
+            "accuracy": 0.9095022624434389,
+            "searches": 0,
+            "searches_per_task": 0.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          }
+        }
+      },
+      "grpo_top1": {
+        "total": 1000,
+        "correct": 846,
+        "accuracy": 0.846,
+        "searches": 1000,
+        "searches_per_task": 1.0,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "109a0e00233b7435c480ff7fa912e3677694f18905326013d340b5c567768d3d",
+        "tokens": 158741,
+        "tokens_per_task": 158.741,
+        "search_counts": [
+          0,
+          1000,
+          0
+        ],
+        "calls_per_correct": 1.1820330969267139,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 761,
+          "accuracy": 0.8608597285067874,
+          "searches": 884,
+          "searches_per_task": 1.0,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 0,
+          "correct": 0,
+          "accuracy": null,
+          "searches": 0,
+          "searches_per_task": null,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 85,
+            "accuracy": 0.7327586206896551,
+            "searches": 116,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 884,
+            "correct": 761,
+            "accuracy": 0.8608597285067874,
+            "searches": 884,
+            "searches_per_task": 1.0,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          }
+        }
+      },
+      "grpo_agent": {
+        "total": 1000,
+        "correct": 899,
+        "accuracy": 0.899,
+        "searches": 20,
+        "searches_per_task": 0.02,
+        "support_read": 0,
+        "invalid": 0,
+        "missing": 0,
+        "duplicates": 0,
+        "issues": {},
+        "extra": 0,
+        "unreadable": 0,
+        "predictions_sha256": "6a20f586a2bb6541d216281a7f0080cd9fa91d56c0f0a859651453743e99762e",
+        "tokens": 94981,
+        "tokens_per_task": 94.981,
+        "search_counts": [
+          986,
+          8,
+          6
+        ],
+        "calls_per_correct": 0.02224694104560623,
+        "extra_correct_by_text": 0,
+        "with_support": {
+          "total": 884,
+          "correct": 805,
+          "accuracy": 0.9106334841628959,
+          "searches": 17,
+          "searches_per_task": 0.019230769230769232,
+          "support_read": 0
+        },
+        "retrievable": {
+          "total": 0,
+          "correct": 0,
+          "accuracy": null,
+          "searches": 0,
+          "searches_per_task": null,
+          "support_read": 0
+        },
+        "by_support": {
+          "no_support": {
+            "total": 116,
+            "correct": 94,
+            "accuracy": 0.8103448275862069,
+            "searches": 3,
+            "searches_per_task": 0.02586206896551724,
+            "support_read": 0
+          },
+          "miss": {
+            "total": 884,
+            "correct": 805,
+            "accuracy": 0.9106334841628959,
+            "searches": 17,
+            "searches_per_task": 0.019230769230769232,
+            "support_read": 0
+          },
+          "top1": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          },
+          "top2": {
+            "total": 0,
+            "correct": 0,
+            "accuracy": null,
+            "searches": 0,
+            "searches_per_task": null,
+            "support_read": 0
+          }
+        }
+      }
+    },
+    "paired": {
+      "sft_agent": {
+        "base_closed": {
+          "wins": 32,
+          "losses": 25,
+          "ties": 943,
+          "accuracy": {
+            "delta": 0.007,
+            "lo": -0.008,
+            "hi": 0.021
+          },
+          "searches_per_task": {
+            "delta": -0.165,
+            "lo": -0.196,
+            "hi": -0.133
+          }
+        },
+        "base_top1": {
+          "wins": 47,
+          "losses": 66,
+          "ties": 887,
+          "accuracy": {
+            "delta": -0.019,
+            "lo": -0.04,
+            "hi": 0.001
+          },
+          "searches_per_task": {
+            "delta": 0.835,
+            "lo": 0.804,
+            "hi": 0.867
+          }
+        },
+        "sft_closed": {
+          "wins": 22,
+          "losses": 15,
+          "ties": 963,
+          "accuracy": {
+            "delta": 0.007,
+            "lo": -0.005,
+            "hi": 0.019
+          },
+          "searches_per_task": {
+            "delta": -0.165,
+            "lo": -0.196,
+            "hi": -0.133
+          }
+        },
+        "sft_top1": {
+          "wins": 34,
+          "losses": 106,
+          "ties": 860,
+          "accuracy": {
+            "delta": -0.072,
+            "lo": -0.095,
+            "hi": -0.05
+          },
+          "searches_per_task": {
+            "delta": 0.835,
+            "lo": 0.804,
+            "hi": 0.867
+          }
+        },
+        "grpo_closed": {
+          "wins": 40,
+          "losses": 15,
+          "ties": 945,
+          "accuracy": {
+            "delta": 0.025,
+            "lo": 0.011,
+            "hi": 0.039
+          },
+          "searches_per_task": {
+            "delta": -0.165,
+            "lo": -0.196,
+            "hi": -0.133
+          }
+        },
+        "grpo_top1": {
+          "wins": 46,
+          "losses": 73,
+          "ties": 881,
+          "accuracy": {
+            "delta": -0.027,
+            "lo": -0.048,
+            "hi": -0.006
+          },
+          "searches_per_task": {
+            "delta": 0.835,
+            "lo": 0.804,
+            "hi": 0.867
+          }
+        },
+        "grpo_agent": {
+          "wins": 39,
+          "losses": 13,
+          "ties": 948,
+          "accuracy": {
+            "delta": 0.026,
+            "lo": 0.012,
+            "hi": 0.04
+          },
+          "searches_per_task": {
+            "delta": -0.145,
+            "lo": -0.174,
+            "hi": -0.115
+          }
+        }
+      },
+      "base_closed": {
+        "base_top1": {
+          "wins": 51,
+          "losses": 77,
+          "ties": 872,
+          "accuracy": {
+            "delta": -0.026,
+            "lo": -0.048,
+            "hi": -0.004
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "sft_closed": {
+          "wins": 20,
+          "losses": 20,
+          "ties": 960,
+          "accuracy": {
+            "delta": 0.0,
+            "lo": -0.012,
+            "hi": 0.012
+          },
+          "searches_per_task": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "sft_top1": {
+          "wins": 43,
+          "losses": 122,
+          "ties": 835,
+          "accuracy": {
+            "delta": -0.079,
+            "lo": -0.103,
+            "hi": -0.054
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "sft_agent": {
+          "wins": 25,
+          "losses": 32,
+          "ties": 943,
+          "accuracy": {
+            "delta": -0.007,
+            "lo": -0.021,
+            "hi": 0.008
+          },
+          "searches_per_task": {
+            "delta": 0.165,
+            "lo": 0.133,
+            "hi": 0.196
+          }
+        },
+        "grpo_closed": {
+          "wins": 22,
+          "losses": 4,
+          "ties": 974,
+          "accuracy": {
+            "delta": 0.018,
+            "lo": 0.008,
+            "hi": 0.028
+          },
+          "searches_per_task": {
+            "delta": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "grpo_top1": {
+          "wins": 51,
+          "losses": 85,
+          "ties": 864,
+          "accuracy": {
+            "delta": -0.034,
+            "lo": -0.058,
+            "hi": -0.011
+          },
+          "searches_per_task": {
+            "delta": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        "grpo_agent": {
+          "wins": 23,
+          "losses": 4,
+          "ties": 973,
+          "accuracy": {
+            "delta": 0.019,
+            "lo": 0.009,
+            "hi": 0.029
+          },
+          "searches_per_task": {
+            "delta": 0.02,
+            "lo": 0.01,
+            "hi": 0.032
+          }
+        }
+      }
+    },
+    "bootstrap": {
+      "unit": "support_id_or_task",
+      "seed": 20261223,
+      "resamples": 2000,
+      "clusters": 1000
+    }
+  }
+}

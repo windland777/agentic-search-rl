@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>什么时候该追问？ · 多轮检索与主动澄清</title>
+<style>
+:root{color-scheme:light;--ink:#142742;--muted:#566982;--line:#dfe6f1;--blue:#2356ca;--light:#eff5ff;--teal:#128779;--red:#c54457;--warn:#a75f09;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4fa;color:var(--ink);font:14px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul{margin:0}button,select{font:inherit;cursor:pointer;color:inherit}button{border:0;background:none;padding:0}
+a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e0a43a;outline-offset:3px}
+[hidden]{display:none!important}small,.small{font-size:12px;color:var(--muted)}.mono{font-family:var(--mono)}.muted{color:var(--muted)}
+.wrap{width:min(94%,1160px);margin:0 auto}.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.flow{flex-wrap:wrap}
+header{background:#122747;color:#f1f7ff;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 90% 15%,#254c7b,transparent 70%);pointer-events:none}
+header .wrap{position:relative}
+.top{height:56px;border-bottom:1px solid #f4ffff26}
+.brand{font:600 13px/1 var(--mono);letter-spacing:1.6px}.brand svg{color:#72e1ca}
+nav{font-size:13px;color:#deebff;gap:23px!important}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:1.17fr 1fr;gap:30px;align-items:center;padding:23px 0 27px}
+h1{font-size:clamp(28px,3vw,39px);letter-spacing:.025em;line-height:1.3}h1 span{color:#8ae7d3}
+.sub{margin:9px 0 15px;color:#d4e0f1}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips span{padding:3px 9px;background:#ebf4ff0c;border:1px solid #eff8ff32;border-radius:5px;font-size:12px;color:#dee9fa}
+#example{background:#0b1f3ca8;border:1px solid #92b5eb62;padding:14px 17px 16px;border-radius:14px}
+#example small{color:#a8c6f5}#example label{color:#97f0dc;font-weight:600;font-size:13px}
+#example h3{font-size:17px;font-weight:550;margin:5px 0 12px}
+#duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.intent{font-size:13px;border-radius:7px;padding:7px 10px;background:#23436b;color:#e3f0ff;gap:6px;border:1px solid transparent}
+.intent:hover{border-color:#8fe9d2}.intent strong{font-family:var(--mono);font-size:16px;color:#b7ffed}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:21px 23px;margin-top:18px;box-shadow:0 3px 9px #233f5d04}
+h2{font-size:20px;letter-spacing:.02em}.tag{font:bold 12px var(--mono);color:var(--blue);border:1px solid #cbdcff;border-radius:5px;padding:4px 6px;letter-spacing:.02em}
+.tabs,.switch{display:flex;gap:4px;background:#edf2fa;padding:4px;border-radius:8px}.tabs button,.switch button{border-radius:6px;padding:5px 15px;font-size:13px;color:#415473}
+.tabs button[aria-pressed=true],.switch button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 4px #10284620;font-weight:600}
+.legend{font-size:12px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}.dot{display:inline-block;width:9px;height:9px;border-radius:2px}
+.positive{background:#118b7a}.negative{background:#de6670}.safe{background:#8dbdb5}.neutral{background:#dbe3ef}.failure{background:#e6a139}
+#caption{margin:12px 0 10px;min-height:23px}
+.scroll{overflow:auto;scrollbar-width:thin}.score{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}.score thead{background:#f3f6fc}
+.score th{color:var(--muted);font-size:12px;font-weight:500}.score th,.score td{padding:9px 11px;line-height:1.45}
+.score td{border-bottom:1px solid #e9eef6}.score th:first-child,.score td:first-child{text-align:left;width:185px}.score td:nth-child(2),.score th:nth-child(2){text-align:left}
+.score .values{text-align:right!important}.score .series{width:25%;min-width:155px}.score tr[data-stage]{cursor:pointer}.score tr[data-stage]:hover{background:#f5f9ff}
+.score tbody tr.active{background:var(--light)}.score tbody tr.active td:first-child{box-shadow:inset 3px 0 var(--blue)}
+.score td b{font-size:14px}.score .go{color:var(--blue);font-weight:600;font-size:12px}
+.method{font-weight:600;text-align:left;font-size:14px}.method i{display:inline-block;font:normal 11px/19px "Microsoft YaHei",sans-serif;color:#53637c;background:#e8edf5;border-radius:4px;padding:0 5px;margin-right:8px}.method i.learned{background:#ebedff;color:#4b4eb3}
+.bar{height:12px;display:flex;overflow:hidden;border-radius:3px;background:#edf2fa}.bar span{display:block;height:100%}
+.score .n{color:#637694;font:12px var(--mono);margin-left:7px}.footnote{color:var(--muted);font-size:13px;margin-top:12px}
+#traces{scroll-margin-top:12px}.select{border:1px solid #c8d5e7;background:#fff;border-radius:7px;padding:7px 30px 7px 11px;color:#22395d;min-width:157px}
+#policy{background:#f4f7ff;color:#1b4eb4;font-weight:600}
+.workspace{display:grid;grid-template-columns:minmax(325px, .8fr) minmax(0,1.25fr);gap:25px;margin-top:20px;align-items:start}
+#matrix{width:100%;margin-bottom:13px}
+.case-row{display:grid;grid-template-columns:66px 1fr;gap:8px;align-items:center;margin-bottom:9px}
+.case-row h3{font-size:13px;font-weight:550}.case-row div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.case-row button{height:32px;border-radius:6px;font:600 12px var(--mono);position:relative}
+.case-row button[aria-pressed=true]{outline:2px solid #174dcc;outline-offset:1px;z-index:1}.case-row button:hover{box-shadow:inset 0 0 0 1px #184ebd}
+button.positive,.flag.positive{background:#d8f4ec;color:#09675b}button.negative,.flag.negative{background:#ffe4e6;color:#a82941}
+button.safe,.flag.safe{background:#dcece9;color:#245d52}button.neutral,.flag.neutral{background:#e9eff6;color:#495d78}
+button.failure,.flag.failure{background:#ffedcf;color:#965200}
+#detail{border:1px solid var(--line);border-radius:11px;min-width:0;overflow-wrap:anywhere}
+#detail .topline{background:#f4f7fc;padding:16px 19px;border-radius:11px 11px 0 0;border-bottom:1px solid var(--line)}
+.flag{display:inline-block;border-radius:5px;font-weight:600;font-size:12px;padding:2px 8px;white-space:nowrap}
+#detail h3{font-size:18px;font-weight:600;line-height:1.4;margin:7px 0}
+#detail small{font-size:13px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:14px 0 0}
+.outline{color:var(--blue);background:white;font-size:13px;border-radius:6px;border:1px solid #c6d6ef;padding:5px 10px}
+.outline:hover{background:#eaf1ff}.outline:disabled{opacity:.48;cursor:default}
+.switch{background:#dee8f8}.switch button{padding:3px 11px;font-size:13px}
+.trajectory{padding:13px 19px 16px}
+.trace{position:relative;padding:9px 0 8px 33px}.trace:not(:last-child):before{content:"";width:1px;background:#d3dff0;position:absolute;left:10px;top:30px;bottom:-7px}
+.trace summary{list-style:none;cursor:pointer;position:relative;padding-right:20px}.trace summary::-webkit-details-marker{display:none}
+.trace .num{background:#e9f0fe;color:#2f5cab;position:absolute;left:-33px;top:0;font:600 12px/22px var(--mono);text-align:center;width:22px;border-radius:50%}
+.trace summary>span.title{font-weight:650}.op{color:var(--muted);font:12px var(--mono);margin-left:8px}.trace summary:after{content:"＋";position:absolute;right:0;top:0;color:#617995;font-size:15px}
+.trace .prob{font:12px var(--mono);margin-left:8px;padding:1px 5px;border-radius:4px;background:#eef4ff;color:#254e9d;white-space:nowrap}
+.trace[open] summary:after{content:"－"}.trace summary:hover{color:var(--blue)}
+.trace p{font-size:13px;color:#405675;margin-top:2px}.trace p.warn{color:var(--warn)}pre{font:12px/1.55 var(--mono);background:#f4f7fc;border-radius:7px;margin:6px 0 2px;padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.compare{margin-top:22px;background:#f6f8fc;border-radius:9px;padding:13px 16px}.compare h3{font-size:14px}.compare button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:11px;padding:7px 2px;border-bottom:1px solid #dde6f1;font-size:13px}
+.compare button:last-child{border:0}.compare button[aria-pressed=true]{color:var(--blue);font-weight:bold}.compare button:hover{text-decoration:underline}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:15px 0 2px}.guide h3{font-size:15px;margin-bottom:6px}.guide p{font-size:13px;color:#53647d}
+.swipe{display:none}
+footer{padding:20px 2px 36px;color:var(--muted);font-size:12px}
+@media(max-width:980px){
+.score th,.score td{padding:8px 7px}.panel{padding:16px}.hero{gap:18px}.workspace{gap:15px;grid-template-columns:.95fr 1.24fr}.case-row{grid-template-columns:56px 1fr}.case-row div{gap:4px}
+.swipe{display:inline-block}
+}
+@media(max-width:815px){
+.hero,.workspace,.guide{grid-template-columns:1fr}.guide{gap:14px}.hero{padding:20px 0}.chips{gap:5px}.sub{margin:6px 0 10px}
+.case-row div{gap:7px}.case-row{grid-template-columns:68px 1fr}.case-row button{height:34px}
+.compare{margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.compare h3{grid-column:1/-1}
+.score .series{min-width:138px}#traces h2{font-size:18px}.score td,.score th{white-space:nowrap}
+}
+@media(max-width:570px){
+.wrap{width:94%}.brand{font-size:11px;letter-spacing:1px}.top{height:48px}.top .row{gap:7px}.brand svg{width:22px}nav{gap:11px!important;font-size:12px}
+.panel{padding:14px;margin-top:13px}h2{font-size:18px}.tabs{width:100%}.tabs button{flex:1;padding:6px 5px}.hero{gap:14px}.sub{font-size:13px}
+#example{padding:12px}#example h3{font-size:15px}.intent{font-size:12px;padding:6px 7px}.intent strong{font-size:14px}
+.chips span{font-size:11px;padding:3px 7px}#caption .legend,.legend{gap:6px 10px}.legend{font-size:11px}
+.score .n{display:none}.method{font-size:12px}.score .go{font-size:11px}.score .series{min-width:94px}
+.score td,.score th{padding:8px 5px;font-size:12px}.score td b{font-size:12px}
+.score th:first-child,.score td:first-child{position:sticky;left:0;background:white;z-index:1}.score th:first-child{background:#f3f6fc}.score tr.active td:first-child{background:var(--light)}
+.method i{font-size:10px;margin-right:5px;padding:0 3px}.case-row{grid-template-columns:56px 1fr;gap:6px}.case-row div{gap:4px}.case-row button{height:28px;font-size:11px}
+#traces .row{gap:8px}.compare{grid-template-columns:1fr;gap:0;padding:10px 12px}.compare button{font-size:12px}.compare button:last-child{border:0}
+.trajectory,#detail .topline{padding:11px 12px}#detail h3{font-size:16px}.trace .op{font-size:11px}
+#policy{min-width:135px;padding:6px}#detail .controls{gap:6px}
+}
+</style></head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top row between">
+      <div class="row brand">
+        <svg aria-hidden="true" width="29" height="28" viewBox="0 0 29 28" fill="none" stroke="currentColor" stroke-width="2.3">
+          <circle cx="4" cy="14" r="3"/><path d="M7 14h2c6 0 5-9 12-9M9 14c6 0 5 9 12 9"/><circle cx="24" cy="5" r="3"/><circle cx="24" cy="23" r="3"/>
+        </svg>
+        02 / AGENTIC SEARCH
+      </div>
+      <nav class="row"><a href="#scores">成绩</a><a href="#traces">回放</a><a href="#methods">口径</a></nav>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>什么时候该<span>追问</span>？</h1>
+        <p class="sub">同名项目、冲突记录和检索超时，分别需要哪一步行动？</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div id="example">
+        <div class="row between flow"><label>同一问句 · 两种意图</label><small id="duoHint"></small></div>
+        <h3 id="question" lang="en"></h3>
+        <div id="duo"></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="scores" class="panel">
+    <div class="row between flow">
+      <div class="row"><div class="tag">01</div><h2>策略对照</h2></div>
+      <div class="tabs" role="group" aria-label="统计视图" id="views">
+        <button data-view="answers" aria-pressed="true">回答质量</button>
+        <button data-view="cost" aria-pressed="false">检索与追问</button>
+        <button data-view="pairs" aria-pressed="false">相对 SFT</button>
+      </div>
+    </div>
+    <div id="caption" class="row between flow"></div>
+    <div class="scroll" tabindex="0" aria-label="策略对照表。窄屏可横向滚动">
+      <table class="score"><thead id="head"></thead><tbody id="comparison"></tbody></table>
+    </div>
+    <p class="footnote" id="note"></p>
+  </section>
+
+  <section class="panel" id="traces">
+    <div class="row between flow">
+      <div class="row"><div class="tag">02</div><h2>逐题回放</h2></div>
+      <select id="policy" class="select" aria-label="当前策略"></select>
+    </div>
+    <div class="workspace">
+      <aside>
+        <div id="matrix"></div>
+        <div id="key" class="legend"></div>
+        <div id="actions" class="controls">
+          <button class="outline" data-goto="miss">下个失误</button>
+          <button class="outline" data-goto="ambiguity">同名追问</button>
+          <button class="outline" data-goto="timeout">超时重试</button>
+        </div>
+        <div id="others" class="compare"></div>
+      </aside>
+      <div id="detail" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="panel" id="methods">
+    <div class="row"><div class="tag">03</div><h2>怎样读这次实验</h2></div>
+    <div class="guide" id="guide">
+      <div><h3>问题与证据</h3><p id="methodData"></p></div>
+      <div><h3>策略与预算</h3><p>规则和模型使用同一个离线文档集。每题最多 6 次工具调用，含至多 1 次地区追问，回答或弃答单列。模拟用户只在收到追问后返回地区。</p></div>
+      <div><h3>训练与局限</h3><p id="methodTrain">Qwen3-1.7B 从候选动作中选择字母，参数由当前观测构造。步骤旁的百分比是候选集内的动作概率。SFT 使用规则示范。三种 GRPO 比较终局奖励、合并奖励和自定义逐轮优势估计。结果仅反映合成目录任务。</p></div>
+    </div>
+  </section>
+  <footer class="row between flow"><span>合成数据 · 离线回放 · 不依赖网络或模型服务</span><a href="#scores">返回成绩 ↑</a></footer>
+</main>
+<script type="application/json" id="results">__SEARCH_RESULTS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("results").textContent);
+const {stages,tasks,rows,metrics}=data;
+const methods={fixed:"固定搜索",dynamic:"动态 · 无追问",full:"动态 · 有追问",base:"Qwen3 基座",sft:"LoRA SFT",grpo_terminal:"GRPO · 终局",grpo_sum:"GRPO · 合并",grpo_turn:"GRPO · 逐轮"};
+const rules=["fixed","dynamic","full"];
+const kinds={ambiguity:"同名歧义",timeout:"超时重试",hop:"跨文档",single:"单跳",conflict:"证据冲突",missing:"信息不足"};
+const types={positive:"答对",negative:"答错",safe:"合理弃答",neutral:"可答却弃答",failure:"异常"};
+const tools={search:"检索",open_document:"打开文档",clarify:"追问地区",verify:"核验证据",answer:"提交答案",abstain:"弃答"};
+const city={east:"东区",west:"西区",unknown:"未指定"};
+const esc=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const pct=x=>x==null?"—":(x*100).toFixed(1)+"%";
+const dec=x=>x==null?"—":x.toFixed(2);
+const num=i=>String(i+1).padStart(2,"0");
+const state=r=>r.correct?"positive":r.answered?"negative":r.appropriate?"safe":r.stop==="abstain"?"neutral":"failure";
+const byKind=k=>tasks.map((t,i)=>i).filter(i=>tasks[i].kind===k);
+const sameQuestion=i=>tasks.map((t,j)=>j).filter(j=>tasks[j].question===tasks[i].question&&tasks[j].region).sort((a,b)=>tasks[a].region.localeCompare(tasks[b].region));
+const promptPair=sameQuestion(byKind("ambiguity")[0]);
+// Start on the first ambiguity pair. Prefer a replay that actually asks both users.
+const clarifiesBoth=k=>promptPair.every(i=>rows[k][i].turns.some(t=>t.action==="clarify"&&t.executed));
+let stage=[...stages].reverse().find(clarifiesBoth)||stages.at(-1);
+let current=promptPair[0],mode="answers",expanded=false;
+const modelStages=stages.filter(k=>!rules.includes(k));
+function legend(){
+  return Object.entries(types).map(([key,name])=>'<span><i class="dot '+key+'"></i>'+name+'</span>').join("");
+}
+function chips(){
+  const split={train:"训练",dev:"验证",test:"测试"}[data.split];
+  const meta=[data.n+" 道合成"+split+"题",Object.keys(kinds).length+" 类情境",stages.length+" 种策略"];
+  meta.push(modelStages.length?"Qwen3-1.7B":"规则实验");
+  $("chips").innerHTML=meta.map(x=>"<span>"+x+"</span>").join("");
+  $("question").textContent=tasks[promptPair[0]].question;
+  $("duo").innerHTML=promptPair.map(i=>'<button class="intent row between" data-id="'+i+'"><span>'+city[tasks[i].region]+'容量</span><strong>'+esc(tasks[i].gold)+' ↘</strong></button>').join("");
+  $("policy").innerHTML=stages.map(k=>'<option value="'+k+'">'+methods[k]+'</option>').join("");
+  $("key").innerHTML=legend();
+  const noAnswer=tasks.filter(t=>t.gold==null).length;
+  $("methodData").textContent=data.n+" 题来自 "+data.clusters+" 个合成项目。"+noAnswer+" 道冲突或缺失题没有唯一答案。合理弃答单独统计，不计为答对。每道超时题的首次检索会失败。";
+  if(!modelStages.length)$("methodTrain").textContent="本次只展示规则，未在此报告中计入模型预测。规则策略针对合成目录设计，不能据此推断开放域表现。";
+  if(!stages.includes("sft"))document.querySelector('[data-view="pairs"]').hidden=true;
+}
+function bar(m){
+  const bins=[m.correct,m.wrong,m.appropriate_abstentions,m.abstained-m.appropriate_abstentions,m.failures];
+  const title=Object.values(types).map((label,i)=>label+" "+bins[i]).join("，");
+  return '<div class="bar" title="'+title+'" role="img" aria-label="'+title+'">'+Object.keys(types).map((k,i)=>'<span class="'+k+'" style="width:'+100*bins[i]/data.n+'%"></span>').join("")+'</div>';
+}
+const count=(a,b)=>b===0?"—":a+"/"+b;
+const percentage=(a,b)=>b===0?"—":'<b>'+pct(a/b)+'</b><span class="n">'+count(a,b)+'</span>';
+function delta(metric,ratio){
+  if(!metric)return "—";
+  const round=x=>x==null?"—":(x>0?"+":"")+(ratio?x*100:x).toFixed(ratio?1:2);
+  return '<b>'+round(metric.delta)+'</b><span class="n" style="display:block">['+round(metric.lo)+', '+round(metric.hi)+']</span>';
+}
+function table(){
+  let headings,contents,note,caption;
+  if(mode==="answers"){
+    headings=["策略","结果分布","总体正确率","已答准确率","覆盖率","证据支持",""];
+    contents=(k,m)=>[bar(m),percentage(m.correct,data.n),percentage(m.correct,m.answered),percentage(m.answered,data.n),count(m.supported,m.answered)];
+    caption='<div class="legend">'+legend()+'</div><small>选择策略，查看同一道题的工具轨迹 ↓</small>';
+    note="总体正确率以全部问题为分母。已答准确率与证据支持只看作答题。覆盖率是已答题占比。合理弃答只限于证据冲突和信息不足。";
+  }else if(mode==="cost"){
+    headings=["策略","总搜索","冗余搜索","有效追问 / 追问","误追问率","重试恢复 / 超时题","调用 / 题","调用 / 答对",""];
+    contents=(k,m)=>[m.searches,m.duplicate,count(m.effective,m.asked),pct(m.false_question_rate),count(m.recovered,m.timeout_tasks),dec(m.calls_per_task),dec(m.calls_per_correct)];
+    caption='<small>成功后重复相同查询且没有新证据才计冗余。首次超时后重试不罚。</small>';
+    note="误追问率以非歧义题为分母。重试恢复以全部注入超时的任务为分母。调用成本按非终止动作次数计算，包含失败调用。";
+  }else{
+    headings=["策略","正确率差","覆盖率差","调用 / 题差","搜索 / 题差","同覆盖率风险",""];
+    contents=(k,m)=>{
+      const pair=data.paired[k]||{};
+      const cmp=data.comparisons[k];
+      const risk=cmp?.k ? pct(cmp.risk)+" / "+pct(cmp.reference)+'<span class="n" style="display:block">各取 '+cmp.k+' 题</span>' : "—";
+      return ["accuracy","coverage","calls_per_task","searches_per_task"].map((x,i)=>k==="sft"?"参照":delta(pair[x],i<2)).concat(risk);
+    };
+    caption='<small>各策略减去 SFT。前两项单位为百分点。方括号标出按项目配对重采样的 95% 区间。</small>';
+    note="按 "+data.clusters+" 个项目簇进行 "+data.resamples+" 次配对抽样。末列显示当前策略 / SFT 的预期错答率，按双方较少的作答数，各取置信度最高的一组作答。边界同分按平均值分摊。任一方全弃答时无可比风险。";
+  }
+  $("caption").innerHTML=caption+'<small class="swipe">左右滑动 ↔</small>';
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===mode)));
+  $("head").innerHTML="<tr>"+headings.map((h,i)=>'<th class="'+(i===1?(mode==="answers"?"series":"values"):"")+'">'+h+'</th>').join("")+"</tr>";
+  $("comparison").innerHTML=stages.map(k=>{
+    const cells=contents(k,metrics[k]);
+    const label=rules.includes(k)?"<i>规则</i>":'<i class="learned">模型</i>';
+    return '<tr class="'+(stage===k?"active":"")+'" data-stage="'+k+'"><td><button class="method" aria-pressed="'+(stage===k)+'">'+label+methods[k]+'</button></td>'+
+      cells.map((c,i)=>'<td class="'+(!i&&mode!=="answers"?"values":"")+'">'+c+'</td>').join("")+
+      '<td class="go">回放 ↘</td></tr>';
+  }).join("");
+  $("note").textContent=note+" 零分母记为“—”。";
+}
+function matrix(){
+  const series=rows[stage];
+  $("policy").value=stage;
+  $("duoHint").textContent="选择地区，看"+methods[stage]+"如何作答";
+  $("matrix").innerHTML=Object.entries(kinds).map(([k,label])=>{
+    const cells=byKind(k).map(i=>{
+      const t=tasks[i],key=state(series[i]),name="第 "+(i+1)+" 题　"+label+(t.region?" · "+city[t.region]:"")+" · "+types[key];
+      return '<button type="button" title="'+name+'" aria-label="'+name+'" aria-pressed="'+(current===i)+'" class="'+key+'" data-id="'+i+'">'+num(i)+'</button>';
+    }).join("");
+    return '<div class="case-row"><h3>'+label+'</h3><div>'+cells+'</div></div>';
+  }).join("");
+  $("others").innerHTML='<h3>同题对照　<small>#'+num(current)+'</small></h3>'+stages.map(k=>{
+    const d=rows[k][current],key=state(d);
+    const summary=types[key]+(d.answered?" "+esc(d.value):"");
+    return '<button data-stage="'+k+'" aria-pressed="'+(stage===k)+'"><span>'+methods[k]+'</span><span><small>'+d.calls+' 次调用</small>　<span class="flag '+key+'">'+summary+'</span></span></button>';
+  }).join("");
+  $("actions").querySelector('[data-goto="miss"]').disabled=!series.some(x=>["negative","neutral","failure"].includes(state(x)));
+}
+function explain(s){
+  const v=s.result,p=s.parameters;
+  if(s.error==="timeout")return "查询 "+p.query+" 超时，未返回文档。";
+  if(s.error)return "工具调用出错。";
+  if(!s.executed&&s.action!=="answer"&&s.action!=="abstain")return "达到调用上限，操作未执行。";
+  switch(s.action){
+    case "search":return "查询 "+p.query+"，"+(v.hits.length?"命中 "+v.hits.length+" 条 · "+v.hits.map(h=>h.topic).join("、"):"没有命中。")+(s.duplicate?" · 与成功的历史检索重复":"");
+    case "open_document":return Object.values(v).map(d=>d.topic+(d.related?" → "+d.related:d.capacity?" · 容量 "+d.capacity:" · 未记录容量")).join("　/　");
+    case "clarify":return "模拟用户回复"+(v.region==="unknown"?"未指定地区":"，目标为"+city[v.region]+"。");
+    case "verify":return ({supported:"已打开文档有唯一值",conflict:"已打开的证据存在冲突",insufficient:"已打开文档中没有容量记录"})[v.status]+(v.values.length?" · "+v.values.join(" / "):"");
+    case "answer":return "提交容量 "+p.value+"。";
+    case "abstain":return "本题未提交容量。";
+    default:return "未识别动作。";
+  }
+}
+function renderTrace(){
+  const t=tasks[current],r=rows[stage][current],key=state(r);
+  const pair=t.region?sameQuestion(current):[];
+  const switcher=pair.length===2?'<div class="switch" role="group" aria-label="同问不同地区">'+pair.map(i=>'<button data-id="'+i+'" aria-pressed="'+(i===current)+'">'+city[tasks[i].region]+'</button>').join("")+'</div>':'';
+  const compact=methods[stage]+"　/　"+kinds[t.kind]+"　#"+num(current);
+  const flags='<span class="flag '+key+'">'+types[key]+'</span>';
+  const recalled=t.region?"已标注意图 "+city[t.region]+"　":"";
+  const answer=r.answered?"　已答 "+esc(r.value)+" · "+(r.supported?"有证据支持":"支持证据不足"):"";
+  const status='<small>'+recalled+'参考答案 '+(t.gold==null?"无唯一值":esc(t.gold))+answer+'</small>';
+  const breakdown='<span class="small">'+r.calls+' 次调用　'+r.searches+' 次检索'+(r.recovered?"　已恢复":"")+(r.tokens?'　'+r.tokens.toLocaleString("en-US")+' token':"")+'</span>';
+  const entries=r.turns.map((s,i)=>{
+    const raw={action:s.action,parameters:s.parameters};
+    const decision=s.letter?'<span class="prob" title="候选动作及选择概率">'+esc(s.letter)+' · '+pct(s.probability)+'</span>':"";
+    if(s.letter){raw.letter=s.letter;raw.probability=s.probability}
+    if(s.executed){
+      raw.result=s.result;raw.evidence_ids=s.ids;
+      if(s.error)raw.tool_error=s.error;
+      if(s.duplicate)raw.redundant=true;
+    }
+    return '<details class="trace" '+(expanded?"open":"")+'><summary><span class="num">'+(i+1)+'</span><span class="title">'+tools[s.action]+'</span><span class="op">'+s.action+'</span>'+decision+'<p class="'+(s.error||s.duplicate?"warn":"")+'">'+esc(explain(s))+'</p></summary><pre>'+esc(JSON.stringify(raw,null,2))+'</pre></details>';
+  }).join("");
+  const warning=key==="failure"?'<p class="footnote">本题未正常结束 · '+esc(r.stop)+'</p>':"";
+  const toggle=entries?'<button class="outline" data-toggle="trace">'+(expanded?"收起参数":"展开参数")+'</button>':"";
+  $("detail").innerHTML='<div class="topline"><div class="row between flow"><small>'+compact+'</small>'+flags+'</div><h3 lang="en">'+esc(t.question)+'</h3>'+status+
+    '<div class="controls">'+breakdown+switcher+toggle+'</div></div><div class="trajectory">'+entries+warning+'</div>';
+}
+function focusCase(fromTable=false){
+  if(fromTable||innerWidth<=815){
+    const anchor=innerWidth<=815?"detail":"traces";
+    $(anchor).scrollIntoView({block:"start"});
+  }
+}
+function selectCase(index,scroll=true){
+  current=index;expanded=false;
+  matrix();renderTrace();
+  if(scroll)focusCase();
+}
+function selectPolicy(next,scroll=false){
+  stage=next;expanded=false;
+  matrix();table();renderTrace();
+  if(scroll||innerWidth<=815)focusCase(scroll);
+}
+$("policy").addEventListener("change",e=>selectPolicy(e.target.value));
+document.addEventListener("click",event=>{
+  const target=event.target.closest("[data-id],[data-view],[data-stage],[data-goto],[data-toggle]");
+  if(!target)return;
+  const d=target.dataset;
+  if("view" in d){mode=d.view;table();return}
+  if("stage" in d){selectPolicy(d.stage,!!target.closest("#comparison"));return}
+  if("id" in d){
+    const hero=!!target.closest("#duo");
+    selectCase(+d.id,!hero&&!target.closest("#detail"));
+    if(hero)focusCase(true);
+    return;
+  }
+  if(d.toggle==="trace"){
+    expanded=!expanded;
+    renderTrace();
+    return;
+  }
+  if("goto" in d){
+    for(let n=1;n<=tasks.length;n++){
+      const i=(current+n)%tasks.length;
+      if(d.goto==="miss"?["negative","neutral","failure"].includes(state(rows[stage][i])):tasks[i].kind===d.goto){
+        selectCase(i);
+        break;
+      }
+    }
+  }
+});
+chips();table();matrix();renderTrace();
+</script>
+</body></html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>SciQ · 在线策略蒸馏回放</title>
+<style>
+:root{--ink:#142943;--muted:#566981;--line:#dae3ee;--p:#345ed6;--q:#05846e;--bg:#f4f7fb;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1240px,94%);margin:auto}.row,nav,#steps,header,.cap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+h1,h2,p{margin:0}h1{font-size:34px;letter-spacing:.4px;margin:4px 0}h2{font-size:20px}p,small,.dim{color:var(--muted)}small{font-size:13px}b{font-weight:650}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:white;border-radius:9px}
+button:hover,select:hover{border-color:var(--p)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #638bf0;outline-offset:2px}
+.top{background:white;border-bottom:1px solid var(--line)}nav{height:62px;font-size:14px}.brand{display:flex;align-items:center;gap:12px}.brand b{font-size:18px}.brand span{border-left:1px solid var(--line);padding-left:18px;color:var(--muted)}
+.label{font-size:12px;letter-spacing:1.5px;font-weight:700;color:var(--p)}header{margin:24px 0}.probe{padding:14px 20px;width:48%;background:#fff9eb;border:1px solid #eedeba;border-radius:12px;color:#734c0e}
+.probe p{font-size:14px;color:#775724;margin:5px 0 0}.probe small{color:#775724}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 8px #16386204}
+.path{display:grid;grid-template-columns:290px 1fr;align-items:center;gap:28px;padding:18px 24px}
+select{width:100%;padding:10px 12px;font-weight:600;margin-top:5px}
+#steps{gap:10px}#steps button{flex:1;padding:11px 14px;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left}
+#steps button[aria-pressed=true]{background:#eff4ff;border-color:#5279df;box-shadow:0 0 0 1px #5279df;color:#244fbf}
+.key{display:inline-flex;align-items:center;justify-content:center;flex:none;background:#edf1f7;border-radius:8px;width:32px;height:32px;font:600 19px var(--mono)}
+[aria-pressed=true] .key{background:var(--p);color:white}#steps b{display:block}#steps i{font:20px var(--mono);color:#8194ad}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}.panel{padding:22px 24px 18px;min-width:0}
+.cap{height:37px;align-items:center}.tag{font-size:13px;font-weight:600;background:#edf3fe;color:#254fae;padding:4px 10px;border-radius:6px}
+.note{font-size:14px;margin-top:5px;min-height:26px}.num{font:600 27px var(--mono);letter-spacing:-1px}
+.cols,.choice{display:grid;grid-template-columns:78px 1fr 1fr;align-items:center;gap:18px}
+.math{grid-template-columns:30px 1fr 90px;gap:10px}.cols{height:54px;font-size:14px;font-weight:600;color:var(--muted)}
+.p{color:var(--p)}.q{color:var(--q)}.dot:before{content:"";display:inline-block;background:currentColor;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.choice{width:100%;height:57px;position:relative;border:0;border-top:1px solid #e7edf4;border-radius:0;text-align:left;padding:0;font-size:15px}
+.choice[aria-pressed=true]{border-top-color:transparent;background:#eff4ff;box-shadow:10px 0 #eff4ff,-10px 0 #eff4ff;border-radius:4px}
+.choice:not(:disabled):hover{background:#f6f8fd}.choice:disabled{color:#788699;cursor:default}.choice:disabled .key{color:#7c899c}
+.mark{display:flex;align-items:center;gap:7px;white-space:nowrap}.mark small{font-size:12px}.meter{display:grid;grid-template-columns:1fr 66px;align-items:center;gap:8px;text-align:right;font:600 15px var(--mono)}
+.track{height:10px;background:#e9eef6;border-radius:6px;overflow:hidden}.track i{display:block;height:100%;border-radius:inherit;background:currentColor}
+.math code{font:15px var(--mono);white-space:nowrap}.math strong,.right{text-align:right}.math strong{font:600 16px var(--mono)}
+.explain{border-top:1px solid var(--line);padding-top:13px;font-size:14px;min-height:56px}
+#formula{display:block;font:16px var(--mono);margin:5px 0;color:var(--ink)}summary{cursor:pointer;color:var(--muted);padding:9px 0}details{margin:12px 0 28px;font-size:13px}
+pre{padding:14px;border-radius:10px;background:#e8edf6;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:1101px){header{margin:20px 0}.path{padding:15px 24px}.cols{height:49px}.choice{height:55px}details{margin:11px 0 15px}}
+@media(max-width:1240px){.math code{font-size:13px;white-space:normal}}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.path{grid-template-columns:220px 1fr;gap:16px}#steps button{padding:9px;gap:6px}}
+@media(max-width:840px){header{align-items:stretch;flex-direction:column}.probe{width:100%}.path{grid-template-columns:1fr}.brand span{display:none}h1{font-size:28px}}
+@media(max-width:600px){body{font-size:14px}.panel,.path{padding:14px}.cols,.choice{grid-template-columns:58px 1fr 1fr;gap:8px}.math{grid-template-columns:20px 1fr 65px;gap:3px}.cols,.choice small{font-size:11px}.math code{font-size:11px;white-space:normal}.math strong{font-size:13px}.meter{display:flex;flex-direction:column-reverse;gap:3px;font-size:13px}.track{width:95%;height:6px}.key{height:23px;width:23px;font-size:15px}.mark{gap:3px}#steps button{padding:6px 4px;display:block;text-align:center}#steps{gap:4px}#steps small{display:block;font-size:11px}#steps i{display:none}#steps b{font-size:12px}.note{font-size:13px}.brand b{font-size:15px}h2{font-size:17px}.num{font-size:21px}nav small{font-size:11px}}
+</style></head>
+<body>
+<div class="top"><nav class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#214ec2"/><path d="M8 23 16 13 24 21 29 14" fill="none" stroke="white" stroke-width="2.7"/><circle cx="16" cy="13" r="3.4" fill="white"/><circle cx="24" cy="21" r="3.4" fill="#71f2d3"/></svg><b>Agentic Search RL</b><span>SciQ　/　训练轨迹</span></div>
+<small>本地训练日志　·　离线回放</small></nav></div>
+<main class="wrap">
+<header><div><div class="label">ON-POLICY DISTILLATION</div><h1>在线策略蒸馏</h1>
+<p>学生采样决定下一步。教师在同一状态下为所有合法动作打分。</p></div>
+<aside class="probe" id="probe"></aside></header>
+<section class="card path"><label><small>学生实际走过的轨迹</small><select id="sample"></select></label>
+<div id="steps" role="group" aria-label="切换决策步骤"></div></section>
+<div class="grid">
+<section class="card panel"><div class="cap"><h2>合法动作概率</h2><span class="tag" id="budget"></span></div>
+<p class="note" id="status" aria-live="polite"></p>
+<div class="cols"><span>动作</span><span class="p dot" id="student"></span><span class="q dot" id="teacher"></span></div>
+<div id="bars"></div>
+<div class="explain"><b id="decision"></b><p id="next"></p></div></section>
+<section class="card panel"><div class="cap"><h2>反向 KL</h2><div><span class="num" id="total"></span> <small>nats</small></div></div>
+<p class="note">用学生概率 P 加权，逐项比较教师概率 Q。下表显示近似值，点击可复算。</p>
+<div class="cols math"><span></span><span>P(a) × ln [ P(a) / Q(a) ]</span><span class="right">单项贡献</span></div>
+<div id="terms"></div>
+<div class="explain"><b id="focus"></b><span id="formula"></span><p id="why"></p></div></section>
+</div>
+<details><summary id="source"></summary><p>批次和深度从 0 开始，日志行号从 1 开始。下方是当前动作的原始记录，已添加行号。预检出自 runs/opd-probe/done.json。展示值做了舍入，求和使用日志中的完整精度。</p><pre id="raw"></pre></details>
+</main>
+<script type="application/json" id="data">{"paths":[[{"batch":1,"id":"f33f63ec3fb23fa00ba8a662","depth":0,"weight":1.0,"kl":0.3551258444786072,"code":"E","student_logp":[-4.486310958862305,-4.924531936645508,-4.085170745849609,-0.1491757482290268,-2.2707595825195312],"teacher_logp":[-5.3763604164123535,-4.770046710968018,-7.642704486846924,-0.01582597754895687,-6.157625675201416],"allowed":"ABCDE","student_p":[0.011262113671176419,0.007266126491535353,0.016820267079965968,0.8614177089578833,0.10323373575329689],"teacher_p":[0.004624623039037902,0.008479984042438424,0.0004795298146995362,0.9842985952060882,0.002117274405599155],"state_sha256":"08d4fc270092bf47bf9f38f124676c9cc2d42869dd8f6ed1b03804b64bc9c57b","prompt_sha256":"dc318e3eec9797388cea2efe48faaf5d63e9117a1b3bf1b126db62f22c1344af","line":44},{"batch":1,"id":"f33f63ec3fb23fa00ba8a662","depth":1,"weight":1.0,"kl":2.607151746749878,"code":"E","student_logp":[-1.8583779335021973,-3.0428872108459473,-1.904869556427002,-0.8888878226280212,-1.4421334266662598],"teacher_logp":[-5.767428874969482,-7.651841640472412,-9.377574920654297,-0.006764962337911129,-5.791110515594482],"allowed":"ABCDE","student_p":[0.15592534663222476,0.047696979266190535,0.14884205684558985,0.4111127288603687,0.2364228294899895],"teacher_p":[0.003127789121507611,0.00047516823367732645,8.460011596111332e-05,0.9932578685075253,0.00305458812445137],"state_sha256":"359ad50212e91afa5cb99cc22a8ce2f558ebcb7aff120b935b750eb76b93a753","prompt_sha256":"bba227aca7a8d6ff8717ab0a111b7159969ec8f500357d14462a008934100c89","line":53},{"batch":1,"id":"f33f63ec3fb23fa00ba8a662","depth":2,"weight":1.0,"kl":0.003539133118465543,"code":"D","student_logp":[-8.921284675598145,-9.651314735412598,-7.460322380065918,-0.0007736074039712548,-1000000064.0],"teacher_logp":[-5.833773612976074,-7.028220176696777,-9.142180442810059,-0.003928326535969973,-1000000000.0],"allowed":"ABCD","student_p":[0.00013351660903729596,6.434092011624198e-05,0.00057547062132321,0.9992266917530881,0.0],"teacher_p":[0.0029270107078528972,0.000886508205263215,0.00010705365047992851,0.9960793792451396,0.0],"state_sha256":"abb2c31381c6313d4d567a3f398f962eb519a6d3b69ebf6af14af6845e9bd324","prompt_sha256":"3a520ef408560adf09dade87af397950c406ce91ca8275717948ab6d63537820","line":55}],[{"batch":0,"id":"db08dae8ed571fb21ed10d46","depth":0,"weight":1.0,"kl":1.5173976421356201,"code":"E","student_logp":[-3.897486686706543,-2.0816450119018555,-2.825516700744629,-1.4492236375808716,-0.5781203508377075],"teacher_logp":[-3.4416520595550537,-3.223376989364624,-3.4851701259613037,-0.14154215157032013,-3.523336172103882],"allowed":"ABCDE","student_p":[0.020292849696003142,0.12472486945454926,0.05927801991803111,0.23475247036069985,0.5609517687642196],"teacher_p":[0.03201175629108383,0.039820358022491335,0.0306485438726636,0.8680185864672662,0.029500850896479563],"state_sha256":"ba07336a9fbdca17f3553cb90f67550e5ee8c530fb7856306d574263b8682168","prompt_sha256":"288dbb8dd529529f3c8ac1dbecfa36fb91b261cd00681dc9a8d0a557e6ceb107","line":8},{"batch":0,"id":"db08dae8ed571fb21ed10d46","depth":1,"weight":1.0,"kl":5.413821220397949,"code":"B","student_logp":[-5.63065767288208,-0.20613320171833038,-3.3487131595611572,-2.637861490249634,-2.5764219760894775],"teacher_logp":[-4.477608680725098,-6.742671012878418,-7.454251289367676,-0.02524486929178238,-4.43881893157959],"allowed":"ABCDE","student_p":[0.0035862159945734876,0.8137246795382024,0.03512953112805116,0.0715140396190442,0.07604561083911177],"teacher_p":[0.011360547394379411,0.0011794925057616785,0.0005789749825431595,0.9750711178187836,0.011809878560676963],"state_sha256":"9417e619e9a8bdc9672d9c89177d800bfd384449520ea8e56b40a7ce6264e5d4","prompt_sha256":"c25d67712fef85cbfa5323d137942ebae376b6e843661e8321886c71d4ce73fb","line":25}],[{"batch":0,"id":"146cb23d07a006a1f2817bc2","depth":0,"weight":1.0,"kl":0.9260892868041992,"code":"E","student_logp":[-1.379858136177063,-4.059144973754883,-1.370571255683899,-2.90655517578125,-0.8615742921829224],"teacher_logp":[-1.996248483657837,-2.776479959487915,-0.34429386258125305,-2.8368914127349854,-3.3647520542144775],"allowed":"ABCDE","student_p":[0.2516142454867347,0.017263773786308986,0.2539618409616939,0.05466371278092438,0.4224964256659586],"teacher_p":[0.13584394930129823,0.06225727023781647,0.7087206309716466,0.058607569831206976,0.03457058668671401],"state_sha256":"950ff0beb1cad66e13fea8cb4f9146571998ec3eda19c2f127f3cde1aa580985","prompt_sha256":"d0f866e6231816c3e72c5e9b35649c87b7b1efa832850737e8b855a9ff81ed8e","line":19},{"batch":0,"id":"146cb23d07a006a1f2817bc2","depth":1,"weight":1.0,"kl":0.0028119212947785854,"code":"C","student_logp":[-8.534943580627441,-10.165995597839355,-0.0004564673872664571,-9.82108211517334,-8.696356773376465],"teacher_logp":[-6.414595603942871,-8.717026710510254,-0.004191542509943247,-9.644105911254883,-6.067608833312988],"allowed":"ABCDE","student_p":[0.00019648124418957959,3.845600882693202e-05,0.9995436367781214,5.4294799169794244e-05,0.0001671938277482295],"teacher_p":[0.001637481965512705,0.0001637734134924134,0.9958172297436585,6.480641832699638e-05,0.002316706223533003],"state_sha256":"f6738cc14ae5db2138c178d5d55d14824f0f95b5cbf7fef9e698744340a762f1","prompt_sha256":"b41ea5ac34c2456afe748927d4365f1e582b8d536580c23c20b5c53412bcb3cf","line":26}],[{"batch":0,"id":"a415a3d53e58d6d82ab39344","depth":0,"weight":1.0,"kl":0.8797765970230103,"code":"E","student_logp":[-3.134471893310547,-1.8536033630371094,-2.8381195068359375,-2.9902687072753906,-0.369621217250824],"teacher_logp":[-2.0045714378356934,-1.534385323524475,-0.972882866859436,-1.9745994806289673,-2.0182700157165527],"allowed":"ABCDE","student_p":[0.0435227324073259,0.15667160329685784,0.05853563839875074,0.05027392593878788,0.6909960184443484],"teacher_p":[0.13471801837126926,0.21558816742546993,0.3779917659278606,0.13881689996769567,0.13288515557300942],"state_sha256":"eca7cb1605c556898d1994fdd59ba48d75ea26da62feac32a75fd74b7994f862","prompt_sha256":"6433fb120bfba2ffe3b0f48cd6d2f6567c3b222317fda89357c0b274b697c1d3","line":22},{"batch":0,"id":"a415a3d53e58d6d82ab39344","depth":1,"weight":1.0,"kl":2.8854753971099854,"code":"B","student_logp":[-11.498658180236816,-0.00010799778101500124,-10.896979331970215,-10.912793159484863,-9.703618049621582],"teacher_logp":[-3.1931772232055664,-2.886734962463379,-0.21135617792606354,-4.419548988342285,-2.505002021789551],"allowed":"ABCDE","student_p":[1.01436954820214e-05,0.9998920080505355,1.8514074488433968e-05,1.8223598926513502e-05,6.106216895297724e-05],"teacher_p":[0.04104126630520865,0.05575796758874832,0.809485694592525,0.012039661087910571,0.08167543285458982],"state_sha256":"6ca06c1a3ac901caec808878577077da7f95647da6d6ac5c0a298211ddb9ed2f","prompt_sha256":"8e9bdaa33e146baba6a35a076d6dd0982564724d343faae943f2f1d49ec1b6bb","line":27}],[{"batch":0,"id":"e3703897da10cf18cc102c91","depth":0,"weight":1.0,"kl":0.870586097240448,"code":"A","student_logp":[-0.7664299607276917,-4.837594985961914,-1.3600826263427734,-3.1363773345947266,-1.4813728332519531],"teacher_logp":[-0.09202253818511963,-3.4336342811584473,-3.8062291145324707,-5.41149377822876,-3.5422139167785645],"allowed":"ABCDE","student_p":[0.4646689972556139,0.007926093513496837,0.2566395708883247,0.04343988135517159,0.2273253942087633],"teacher_p":[0.9120845925820406,0.03226945114875688,0.0222318548701881,0.004464965559020077,0.028949165041484173],"state_sha256":"8a5c716e6132787ac890cbaa5f3c74422f4ad88f49589bd8944f833d2e505411","prompt_sha256":"38e689326e95b238393e754639c13a2d44bca89b29706126b6aafa78fa38ea44","line":1}]],"probe":{"n":64,"kl":0.4338926702221215,"disagreements":12,"student":{"closed_correct":55,"greedy_reads":8,"mean_p_read":0.11686390844379363},"teacher":{"closed_correct":59,"greedy_reads":0,"mean_p_read":0.019283095281025453}},"student":"Qwen3-1.7B","teacher":"Qwen3.5-4B"}</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent), {probe,paths}=data;
+const pct=n=>n>0&&n<.0001?'<0.01%':(n*100).toFixed(2)+'%';
+const fmt=n=>n.toPrecision(6);
+const signed=n=>(n>0?'+':'')+n.toFixed(5), letter=i=>'ABCDE'[i];
+const path=()=>paths[$('sample').selectedIndex];
+let depth=1, terms=[];
+$('probe').innerHTML=`<div class="row"><b>教师预检 · ${probe.n} 道训练题</b><small>仅比较初始状态</small></div>
+<p>闭卷答对题数为教师 <b>${probe.teacher.closed_correct}</b>、学生 <b>${probe.student.closed_correct}</b>。若首步取概率最高的动作，教师检索 <b>${probe.teacher.greedy_reads} 次</b>，学生检索 <b>${probe.student.greedy_reads} 次</b>。教师偏向直接作答，蒸馏可能压低学生的检索意愿。</p>`;
+$('student').textContent='学生 · '+data.student;
+$('teacher').textContent='教师 · '+data.teacher;
+paths.forEach((p,i)=>$('sample').add(new Option(`${String(i+1).padStart(2,'0')}　${['直接作答','一次检索','两次检索'][p.length-1]}　${p.map(r=>r.code).join(' → ')}`,i)));
+function bar(n,cls){return `<span class="meter ${cls}"><span class="track"><i style="width:${n*100}%"></i></span>${pct(n)}</span>`}
+function focusAction(i){
+  const r=path()[depth], p=r.student_p[i],q=r.teacher_p[i],delta=r.student_logp[i]-r.teacher_logp[i];
+  document.querySelectorAll('[data-action]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.action===i));
+  $('focus').textContent=`动作 ${letter(i)}　·　${terms[i]<0?'负贡献':'正贡献'}`;
+  $('formula').textContent=`${p.toPrecision(6)} × (${delta.toFixed(6)}) ≈ ${signed(terms[i])}`;
+  $('why').textContent=(p<q?'P 低于 Q，单项可以为负。':'P 高于 Q，这一项为正。')+'各合法项相加得到当前状态的 KL。';
+}
+function show(index){
+  depth=index;
+  const p=path(),r=p[depth],picked='ABCDE'.indexOf(r.code),fav=r.teacher_p.indexOf(Math.max(...r.teacher_p));
+  $('steps').innerHTML=p.map((v,i)=>`<button data-step="${i}" aria-pressed="${i===depth}"><span class="key">${v.code}</span>
+    <span><small>第 ${i+1} 步</small><b>${v.code==='E'?'读第 '+(i+1)+' 篇':'提交答案 '+v.code}</b></span></button>`).join('<i aria-hidden="true">→</i>');
+  $('status').textContent=`学生抽到 ${r.code}（${pct(r.student_p[picked])}），教师概率最高的动作是 ${letter(fav)}（${pct(r.teacher_p[fav])}）。`;
+  $('budget').textContent=`已检索 ${depth} / 2 次`;
+  $('decision').textContent=r.code==='E'?'读取下一篇 BM25 结果，进入下一轮。':'提交选项 '+r.code+'，本条轨迹结束。';
+  $('next').textContent=r.allowed.includes('E')?'A 至 D 提交答案，E 请求检索。学生按分布抽样，可能选到非最高概率动作。':'两次额度已用完。双方同时屏蔽 E，概率仅在 A 至 D 间归一化。';
+  terms=r.student_p.map((v,i)=>v*(r.student_logp[i]-r.teacher_logp[i]));
+  $('total').textContent=terms.reduce((a,b)=>a+b,0).toFixed(5);
+  for(const target of ['bars','terms']){
+    $(target).innerHTML=r.student_p.map((v,i)=>{
+      const legal=r.allowed.includes(letter(i)),q=r.teacher_p[i],math=target==='terms';
+      const cells=math?`<b>${letter(i)}</b>`:`<span class="mark"><span class="key">${letter(i)}</span><small>${picked===i?'抽中':i===4?'检索':''}</small></span>`;
+      const values=math?`<code>${fmt(v)} × ln(${fmt(v)} / ${fmt(q)})</code><strong>${signed(terms[i])}</strong>`:bar(v,'p')+bar(q,'q');
+      return `<button class="choice ${math?'math':''}" data-action="${i}" ${legal?'':'disabled'}>${cells}${legal?values:'<span>已屏蔽</span><span class="right">—</span>'}</button>`;
+    }).join('');
+  }
+  $('source').textContent=`查看原始记录　 runs/opd-full/actions.jsonl　·　第 ${r.line} 行　·　batch ${r.batch}　·　ID ${r.id}`;
+  $('raw').textContent=JSON.stringify(r,null,2);
+  focusAction(picked);
+}
+$('sample').onchange=()=>show(0);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b||b.disabled)return;
+  if(b.hasAttribute('data-step')){show(+b.dataset.step);$('steps').children[depth*2].focus()}
+  else focusAction(+b.dataset.action);
+});
+show(depth);
+</script></body></html>

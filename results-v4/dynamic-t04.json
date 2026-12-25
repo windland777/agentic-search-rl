@@ -1,0 +1,104 @@
+[
+  {
+    "task_id": "t04",
+    "turn_id": 0,
+    "context_version": "lexical-v2",
+    "action": "search",
+    "parameters": {
+      "query": "Atlas"
+    },
+    "return": {
+      "hits": [
+        {
+          "id": "Atlas east",
+          "topic": "Atlas east"
+        },
+        {
+          "id": "Atlas west",
+          "topic": "Atlas west"
+        }
+      ]
+    },
+    "evidence_ids": [
+      "Atlas east",
+      "Atlas west"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.031,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t04",
+    "turn_id": 1,
+    "context_version": "lexical-v2",
+    "action": "open_document",
+    "parameters": {
+      "ids": [
+        "Atlas east",
+        "Atlas west"
+      ]
+    },
+    "return": {
+      "Atlas east": {
+        "topic": "Atlas east",
+        "capacity": "24"
+      },
+      "Atlas west": {
+        "topic": "Atlas west",
+        "capacity": "25"
+      }
+    },
+    "evidence_ids": [
+      "Atlas east",
+      "Atlas west"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.023,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t04",
+    "turn_id": 2,
+    "context_version": "lexical-v2",
+    "action": "verify",
+    "parameters": {},
+    "return": {
+      "values": [
+        "24",
+        "25"
+      ],
+      "status": "conflict"
+    },
+    "evidence_ids": [
+      "Atlas east",
+      "Atlas west"
+    ],
+    "tool_error": null,
+    "elapsed_ms": 0.023,
+    "tokens": 0,
+    "executed": true,
+    "stop_reason": null,
+    "redundant": false
+  },
+  {
+    "task_id": "t04",
+    "turn_id": 3,
+    "context_version": "lexical-v2",
+    "action": "abstain",
+    "parameters": {},
+    "return": {},
+    "evidence_ids": [],
+    "tool_error": null,
+    "elapsed_ms": 0.02,
+    "tokens": 0,
+    "executed": false,
+    "stop_reason": "abstain",
+    "redundant": false
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "fixed": {
+    "searches": 12,
+    "calls": 20,
+    "calls_per_task": 1.6666666666666667,
+    "duplicate_rate": 0.0,
+    "asked": 0,
+    "effective": 0,
+    "effective_rate": null,
+    "false_question_rate": 0.0,
+    "timeouts": 2,
+    "recovered": 0,
+    "retry_recovery": 0.0,
+    "total": 12,
+    "correct": 3,
+    "answered": 6,
+    "accuracy": 0.25,
+    "coverage": 0.5,
+    "answered_accuracy": 0.5,
+    "wrong_share": 0.25,
+    "abstention": 0.5,
+    "stops": {
+      "answer": 6,
+      "abstain": 6
+    }
+  },
+  "dynamic": {
+    "searches": 16,
+    "calls": 38,
+    "calls_per_task": 3.1666666666666665,
+    "duplicate_rate": 0.0,
+    "asked": 0,
+    "effective": 0,
+    "effective_rate": null,
+    "false_question_rate": 0.0,
+    "timeouts": 2,
+    "recovered": 2,
+    "retry_recovery": 1.0,
+    "total": 12,
+    "correct": 6,
+    "answered": 6,
+    "accuracy": 0.5,
+    "coverage": 0.5,
+    "answered_accuracy": 1.0,
+    "wrong_share": 0.0,
+    "abstention": 0.5,
+    "stops": {
+      "answer": 6,
+      "abstain": 6
+    }
+  },
+  "full": {
+    "searches": 18,
+    "calls": 42,
+    "calls_per_task": 3.5,
+    "duplicate_rate": 0.0,
+    "asked": 2,
+    "effective": 2,
+    "effective_rate": 1.0,
+    "false_question_rate": 0.0,
+    "timeouts": 2,
+    "recovered": 2,
+    "retry_recovery": 1.0,
+    "total": 12,
+    "correct": 8,
+    "answered": 8,
+    "accuracy": 0.6666666666666666,
+    "coverage": 0.6666666666666666,
+    "answered_accuracy": 1.0,
+    "wrong_share": 0.0,
+    "abstention": 0.3333333333333333,
+    "stops": {
+      "answer": 8,
+      "abstain": 4
+    }
+  }
+}

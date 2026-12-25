@@ -1,0 +1,10 @@
+{
+  "context_version": "lexical-v2",
+  "top_k": 4,
+  "ordering": "id ascending",
+  "seed": 0,
+  "sampling": "deterministic",
+  "tool_budget": 6,
+  "clarify_budget": 1,
+  "corpus_sha256": "84a6e089ac91d9511c7cdb571053725ed0eed76ef26c419810ced1ae6a788f30"
+}

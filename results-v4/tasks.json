@@ -1,0 +1,62 @@
+[
+  {
+    "id": "t00",
+    "question": "What is the capacity of Project0?",
+    "split": "dev"
+  },
+  {
+    "id": "t01",
+    "question": "What is the capacity of Project1?",
+    "split": "dev"
+  },
+  {
+    "id": "t02",
+    "question": "Look up the capacity of the depot linked to Project2.",
+    "split": "holdout"
+  },
+  {
+    "id": "t03",
+    "question": "Look up the capacity of the depot linked to Project3.",
+    "split": "holdout"
+  },
+  {
+    "id": "t04",
+    "question": "Which capacity figure applies to Atlas?",
+    "split": "holdout"
+  },
+  {
+    "id": "t05",
+    "question": "Which capacity figure applies to Atlas?",
+    "split": "holdout"
+  },
+  {
+    "id": "t06",
+    "question": "Can the published capacities for Project6 be reconciled?",
+    "split": "dev"
+  },
+  {
+    "id": "t07",
+    "question": "Can the published capacities for Project7 be reconciled?",
+    "split": "dev"
+  },
+  {
+    "id": "t08",
+    "question": "Retrieve the latest capacity entry for Project8.",
+    "split": "dev"
+  },
+  {
+    "id": "t09",
+    "question": "Retrieve the latest capacity entry for Project9.",
+    "split": "dev"
+  },
+  {
+    "id": "t10",
+    "question": "Does the catalog specify a capacity for Project10?",
+    "split": "holdout"
+  },
+  {
+    "id": "t11",
+    "question": "Does the catalog specify a capacity for Project11?",
+    "split": "holdout"
+  }
+]

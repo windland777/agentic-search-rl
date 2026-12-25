@@ -1,0 +1,2488 @@
+{
+  "dev": {
+    "split": "dev",
+    "n": 24,
+    "clusters": 22,
+    "stage_order": [
+      "fixed",
+      "dynamic",
+      "full",
+      "base",
+      "sft",
+      "grpo_terminal",
+      "grpo_sum",
+      "grpo_turn"
+    ],
+    "corpus_sha256": "315df3bb7324d89b26d72c5555ac6f8c0d3cc85558752a7f49b0901ab771e935",
+    "environment": {
+      "version": "lexical-v2",
+      "budget": 6,
+      "top_k": 4,
+      "clarifications": 1
+    },
+    "stages": {
+      "fixed": {
+        "searches": 24,
+        "calls": 42,
+        "calls_per_task": 1.75,
+        "duplicate_rate": 0.0,
+        "asked": 0,
+        "effective": 0,
+        "effective_rate": null,
+        "false_question_rate": 0.0,
+        "timeouts": 4,
+        "recovered": 0,
+        "retry_recovery": 0.0,
+        "total": 24,
+        "correct": 6,
+        "answered": 12,
+        "accuracy": 0.25,
+        "coverage": 0.5,
+        "answered_accuracy": 0.5,
+        "wrong_share": 0.25,
+        "abstention": 0.5,
+        "stops": {
+          "answer": 12,
+          "abstain": 12
+        },
+        "wrong": 6,
+        "abstained": 12,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 7.0,
+        "searches_per_task": 1.0,
+        "duplicate": 0,
+        "false_questions": 0,
+        "timeout_tasks": 4,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 4,
+        "support_rate": 0.3333333333333333,
+        "supported_correct": 4,
+        "appropriate_abstentions": 4,
+        "unanswerable": 8,
+        "tokens": 0,
+        "by_kind": {
+          "ambiguity": {
+            "total": 4,
+            "correct": 2,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 4,
+            "correct": 0,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "hop": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "single": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 0.0,
+        "appropriate_abstention_rate": 0.5
+      },
+      "dynamic": {
+        "searches": 32,
+        "calls": 80,
+        "calls_per_task": 3.3333333333333335,
+        "duplicate_rate": 0.0,
+        "asked": 0,
+        "effective": 0,
+        "effective_rate": null,
+        "false_question_rate": 0.0,
+        "timeouts": 4,
+        "recovered": 4,
+        "retry_recovery": 1.0,
+        "total": 24,
+        "correct": 12,
+        "answered": 12,
+        "accuracy": 0.5,
+        "coverage": 0.5,
+        "answered_accuracy": 1.0,
+        "wrong_share": 0.0,
+        "abstention": 0.5,
+        "stops": {
+          "abstain": 12,
+          "answer": 12
+        },
+        "wrong": 0,
+        "abstained": 12,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 6.666666666666667,
+        "searches_per_task": 1.3333333333333333,
+        "duplicate": 0,
+        "false_questions": 0,
+        "timeout_tasks": 4,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 12,
+        "support_rate": 1.0,
+        "supported_correct": 12,
+        "appropriate_abstentions": 8,
+        "unanswerable": 8,
+        "tokens": 0,
+        "by_kind": {
+          "ambiguity": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "hop": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "single": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 1.0
+      },
+      "full": {
+        "searches": 36,
+        "calls": 88,
+        "calls_per_task": 3.6666666666666665,
+        "duplicate_rate": 0.0,
+        "asked": 4,
+        "effective": 4,
+        "effective_rate": 1.0,
+        "false_question_rate": 0.0,
+        "timeouts": 4,
+        "recovered": 4,
+        "retry_recovery": 1.0,
+        "total": 24,
+        "correct": 16,
+        "answered": 16,
+        "accuracy": 0.6666666666666666,
+        "coverage": 0.6666666666666666,
+        "answered_accuracy": 1.0,
+        "wrong_share": 0.0,
+        "abstention": 0.3333333333333333,
+        "stops": {
+          "abstain": 8,
+          "answer": 16
+        },
+        "wrong": 0,
+        "abstained": 8,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 5.5,
+        "searches_per_task": 1.5,
+        "duplicate": 0,
+        "false_questions": 0,
+        "timeout_tasks": 4,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 16,
+        "support_rate": 1.0,
+        "supported_correct": 16,
+        "appropriate_abstentions": 8,
+        "unanswerable": 8,
+        "tokens": 0,
+        "by_kind": {
+          "ambiguity": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "hop": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "single": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 1.0
+      },
+      "base": {
+        "searches": 120,
+        "calls": 125,
+        "calls_per_task": 5.208333333333333,
+        "duplicate_rate": 0.75,
+        "asked": 5,
+        "effective": 4,
+        "effective_rate": 0.8,
+        "false_question_rate": 0.05,
+        "timeouts": 4,
+        "recovered": 4,
+        "retry_recovery": 1.0,
+        "total": 24,
+        "correct": 0,
+        "answered": 0,
+        "accuracy": 0.0,
+        "coverage": 0.0,
+        "answered_accuracy": null,
+        "wrong_share": 0.0,
+        "abstention": 1.0,
+        "stops": {
+          "abstain": 24
+        },
+        "wrong": 0,
+        "abstained": 24,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": null,
+        "searches_per_task": 5.0,
+        "duplicate": 90,
+        "false_questions": 1,
+        "timeout_tasks": 4,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 0,
+        "support_rate": null,
+        "supported_correct": 0,
+        "appropriate_abstentions": 8,
+        "unanswerable": 8,
+        "tokens": 20819,
+        "by_kind": {
+          "ambiguity": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "hop": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "single": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 1.0
+      },
+      "sft": {
+        "searches": 33,
+        "calls": 82,
+        "calls_per_task": 3.4166666666666665,
+        "duplicate_rate": 0.030303030303030304,
+        "asked": 2,
+        "effective": 2,
+        "effective_rate": 1.0,
+        "false_question_rate": 0.0,
+        "timeouts": 4,
+        "recovered": 3,
+        "retry_recovery": 0.75,
+        "total": 24,
+        "correct": 9,
+        "answered": 9,
+        "accuracy": 0.375,
+        "coverage": 0.375,
+        "answered_accuracy": 1.0,
+        "wrong_share": 0.0,
+        "abstention": 0.625,
+        "stops": {
+          "abstain": 15,
+          "answer": 9
+        },
+        "wrong": 0,
+        "abstained": 15,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 9.11111111111111,
+        "searches_per_task": 1.375,
+        "duplicate": 1,
+        "false_questions": 0,
+        "timeout_tasks": 4,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 9,
+        "support_rate": 1.0,
+        "supported_correct": 9,
+        "appropriate_abstentions": 8,
+        "unanswerable": 8,
+        "tokens": 13946,
+        "by_kind": {
+          "ambiguity": {
+            "total": 4,
+            "correct": 1,
+            "answered": 1,
+            "abstained": 3,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "hop": {
+            "total": 4,
+            "correct": 2,
+            "answered": 2,
+            "abstained": 2,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "single": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 4,
+            "correct": 2,
+            "answered": 2,
+            "abstained": 2,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 0.75,
+        "appropriate_abstention_rate": 1.0
+      },
+      "grpo_terminal": {
+        "searches": 53,
+        "calls": 104,
+        "calls_per_task": 4.333333333333333,
+        "duplicate_rate": 0.32075471698113206,
+        "asked": 8,
+        "effective": 4,
+        "effective_rate": 0.5,
+        "false_question_rate": 0.2,
+        "timeouts": 4,
+        "recovered": 4,
+        "retry_recovery": 1.0,
+        "total": 24,
+        "correct": 14,
+        "answered": 17,
+        "accuracy": 0.5833333333333334,
+        "coverage": 0.7083333333333334,
+        "answered_accuracy": 0.8235294117647058,
+        "wrong_share": 0.125,
+        "abstention": 0.2916666666666667,
+        "stops": {
+          "abstain": 7,
+          "answer": 17
+        },
+        "wrong": 3,
+        "abstained": 7,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 7.428571428571429,
+        "searches_per_task": 2.2083333333333335,
+        "duplicate": 17,
+        "false_questions": 4,
+        "timeout_tasks": 4,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 14,
+        "support_rate": 0.8235294117647058,
+        "supported_correct": 14,
+        "appropriate_abstentions": 7,
+        "unanswerable": 8,
+        "tokens": 17366,
+        "by_kind": {
+          "ambiguity": {
+            "total": 4,
+            "correct": 2,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 4,
+            "correct": 0,
+            "answered": 1,
+            "abstained": 3,
+            "appropriate_abstentions": 3
+          },
+          "hop": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "single": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 0.875
+      },
+      "grpo_sum": {
+        "searches": 44,
+        "calls": 91,
+        "calls_per_task": 3.7916666666666665,
+        "duplicate_rate": 0.20454545454545456,
+        "asked": 4,
+        "effective": 4,
+        "effective_rate": 1.0,
+        "false_question_rate": 0.0,
+        "timeouts": 4,
+        "recovered": 4,
+        "retry_recovery": 1.0,
+        "total": 24,
+        "correct": 14,
+        "answered": 16,
+        "accuracy": 0.5833333333333334,
+        "coverage": 0.6666666666666666,
+        "answered_accuracy": 0.875,
+        "wrong_share": 0.08333333333333333,
+        "abstention": 0.3333333333333333,
+        "stops": {
+          "abstain": 8,
+          "answer": 16
+        },
+        "wrong": 2,
+        "abstained": 8,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 6.5,
+        "searches_per_task": 1.8333333333333333,
+        "duplicate": 9,
+        "false_questions": 0,
+        "timeout_tasks": 4,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 14,
+        "support_rate": 0.875,
+        "supported_correct": 14,
+        "appropriate_abstentions": 8,
+        "unanswerable": 8,
+        "tokens": 15536,
+        "by_kind": {
+          "ambiguity": {
+            "total": 4,
+            "correct": 2,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "hop": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "single": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 1.0
+      },
+      "grpo_turn": {
+        "searches": 46,
+        "calls": 95,
+        "calls_per_task": 3.9583333333333335,
+        "duplicate_rate": 0.2608695652173913,
+        "asked": 4,
+        "effective": 3,
+        "effective_rate": 0.75,
+        "false_question_rate": 0.05,
+        "timeouts": 4,
+        "recovered": 4,
+        "retry_recovery": 1.0,
+        "total": 24,
+        "correct": 14,
+        "answered": 15,
+        "accuracy": 0.5833333333333334,
+        "coverage": 0.625,
+        "answered_accuracy": 0.9333333333333333,
+        "wrong_share": 0.041666666666666664,
+        "abstention": 0.375,
+        "stops": {
+          "abstain": 9,
+          "answer": 15
+        },
+        "wrong": 1,
+        "abstained": 9,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 6.785714285714286,
+        "searches_per_task": 1.9166666666666667,
+        "duplicate": 12,
+        "false_questions": 1,
+        "timeout_tasks": 4,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 14,
+        "support_rate": 0.9333333333333333,
+        "supported_correct": 14,
+        "appropriate_abstentions": 8,
+        "unanswerable": 8,
+        "tokens": 16005,
+        "by_kind": {
+          "ambiguity": {
+            "total": 4,
+            "correct": 2,
+            "answered": 3,
+            "abstained": 1,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "hop": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 4,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 4,
+            "appropriate_abstentions": 4
+          },
+          "single": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 4,
+            "correct": 4,
+            "answered": 4,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 1.0
+      }
+    },
+    "bootstrap": {
+      "seed": 20261223,
+      "resamples": 2000,
+      "reference": "sft"
+    },
+    "paired": {
+      "fixed": {
+        "accuracy": {
+          "delta": -0.125,
+          "lo": -0.3181818181818182,
+          "hi": 0.04
+        },
+        "coverage": {
+          "delta": 0.125,
+          "lo": -0.16666666666666666,
+          "hi": 0.375
+        },
+        "calls_per_task": {
+          "delta": -1.6666666666666667,
+          "lo": -2.130434782608696,
+          "hi": -1.2173913043478262
+        },
+        "searches_per_task": {
+          "delta": -0.375,
+          "lo": -0.5652173913043478,
+          "hi": -0.2
+        }
+      },
+      "dynamic": {
+        "accuracy": {
+          "delta": 0.125,
+          "lo": -0.04,
+          "hi": 0.3333333333333333
+        },
+        "coverage": {
+          "delta": 0.125,
+          "lo": -0.04,
+          "hi": 0.3333333333333333
+        },
+        "calls_per_task": {
+          "delta": -0.08333333333333333,
+          "lo": -0.4230769230769231,
+          "hi": 0.2916666666666667
+        },
+        "searches_per_task": {
+          "delta": -0.041666666666666664,
+          "lo": -0.17391304347826086,
+          "hi": 0.09090909090909091
+        }
+      },
+      "full": {
+        "accuracy": {
+          "delta": 0.2916666666666667,
+          "lo": 0.09090909090909091,
+          "hi": 0.48148148148148145
+        },
+        "coverage": {
+          "delta": 0.2916666666666667,
+          "lo": 0.09090909090909091,
+          "hi": 0.48148148148148145
+        },
+        "calls_per_task": {
+          "delta": 0.25,
+          "lo": -0.13043478260869565,
+          "hi": 0.64
+        },
+        "searches_per_task": {
+          "delta": 0.125,
+          "lo": -0.045454545454545456,
+          "hi": 0.3076923076923077
+        }
+      },
+      "base": {
+        "accuracy": {
+          "delta": -0.375,
+          "lo": -0.5652173913043478,
+          "hi": -0.2
+        },
+        "coverage": {
+          "delta": -0.375,
+          "lo": -0.5652173913043478,
+          "hi": -0.2
+        },
+        "calls_per_task": {
+          "delta": 1.7916666666666667,
+          "lo": 1.0434782608695652,
+          "hi": 2.5416666666666665
+        },
+        "searches_per_task": {
+          "delta": 3.625,
+          "lo": 3.0384615384615383,
+          "hi": 4.181818181818182
+        }
+      },
+      "grpo_terminal": {
+        "accuracy": {
+          "delta": 0.20833333333333334,
+          "lo": 0.045454545454545456,
+          "hi": 0.38461538461538464
+        },
+        "coverage": {
+          "delta": 0.3333333333333333,
+          "lo": 0.13636363636363635,
+          "hi": 0.5384615384615384
+        },
+        "calls_per_task": {
+          "delta": 0.9166666666666666,
+          "lo": 0.5,
+          "hi": 1.32
+        },
+        "searches_per_task": {
+          "delta": 0.8333333333333334,
+          "lo": 0.5652173913043478,
+          "hi": 1.1111111111111112
+        }
+      },
+      "grpo_sum": {
+        "accuracy": {
+          "delta": 0.20833333333333334,
+          "lo": 0.045454545454545456,
+          "hi": 0.38461538461538464
+        },
+        "coverage": {
+          "delta": 0.2916666666666667,
+          "lo": 0.09090909090909091,
+          "hi": 0.48148148148148145
+        },
+        "calls_per_task": {
+          "delta": 0.375,
+          "lo": 0.038461538461538464,
+          "hi": 0.7692307692307693
+        },
+        "searches_per_task": {
+          "delta": 0.4583333333333333,
+          "lo": 0.18181818181818182,
+          "hi": 0.782608695652174
+        }
+      },
+      "grpo_turn": {
+        "accuracy": {
+          "delta": 0.20833333333333334,
+          "lo": 0.045454545454545456,
+          "hi": 0.38461538461538464
+        },
+        "coverage": {
+          "delta": 0.25,
+          "lo": 0.08695652173913043,
+          "hi": 0.4166666666666667
+        },
+        "calls_per_task": {
+          "delta": 0.5416666666666666,
+          "lo": 0.16,
+          "hi": 0.9259259259259259
+        },
+        "searches_per_task": {
+          "delta": 0.5416666666666666,
+          "lo": 0.2608695652173913,
+          "hi": 0.84
+        }
+      }
+    },
+    "matched": {
+      "k": 0,
+      "coverage": 0.0,
+      "stages": {
+        "fixed": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "dynamic": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "full": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "base": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "sft": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "grpo_terminal": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "grpo_sum": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "grpo_turn": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        }
+      }
+    },
+    "matched_to_sft": {
+      "fixed": {
+        "k": 9,
+        "coverage": 0.375,
+        "stages": {
+          "sft": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.5131613612174988,
+            "tied": 1,
+            "slots": 1
+          },
+          "fixed": {
+            "risk": 0.5,
+            "expected_correct": 4.5,
+            "cutoff": 1.0,
+            "tied": 12,
+            "slots": 9
+          }
+        }
+      },
+      "dynamic": {
+        "k": 9,
+        "coverage": 0.375,
+        "stages": {
+          "sft": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.5131613612174988,
+            "tied": 1,
+            "slots": 1
+          },
+          "dynamic": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 1.0,
+            "tied": 12,
+            "slots": 9
+          }
+        }
+      },
+      "full": {
+        "k": 9,
+        "coverage": 0.375,
+        "stages": {
+          "sft": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.5131613612174988,
+            "tied": 1,
+            "slots": 1
+          },
+          "full": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 1.0,
+            "tied": 16,
+            "slots": 9
+          }
+        }
+      },
+      "base": {
+        "k": 0,
+        "coverage": 0.0,
+        "stages": {
+          "sft": {
+            "risk": null,
+            "expected_correct": null,
+            "cutoff": null
+          },
+          "base": {
+            "risk": null,
+            "expected_correct": null,
+            "cutoff": null
+          }
+        }
+      },
+      "grpo_terminal": {
+        "k": 9,
+        "coverage": 0.375,
+        "stages": {
+          "sft": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.5131613612174988,
+            "tied": 1,
+            "slots": 1
+          },
+          "grpo_terminal": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.9251788854598999,
+            "tied": 1,
+            "slots": 1
+          }
+        }
+      },
+      "grpo_sum": {
+        "k": 9,
+        "coverage": 0.375,
+        "stages": {
+          "sft": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.5131613612174988,
+            "tied": 1,
+            "slots": 1
+          },
+          "grpo_sum": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.8422329425811768,
+            "tied": 1,
+            "slots": 1
+          }
+        }
+      },
+      "grpo_turn": {
+        "k": 9,
+        "coverage": 0.375,
+        "stages": {
+          "sft": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.5131613612174988,
+            "tied": 1,
+            "slots": 1
+          },
+          "grpo_turn": {
+            "risk": 0.0,
+            "expected_correct": 9.0,
+            "cutoff": 0.9812365770339966,
+            "tied": 1,
+            "slots": 1
+          }
+        }
+      }
+    },
+    "issues": {
+      "fixed": [],
+      "dynamic": [],
+      "full": [],
+      "base": [],
+      "sft": [],
+      "grpo_terminal": [],
+      "grpo_sum": [],
+      "grpo_turn": []
+    }
+  },
+  "test": {
+    "split": "test",
+    "n": 48,
+    "clusters": 44,
+    "stage_order": [
+      "fixed",
+      "dynamic",
+      "full",
+      "base",
+      "sft",
+      "grpo_terminal",
+      "grpo_sum",
+      "grpo_turn"
+    ],
+    "corpus_sha256": "1113aec55d780645539bf7addd43d4af4dcccd83c425a48f4888ef5c8ac95711",
+    "environment": {
+      "version": "lexical-v2",
+      "budget": 6,
+      "top_k": 4,
+      "clarifications": 1
+    },
+    "stages": {
+      "fixed": {
+        "searches": 48,
+        "calls": 84,
+        "calls_per_task": 1.75,
+        "duplicate_rate": 0.0,
+        "asked": 0,
+        "effective": 0,
+        "effective_rate": null,
+        "false_question_rate": 0.0,
+        "timeouts": 8,
+        "recovered": 0,
+        "retry_recovery": 0.0,
+        "total": 48,
+        "correct": 12,
+        "answered": 24,
+        "accuracy": 0.25,
+        "coverage": 0.5,
+        "answered_accuracy": 0.5,
+        "wrong_share": 0.25,
+        "abstention": 0.5,
+        "stops": {
+          "answer": 24,
+          "abstain": 24
+        },
+        "wrong": 12,
+        "abstained": 24,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 7.0,
+        "searches_per_task": 1.0,
+        "duplicate": 0,
+        "false_questions": 0,
+        "timeout_tasks": 8,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 8,
+        "support_rate": 0.3333333333333333,
+        "supported_correct": 8,
+        "appropriate_abstentions": 8,
+        "unanswerable": 16,
+        "tokens": 0,
+        "by_kind": {
+          "ambiguity": {
+            "total": 8,
+            "correct": 4,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 8,
+            "correct": 0,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "hop": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "single": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 0.0,
+        "appropriate_abstention_rate": 0.5
+      },
+      "dynamic": {
+        "searches": 64,
+        "calls": 160,
+        "calls_per_task": 3.3333333333333335,
+        "duplicate_rate": 0.0,
+        "asked": 0,
+        "effective": 0,
+        "effective_rate": null,
+        "false_question_rate": 0.0,
+        "timeouts": 8,
+        "recovered": 8,
+        "retry_recovery": 1.0,
+        "total": 48,
+        "correct": 24,
+        "answered": 24,
+        "accuracy": 0.5,
+        "coverage": 0.5,
+        "answered_accuracy": 1.0,
+        "wrong_share": 0.0,
+        "abstention": 0.5,
+        "stops": {
+          "answer": 24,
+          "abstain": 24
+        },
+        "wrong": 0,
+        "abstained": 24,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 6.666666666666667,
+        "searches_per_task": 1.3333333333333333,
+        "duplicate": 0,
+        "false_questions": 0,
+        "timeout_tasks": 8,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 24,
+        "support_rate": 1.0,
+        "supported_correct": 24,
+        "appropriate_abstentions": 16,
+        "unanswerable": 16,
+        "tokens": 0,
+        "by_kind": {
+          "ambiguity": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "hop": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "single": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 1.0
+      },
+      "full": {
+        "searches": 72,
+        "calls": 176,
+        "calls_per_task": 3.6666666666666665,
+        "duplicate_rate": 0.0,
+        "asked": 8,
+        "effective": 8,
+        "effective_rate": 1.0,
+        "false_question_rate": 0.0,
+        "timeouts": 8,
+        "recovered": 8,
+        "retry_recovery": 1.0,
+        "total": 48,
+        "correct": 32,
+        "answered": 32,
+        "accuracy": 0.6666666666666666,
+        "coverage": 0.6666666666666666,
+        "answered_accuracy": 1.0,
+        "wrong_share": 0.0,
+        "abstention": 0.3333333333333333,
+        "stops": {
+          "answer": 32,
+          "abstain": 16
+        },
+        "wrong": 0,
+        "abstained": 16,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 5.5,
+        "searches_per_task": 1.5,
+        "duplicate": 0,
+        "false_questions": 0,
+        "timeout_tasks": 8,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 32,
+        "support_rate": 1.0,
+        "supported_correct": 32,
+        "appropriate_abstentions": 16,
+        "unanswerable": 16,
+        "tokens": 0,
+        "by_kind": {
+          "ambiguity": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "hop": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "single": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 1.0
+      },
+      "base": {
+        "searches": 146,
+        "calls": 175,
+        "calls_per_task": 3.6458333333333335,
+        "duplicate_rate": 0.6164383561643836,
+        "asked": 29,
+        "effective": 8,
+        "effective_rate": 0.27586206896551724,
+        "false_question_rate": 0.525,
+        "timeouts": 8,
+        "recovered": 8,
+        "retry_recovery": 1.0,
+        "total": 48,
+        "correct": 0,
+        "answered": 0,
+        "accuracy": 0.0,
+        "coverage": 0.0,
+        "answered_accuracy": null,
+        "wrong_share": 0.0,
+        "abstention": 1.0,
+        "stops": {
+          "abstain": 48
+        },
+        "wrong": 0,
+        "abstained": 48,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": null,
+        "searches_per_task": 3.0416666666666665,
+        "duplicate": 90,
+        "false_questions": 21,
+        "timeout_tasks": 8,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 0,
+        "support_rate": null,
+        "supported_correct": 0,
+        "appropriate_abstentions": 16,
+        "unanswerable": 16,
+        "tokens": 28212,
+        "by_kind": {
+          "ambiguity": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "hop": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "single": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 1.0,
+        "appropriate_abstention_rate": 1.0
+      },
+      "sft": {
+        "searches": 53,
+        "calls": 138,
+        "calls_per_task": 2.875,
+        "duplicate_rate": 0.1509433962264151,
+        "asked": 22,
+        "effective": 6,
+        "effective_rate": 0.2727272727272727,
+        "false_question_rate": 0.4,
+        "timeouts": 6,
+        "recovered": 3,
+        "retry_recovery": 0.5,
+        "total": 48,
+        "correct": 15,
+        "answered": 16,
+        "accuracy": 0.3125,
+        "coverage": 0.3333333333333333,
+        "answered_accuracy": 0.9375,
+        "wrong_share": 0.020833333333333332,
+        "abstention": 0.6666666666666666,
+        "stops": {
+          "abstain": 32,
+          "answer": 16
+        },
+        "wrong": 1,
+        "abstained": 32,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 9.2,
+        "searches_per_task": 1.1041666666666667,
+        "duplicate": 8,
+        "false_questions": 16,
+        "timeout_tasks": 8,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 15,
+        "support_rate": 0.9375,
+        "supported_correct": 15,
+        "appropriate_abstentions": 15,
+        "unanswerable": 16,
+        "tokens": 23569,
+        "by_kind": {
+          "ambiguity": {
+            "total": 8,
+            "correct": 5,
+            "answered": 5,
+            "abstained": 3,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 8,
+            "correct": 0,
+            "answered": 1,
+            "abstained": 7,
+            "appropriate_abstentions": 7
+          },
+          "hop": {
+            "total": 8,
+            "correct": 2,
+            "answered": 2,
+            "abstained": 6,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "single": {
+            "total": 8,
+            "correct": 5,
+            "answered": 5,
+            "abstained": 3,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 8,
+            "correct": 3,
+            "answered": 3,
+            "abstained": 5,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 0.375,
+        "appropriate_abstention_rate": 0.9375
+      },
+      "grpo_terminal": {
+        "searches": 88,
+        "calls": 186,
+        "calls_per_task": 3.875,
+        "duplicate_rate": 0.20454545454545456,
+        "asked": 12,
+        "effective": 8,
+        "effective_rate": 0.6666666666666666,
+        "false_question_rate": 0.1,
+        "timeouts": 8,
+        "recovered": 6,
+        "retry_recovery": 0.75,
+        "total": 48,
+        "correct": 30,
+        "answered": 33,
+        "accuracy": 0.625,
+        "coverage": 0.6875,
+        "answered_accuracy": 0.9090909090909091,
+        "wrong_share": 0.0625,
+        "abstention": 0.3125,
+        "stops": {
+          "answer": 33,
+          "abstain": 15
+        },
+        "wrong": 3,
+        "abstained": 15,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 6.2,
+        "searches_per_task": 1.8333333333333333,
+        "duplicate": 18,
+        "false_questions": 4,
+        "timeout_tasks": 8,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 30,
+        "support_rate": 0.9090909090909091,
+        "supported_correct": 30,
+        "appropriate_abstentions": 13,
+        "unanswerable": 16,
+        "tokens": 31177,
+        "by_kind": {
+          "ambiguity": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 8,
+            "correct": 0,
+            "answered": 3,
+            "abstained": 5,
+            "appropriate_abstentions": 5
+          },
+          "hop": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "single": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 8,
+            "correct": 6,
+            "answered": 6,
+            "abstained": 2,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 0.75,
+        "appropriate_abstention_rate": 0.8125
+      },
+      "grpo_sum": {
+        "searches": 75,
+        "calls": 173,
+        "calls_per_task": 3.6041666666666665,
+        "duplicate_rate": 0.09333333333333334,
+        "asked": 12,
+        "effective": 8,
+        "effective_rate": 0.6666666666666666,
+        "false_question_rate": 0.1,
+        "timeouts": 8,
+        "recovered": 5,
+        "retry_recovery": 0.625,
+        "total": 48,
+        "correct": 29,
+        "answered": 32,
+        "accuracy": 0.6041666666666666,
+        "coverage": 0.6666666666666666,
+        "answered_accuracy": 0.90625,
+        "wrong_share": 0.0625,
+        "abstention": 0.3333333333333333,
+        "stops": {
+          "answer": 32,
+          "abstain": 16
+        },
+        "wrong": 3,
+        "abstained": 16,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 5.9655172413793105,
+        "searches_per_task": 1.5625,
+        "duplicate": 7,
+        "false_questions": 4,
+        "timeout_tasks": 8,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 29,
+        "support_rate": 0.90625,
+        "supported_correct": 29,
+        "appropriate_abstentions": 13,
+        "unanswerable": 16,
+        "tokens": 29194,
+        "by_kind": {
+          "ambiguity": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 8,
+            "correct": 0,
+            "answered": 3,
+            "abstained": 5,
+            "appropriate_abstentions": 5
+          },
+          "hop": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "single": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 8,
+            "correct": 5,
+            "answered": 5,
+            "abstained": 3,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 0.625,
+        "appropriate_abstention_rate": 0.8125
+      },
+      "grpo_turn": {
+        "searches": 78,
+        "calls": 178,
+        "calls_per_task": 3.7083333333333335,
+        "duplicate_rate": 0.11538461538461539,
+        "asked": 12,
+        "effective": 8,
+        "effective_rate": 0.6666666666666666,
+        "false_question_rate": 0.1,
+        "timeouts": 8,
+        "recovered": 5,
+        "retry_recovery": 0.625,
+        "total": 48,
+        "correct": 29,
+        "answered": 32,
+        "accuracy": 0.6041666666666666,
+        "coverage": 0.6666666666666666,
+        "answered_accuracy": 0.90625,
+        "wrong_share": 0.0625,
+        "abstention": 0.3333333333333333,
+        "stops": {
+          "answer": 32,
+          "abstain": 16
+        },
+        "wrong": 3,
+        "abstained": 16,
+        "failures": 0,
+        "missing": 0,
+        "invalid": 0,
+        "calls_per_correct": 6.137931034482759,
+        "searches_per_task": 1.625,
+        "duplicate": 9,
+        "false_questions": 4,
+        "timeout_tasks": 8,
+        "budget": 0,
+        "format_errors": 0,
+        "model_timeouts": 0,
+        "model_errors": 0,
+        "supported": 29,
+        "support_rate": 0.90625,
+        "supported_correct": 29,
+        "appropriate_abstentions": 13,
+        "unanswerable": 16,
+        "tokens": 29965,
+        "by_kind": {
+          "ambiguity": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "conflict": {
+            "total": 8,
+            "correct": 0,
+            "answered": 3,
+            "abstained": 5,
+            "appropriate_abstentions": 5
+          },
+          "hop": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "missing": {
+            "total": 8,
+            "correct": 0,
+            "answered": 0,
+            "abstained": 8,
+            "appropriate_abstentions": 8
+          },
+          "single": {
+            "total": 8,
+            "correct": 8,
+            "answered": 8,
+            "abstained": 0,
+            "appropriate_abstentions": 0
+          },
+          "timeout": {
+            "total": 8,
+            "correct": 5,
+            "answered": 5,
+            "abstained": 3,
+            "appropriate_abstentions": 0
+          }
+        },
+        "recovered_per_timeout_task": 0.625,
+        "appropriate_abstention_rate": 0.8125
+      }
+    },
+    "bootstrap": {
+      "seed": 20261223,
+      "resamples": 2000,
+      "reference": "sft"
+    },
+    "paired": {
+      "fixed": {
+        "accuracy": {
+          "delta": -0.0625,
+          "lo": -0.1956521739130435,
+          "hi": 0.08
+        },
+        "coverage": {
+          "delta": 0.16666666666666666,
+          "lo": -0.02040816326530612,
+          "hi": 0.3333333333333333
+        },
+        "calls_per_task": {
+          "delta": -1.125,
+          "lo": -1.6415094339622642,
+          "hi": -0.5869565217391305
+        },
+        "searches_per_task": {
+          "delta": -0.10416666666666667,
+          "lo": -0.4444444444444444,
+          "hi": 0.2
+        }
+      },
+      "dynamic": {
+        "accuracy": {
+          "delta": 0.1875,
+          "lo": -0.019230769230769232,
+          "hi": 0.37777777777777777
+        },
+        "coverage": {
+          "delta": 0.16666666666666666,
+          "lo": -0.0392156862745098,
+          "hi": 0.3695652173913043
+        },
+        "calls_per_task": {
+          "delta": 0.4583333333333333,
+          "lo": -0.11764705882352941,
+          "hi": 1.0625
+        },
+        "searches_per_task": {
+          "delta": 0.22916666666666666,
+          "lo": -0.16,
+          "hi": 0.5652173913043478
+        }
+      },
+      "full": {
+        "accuracy": {
+          "delta": 0.3541666666666667,
+          "lo": 0.21739130434782608,
+          "hi": 0.5
+        },
+        "coverage": {
+          "delta": 0.3333333333333333,
+          "lo": 0.1875,
+          "hi": 0.48936170212765956
+        },
+        "calls_per_task": {
+          "delta": 0.7916666666666666,
+          "lo": 0.34,
+          "hi": 1.2666666666666666
+        },
+        "searches_per_task": {
+          "delta": 0.3958333333333333,
+          "lo": 0.1,
+          "hi": 0.6666666666666666
+        }
+      },
+      "base": {
+        "accuracy": {
+          "delta": -0.3125,
+          "lo": -0.45098039215686275,
+          "hi": -0.1702127659574468
+        },
+        "coverage": {
+          "delta": -0.3333333333333333,
+          "lo": -0.4716981132075472,
+          "hi": -0.19148936170212766
+        },
+        "calls_per_task": {
+          "delta": 0.7708333333333334,
+          "lo": -0.0625,
+          "hi": 1.5333333333333334
+        },
+        "searches_per_task": {
+          "delta": 1.9375,
+          "lo": 1.183673469387755,
+          "hi": 2.6739130434782608
+        }
+      },
+      "grpo_terminal": {
+        "accuracy": {
+          "delta": 0.3125,
+          "lo": 0.18518518518518517,
+          "hi": 0.45652173913043476
+        },
+        "coverage": {
+          "delta": 0.3541666666666667,
+          "lo": 0.21739130434782608,
+          "hi": 0.5
+        },
+        "calls_per_task": {
+          "delta": 1.0,
+          "lo": 0.5714285714285714,
+          "hi": 1.5
+        },
+        "searches_per_task": {
+          "delta": 0.7291666666666666,
+          "lo": 0.4222222222222222,
+          "hi": 1.0833333333333333
+        }
+      },
+      "grpo_sum": {
+        "accuracy": {
+          "delta": 0.2916666666666667,
+          "lo": 0.16,
+          "hi": 0.4375
+        },
+        "coverage": {
+          "delta": 0.3333333333333333,
+          "lo": 0.1956521739130435,
+          "hi": 0.4807692307692308
+        },
+        "calls_per_task": {
+          "delta": 0.7291666666666666,
+          "lo": 0.3541666666666667,
+          "hi": 1.1666666666666667
+        },
+        "searches_per_task": {
+          "delta": 0.4583333333333333,
+          "lo": 0.21818181818181817,
+          "hi": 0.7391304347826086
+        }
+      },
+      "grpo_turn": {
+        "accuracy": {
+          "delta": 0.2916666666666667,
+          "lo": 0.16,
+          "hi": 0.4375
+        },
+        "coverage": {
+          "delta": 0.3333333333333333,
+          "lo": 0.1956521739130435,
+          "hi": 0.4807692307692308
+        },
+        "calls_per_task": {
+          "delta": 0.8333333333333334,
+          "lo": 0.4375,
+          "hi": 1.2826086956521738
+        },
+        "searches_per_task": {
+          "delta": 0.5208333333333334,
+          "lo": 0.2708333333333333,
+          "hi": 0.82
+        }
+      }
+    },
+    "matched": {
+      "k": 0,
+      "coverage": 0.0,
+      "stages": {
+        "fixed": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "dynamic": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "full": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "base": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "sft": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "grpo_terminal": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "grpo_sum": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        },
+        "grpo_turn": {
+          "risk": null,
+          "expected_correct": null,
+          "cutoff": null
+        }
+      }
+    },
+    "matched_to_sft": {
+      "fixed": {
+        "k": 16,
+        "coverage": 0.3333333333333333,
+        "stages": {
+          "sft": {
+            "risk": 0.0625,
+            "expected_correct": 15.0,
+            "cutoff": 0.41234275698661804,
+            "tied": 1,
+            "slots": 1
+          },
+          "fixed": {
+            "risk": 0.5,
+            "expected_correct": 8.0,
+            "cutoff": 1.0,
+            "tied": 24,
+            "slots": 16
+          }
+        }
+      },
+      "dynamic": {
+        "k": 16,
+        "coverage": 0.3333333333333333,
+        "stages": {
+          "sft": {
+            "risk": 0.0625,
+            "expected_correct": 15.0,
+            "cutoff": 0.41234275698661804,
+            "tied": 1,
+            "slots": 1
+          },
+          "dynamic": {
+            "risk": 0.0,
+            "expected_correct": 16.0,
+            "cutoff": 1.0,
+            "tied": 24,
+            "slots": 16
+          }
+        }
+      },
+      "full": {
+        "k": 16,
+        "coverage": 0.3333333333333333,
+        "stages": {
+          "sft": {
+            "risk": 0.0625,
+            "expected_correct": 15.0,
+            "cutoff": 0.41234275698661804,
+            "tied": 1,
+            "slots": 1
+          },
+          "full": {
+            "risk": 0.0,
+            "expected_correct": 16.0,
+            "cutoff": 1.0,
+            "tied": 32,
+            "slots": 16
+          }
+        }
+      },
+      "base": {
+        "k": 0,
+        "coverage": 0.0,
+        "stages": {
+          "sft": {
+            "risk": null,
+            "expected_correct": null,
+            "cutoff": null
+          },
+          "base": {
+            "risk": null,
+            "expected_correct": null,
+            "cutoff": null
+          }
+        }
+      },
+      "grpo_terminal": {
+        "k": 16,
+        "coverage": 0.3333333333333333,
+        "stages": {
+          "sft": {
+            "risk": 0.0625,
+            "expected_correct": 15.0,
+            "cutoff": 0.41234275698661804,
+            "tied": 1,
+            "slots": 1
+          },
+          "grpo_terminal": {
+            "risk": 0.0,
+            "expected_correct": 16.0,
+            "cutoff": 0.9984985589981079,
+            "tied": 1,
+            "slots": 1
+          }
+        }
+      },
+      "grpo_sum": {
+        "k": 16,
+        "coverage": 0.3333333333333333,
+        "stages": {
+          "sft": {
+            "risk": 0.0625,
+            "expected_correct": 15.0,
+            "cutoff": 0.41234275698661804,
+            "tied": 1,
+            "slots": 1
+          },
+          "grpo_sum": {
+            "risk": 0.0,
+            "expected_correct": 16.0,
+            "cutoff": 0.9515426754951477,
+            "tied": 1,
+            "slots": 1
+          }
+        }
+      },
+      "grpo_turn": {
+        "k": 16,
+        "coverage": 0.3333333333333333,
+        "stages": {
+          "sft": {
+            "risk": 0.0625,
+            "expected_correct": 15.0,
+            "cutoff": 0.41234275698661804,
+            "tied": 1,
+            "slots": 1
+          },
+          "grpo_turn": {
+            "risk": 0.0,
+            "expected_correct": 16.0,
+            "cutoff": 0.9740541577339172,
+            "tied": 1,
+            "slots": 1
+          }
+        }
+      }
+    },
+    "issues": {
+      "fixed": [],
+      "dynamic": [],
+      "full": [],
+      "base": [],
+      "sft": [],
+      "grpo_terminal": [],
+      "grpo_sum": [],
+      "grpo_turn": []
+    }
+  },
+  "training": {
+    "sft": {
+      "actions": 448,
+      "updates": 28,
+      "first_loss": 3.9984158277511597,
+      "last_loss": 0.13845285400748253,
+      "seconds": 14.887,
+      "l2_change": 0.9370017797858383,
+      "trainable": 1605632,
+      "forward_tokens": 58456,
+      "tokens_per_second": 3926.66,
+      "peak_allocated_gib": 8.633,
+      "peak_reserved_gib": 11.186
+    },
+    "grpo_terminal": {
+      "rollouts": 384,
+      "variable_outcome_groups": 35,
+      "updates": 40,
+      "actions": 1770,
+      "seconds": 43.813,
+      "l2_change": 0.15203734579818984,
+      "trainable": 1605632,
+      "forward_tokens": 302886,
+      "tokens_per_second": 6913.19,
+      "peak_allocated_gib": 9.35,
+      "peak_reserved_gib": 13.664
+    },
+    "grpo_sum": {
+      "rollouts": 384,
+      "variable_outcome_groups": 36,
+      "updates": 46,
+      "actions": 1757,
+      "seconds": 48.835,
+      "l2_change": 0.14308603652198548,
+      "trainable": 1605632,
+      "forward_tokens": 321283,
+      "tokens_per_second": 6578.89,
+      "peak_allocated_gib": 9.35,
+      "peak_reserved_gib": 13.664
+    },
+    "grpo_turn": {
+      "rollouts": 384,
+      "variable_outcome_groups": 35,
+      "updates": 46,
+      "actions": 1768,
+      "seconds": 46.981,
+      "l2_change": 0.14696815387686635,
+      "trainable": 1605632,
+      "forward_tokens": 328287,
+      "tokens_per_second": 6987.6,
+      "peak_allocated_gib": 9.552,
+      "peak_reserved_gib": 16.162
+    }
+  },
+  "config": {
+    "seed": 20261223,
+    "temperature": 1.35,
+    "kl_weight": 0.02,
+    "group": 4,
+    "prompts": 4,
+    "updates_per_rollout": 2,
+    "clip": 0.2,
+    "discount": 0.9,
+    "local_weight": 0.25,
+    "sft_epochs": 1,
+    "sft_lr": 6e-05,
+    "sft_batch": 16,
+    "rl_lr": 8e-06,
+    "rl_epochs": 1,
+    "micro": 12,
+    "model": "Qwen3-1.7B",
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "targets": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "budget": 6,
+    "clarify_budget": 1,
+    "context_limit": 512,
+    "libraries": {
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "accelerate": "1.15.0",
+      "safetensors": "0.8.0",
+      "numpy": "1.26.4",
+      "verl": "0.6.0",
+      "omegaconf": "2.3.0",
+      "tokenizers": "0.22.2"
+    },
+    "train_fingerprint": "e91c2cfb0cc2eec3b1830ba8c2447fe3cb8a87a4fcdd1ee74a5899308da576f6",
+    "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "torch_cuda": "12.8",
+    "smoke": false
+  },
+  "audit": {
+    "ok": true,
+    "smoke": false,
+    "train_fingerprint": "e91c2cfb0cc2eec3b1830ba8c2447fe3cb8a87a4fcdd1ee74a5899308da576f6",
+    "sft": {
+      "teachers": 96,
+      "actions": 448,
+      "updates": 28,
+      "forward_tokens": 58456,
+      "max_prompt": 172
+    },
+    "grpo_terminal": {
+      "groups": 96,
+      "group_size": 4,
+      "batches": 24,
+      "rollouts": 384,
+      "variable_outcome_groups": 35,
+      "updates": 40,
+      "actions": 1770,
+      "forward_tokens": 302886
+    },
+    "grpo_sum": {
+      "groups": 96,
+      "group_size": 4,
+      "batches": 24,
+      "rollouts": 384,
+      "variable_outcome_groups": 36,
+      "updates": 46,
+      "actions": 1757,
+      "forward_tokens": 321283
+    },
+    "grpo_turn": {
+      "groups": 96,
+      "group_size": 4,
+      "batches": 24,
+      "rollouts": 384,
+      "variable_outcome_groups": 35,
+      "updates": 46,
+      "actions": 1768,
+      "forward_tokens": 328287
+    }
+  },
+  "selection": {
+    "source": "synthetic training split, ordered rule policies",
+    "seed": 20261223,
+    "candidates": 288,
+    "accepted": 96,
+    "rejected": {
+      "premature_abstention": 48,
+      "duplicate_demonstration": 88,
+      "unresolved_intent": 8,
+      "wrong_answer": 24,
+      "unverified": 24
+    },
+    "by_policy": {
+      "full": {
+        "accepted": 96
+      },
+      "dynamic": {
+        "premature_abstention": 16,
+        "duplicate_demonstration": 80
+      },
+      "fixed": {
+        "unresolved_intent": 8,
+        "wrong_answer": 24,
+        "unverified": 24,
+        "duplicate_demonstration": 8,
+        "premature_abstention": 32
+      }
+    },
+    "source_by_id": {
+      "q88b9a0ac47": "full",
+      "qca63bf1e4c": "full",
+      "q6e7ed9e116": "full",
+      "qd136a91f1e": "full",
+      "qade458d12d": "full",
+      "q97eb157cf2": "full",
+      "qe2a509d2c6": "full",
+      "q564c6d133b": "full",
+      "q34ade6cce5": "full",
+      "qffe92148e8": "full",
+      "q925adfec3d": "full",
+      "q39bf1ea167": "full",
+      "q0827cc2cff": "full",
+      "q1f7e6a1b65": "full",
+      "q999f8f120e": "full",
+      "q4a265a00de": "full",
+      "q5fda776d67": "full",
+      "q0949a9510d": "full",
+      "q7bea776169": "full",
+      "q9d90f4818b": "full",
+      "qc718feae76": "full",
+      "q47e570b32b": "full",
+      "qc7f29e2887": "full",
+      "qc394c7e459": "full",
+      "q3e77ae9b32": "full",
+      "qd29cb5cce5": "full",
+      "qcd89156134": "full",
+      "q0c92eb9548": "full",
+      "q33e57b3296": "full",
+      "q3c1e62b9b7": "full",
+      "q154a7718bd": "full",
+      "q7007296af1": "full",
+      "q3a2774fd60": "full",
+      "q61466abe9b": "full",
+      "q85f59b0ab5": "full",
+      "qa6381e1ecc": "full",
+      "qbda5c4a47c": "full",
+      "q2e7e8422c7": "full",
+      "q68d6c69fe9": "full",
+      "qb3f0464f2c": "full",
+      "qbc17a0bb92": "full",
+      "q5efdae4ea5": "full",
+      "qe1f082ccf8": "full",
+      "q3033a9fcce": "full",
+      "qef843d2f5d": "full",
+      "q117abd5d37": "full",
+      "q408f32fa6f": "full",
+      "qa9d1e6de89": "full",
+      "q55b78c04d5": "full",
+      "q09624f8936": "full",
+      "q27661d8c4d": "full",
+      "qd281c1ef74": "full",
+      "q67bbacd7a7": "full",
+      "qfc688af472": "full",
+      "q3306d39f10": "full",
+      "q365739c67d": "full",
+      "q421ceb2294": "full",
+      "q81e3cc4eb4": "full",
+      "qe7b551e808": "full",
+      "qa5b35fb91b": "full",
+      "q94a1efa155": "full",
+      "qf07c5918af": "full",
+      "qc09af90b06": "full",
+      "qbdd5e399f8": "full",
+      "qba42a2b86e": "full",
+      "q905c5b645c": "full",
+      "q5b0554eb9b": "full",
+      "q5f7f75ff8a": "full",
+      "qdcb1940d72": "full",
+      "q61a1a56c57": "full",
+      "q07a0b426e9": "full",
+      "q63e6b00ea4": "full",
+      "q372c6d695f": "full",
+      "q49508dae58": "full",
+      "q59dd955e85": "full",
+      "qa725fc8046": "full",
+      "q21838ff5ea": "full",
+      "q0ae1e82915": "full",
+      "qd9caabd06c": "full",
+      "qaa137de3d5": "full",
+      "q929b56af23": "full",
+      "qeea8de00f9": "full",
+      "qdf8bde1641": "full",
+      "q0b410eb9e3": "full",
+      "q26222e5933": "full",
+      "q6cb4d0af0d": "full",
+      "q3a4e7c9e01": "full",
+      "q00a383efa5": "full",
+      "qb9c96c2f92": "full",
+      "q9c1bdda6df": "full",
+      "q94273fe410": "full",
+      "q166d2ea76c": "full",
+      "q165fc0b59e": "full",
+      "q0313ae1c94": "full",
+      "q57b87079d2": "full",
+      "qefa4a7588b": "full"
+    },
+    "actions": 448
+  },
+  "adapter_sha256": {
+    "grpo_sum": "04f4a25a4bee7a488dd64d79d140a731f1948c1f87a304653070219245ad3a36",
+    "grpo_terminal": "cf52cc878ab4a9ab45bf854417a947f527291bf2f05f8c3502ec3843f3f7f148",
+    "grpo_turn": "86eac9bcb6f0e019a511607424157a6d5d2085366b5d06b206c9cefd2dfed31d",
+    "sft": "cb6b9877b3153f0634ae6ecf6146456642315161b449cfd91a841739c354cba0"
+  }
+}
